@@ -1,0 +1,880 @@
+{
+  "digest": "a556327837456ee3555de0aac97deec90475d37a01d544da22e3f0c341100faf",
+  "exact_scalar_negative_theorem": {
+    "correctors_all_orders": "H_m=nu^(2-m)*x^m/m for m>=3",
+    "finite_radius": "sum_m H_m converges for |x|<nu, diverges at x=nu",
+    "generator": "x_dot=-nu*x+x^2, nu>0",
+    "homogeneous_seed": "T3=x^3",
+    "proof": "Stokes inverse divides x^m by nu*m; nonlinear Lie x^2*d/dx multiplies by m. Induct. At x=nu, H_m=nu^2/m, a divergent harmonic series.",
+    "scope": "GENERIC_TYPED_QUADRATIC_POLYNOMIAL_NOT_3D_NAVIER_STOKES",
+    "sources_all_orders": "T_m=nu^(3-m)*x^m for m>=3"
+  },
+  "new_neural_or_independent_fourier_solver": false,
+  "next_obligation": "Represent the actual expanded 3D Galerkin quadratic B_N as a typed sparse polynomial with pressure projection, complex conjugate reality, solenoidality and mode-birth closure; run unrestricted-order exact Lie recursion on it, estimate the signed tail and uniform-in-N coercivity. Do not transfer Riccati divergence to NSE.",
+  "origin": "C117_MATH_ONLY_SEALED",
+  "other_scientific_quadratic_generator_cases": [
+    {
+      "all_homological_checks_pass": true,
+      "case": "one_coordinate_Riccati_no_global_series",
+      "computed_degrees": 16,
+      "coordinates": 1,
+      "energy_derivative": [
+        {
+          "coefficient": "1",
+          "powers": [
+            3
+          ]
+        }
+      ],
+      "last_source": [
+        {
+          "coefficient": "1",
+          "powers": [
+            18
+          ]
+        }
+      ],
+      "per_degree_term_counts": [
+        {
+          "degree": 3,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 4,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 5,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 6,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 7,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 8,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 9,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 10,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 11,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 12,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 13,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 14,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 15,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 16,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 17,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 18,
+          "next_source_terms": 1,
+          "source_terms": 1
+        }
+      ],
+      "quadratic_energy_conserving": false
+    },
+    {
+      "all_homological_checks_pass": true,
+      "case": "two_coordinate_energy_conserving_rotation",
+      "computed_degrees": 16,
+      "coordinates": 2,
+      "energy_derivative": [],
+      "last_source": [
+        {
+          "coefficient": "-19683/243955712000",
+          "powers": [
+            3,
+            15
+          ]
+        },
+        {
+          "coefficient": "7589935037/59281238016000",
+          "powers": [
+            5,
+            13
+          ]
+        },
+        {
+          "coefficient": "-178153324463/19760412672000",
+          "powers": [
+            7,
+            11
+          ]
+        },
+        {
+          "coefficient": "88254511363/790416506880",
+          "powers": [
+            9,
+            9
+          ]
+        },
+        {
+          "coefficient": "-402629968301/1077840691200",
+          "powers": [
+            11,
+            7
+          ]
+        },
+        {
+          "coefficient": "690472019927/1796401152000",
+          "powers": [
+            13,
+            5
+          ]
+        },
+        {
+          "coefficient": "-2261941620101/19760412672000",
+          "powers": [
+            15,
+            3
+          ]
+        },
+        {
+          "coefficient": "404045197931/59281238016000",
+          "powers": [
+            17,
+            1
+          ]
+        }
+      ],
+      "per_degree_term_counts": [
+        {
+          "degree": 3,
+          "next_source_terms": 1,
+          "source_terms": 1
+        },
+        {
+          "degree": 4,
+          "next_source_terms": 2,
+          "source_terms": 1
+        },
+        {
+          "degree": 5,
+          "next_source_terms": 2,
+          "source_terms": 2
+        },
+        {
+          "degree": 6,
+          "next_source_terms": 3,
+          "source_terms": 2
+        },
+        {
+          "degree": 7,
+          "next_source_terms": 3,
+          "source_terms": 3
+        },
+        {
+          "degree": 8,
+          "next_source_terms": 4,
+          "source_terms": 3
+        },
+        {
+          "degree": 9,
+          "next_source_terms": 4,
+          "source_terms": 4
+        },
+        {
+          "degree": 10,
+          "next_source_terms": 5,
+          "source_terms": 4
+        },
+        {
+          "degree": 11,
+          "next_source_terms": 5,
+          "source_terms": 5
+        },
+        {
+          "degree": 12,
+          "next_source_terms": 6,
+          "source_terms": 5
+        },
+        {
+          "degree": 13,
+          "next_source_terms": 6,
+          "source_terms": 6
+        },
+        {
+          "degree": 14,
+          "next_source_terms": 7,
+          "source_terms": 6
+        },
+        {
+          "degree": 15,
+          "next_source_terms": 7,
+          "source_terms": 7
+        },
+        {
+          "degree": 16,
+          "next_source_terms": 8,
+          "source_terms": 7
+        },
+        {
+          "degree": 17,
+          "next_source_terms": 8,
+          "source_terms": 8
+        },
+        {
+          "degree": 18,
+          "next_source_terms": 9,
+          "source_terms": 8
+        }
+      ],
+      "quadratic_energy_conserving": true
+    },
+    {
+      "all_homological_checks_pass": true,
+      "case": "four_coordinate_energy_conserving_network",
+      "computed_degrees": 10,
+      "coordinates": 4,
+      "energy_derivative": [],
+      "last_source": [
+        {
+          "coefficient": "-11339/10144382976000",
+          "powers": [
+            0,
+            2,
+            9,
+            1
+          ]
+        },
+        {
+          "coefficient": "1951679819251/64164687274321920000",
+          "powers": [
+            0,
+            3,
+            7,
+            2
+          ]
+        },
+        {
+          "coefficient": "-859867852703/11269066940651520000",
+          "powers": [
+            0,
+            3,
+            9,
+            0
+          ]
+        },
+        {
+          "coefficient": "-11811777764525309/167719854808807741440000",
+          "powers": [
+            0,
+            4,
+            5,
+            3
+          ]
+        },
+        {
+          "coefficient": "11858555066524883/15503515990730127360000",
+          "powers": [
+            0,
+            4,
+            7,
+            1
+          ]
+        },
+        {
+          "coefficient": "28369309570109/2728910717555742720000",
+          "powers": [
+            0,
+            5,
+            3,
+            4
+          ]
+        },
+        {
+          "coefficient": "-10049824563598217/13833906576343805952000",
+          "powers": [
+            0,
+            5,
+            5,
+            2
+          ]
+        },
+        {
+          "coefficient": "2724839731391/5129368400572416000",
+          "powers": [
+            0,
+            5,
+            7,
+            0
+          ]
+        },
+        {
+          "coefficient": "-1/539171043840",
+          "powers": [
+            0,
+            6,
+            1,
+            5
+          ]
+        },
+        {
+          "coefficient": "13545055/449272742510592",
+          "powers": [
+            0,
+            6,
+            3,
+            3
+          ]
+        },
+        {
+          "coefficient": "-335826602159/1509075051182899200",
+          "powers": [
+            0,
+            6,
+            5,
+            1
+          ]
+        },
+        {
+          "coefficient": "11339/10144382976000",
+          "powers": [
+            2,
+            0,
+            9,
+            1
+          ]
+        },
+        {
+          "coefficient": "-1387167019742219/12576278705767096320000",
+          "powers": [
+            2,
+            1,
+            7,
+            2
+          ]
+        },
+        {
+          "coefficient": "1577972222369/6556548038197248000",
+          "powers": [
+            2,
+            1,
+            9,
+            0
+          ]
+        },
+        {
+          "coefficient": "1121969906272551431/1297033543854779867136000",
+          "powers": [
+            2,
+            2,
+            5,
+            3
+          ]
+        },
+        {
+          "coefficient": "-3009572129240379211/449601963731173693440000",
+          "powers": [
+            2,
+            2,
+            7,
+            1
+          ]
+        },
+        {
+          "coefficient": "-70894805653747200779/93629608947016921658880000",
+          "powers": [
+            2,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "coefficient": "583517808634905972881/26751316842004834759680000",
+          "powers": [
+            2,
+            3,
+            5,
+            2
+          ]
+        },
+        {
+          "coefficient": "-11340603096905449/1107393999337866240000",
+          "powers": [
+            2,
+            3,
+            7,
+            0
+          ]
+        },
+        {
+          "coefficient": "38670691045967/1220828478906516480000",
+          "powers": [
+            2,
+            4,
+            1,
+            5
+          ]
+        },
+        {
+          "coefficient": "-1079756902672176679/135572284448169298329600",
+          "powers": [
+            2,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "coefficient": "7253580526407354109/314721374611821585408000",
+          "powers": [
+            2,
+            4,
+            5,
+            1
+          ]
+        },
+        {
+          "coefficient": "10045688248339/109156428702229708800",
+          "powers": [
+            2,
+            5,
+            1,
+            4
+          ]
+        },
+        {
+          "coefficient": "-45819840705707/16755936775203225600",
+          "powers": [
+            2,
+            5,
+            3,
+            2
+          ]
+        },
+        {
+          "coefficient": "3528623333419/2669902013631283200",
+          "powers": [
+            2,
+            5,
+            5,
+            0
+          ]
+        },
+        {
+          "coefficient": "-54505833480017399/228888272444961153024000",
+          "powers": [
+            4,
+            0,
+            5,
+            3
+          ]
+        },
+        {
+          "coefficient": "5000614779487891/3330384916527212544000",
+          "powers": [
+            4,
+            0,
+            7,
+            1
+          ]
+        },
+        {
+          "coefficient": "518880839204184679/449601963731173693440000",
+          "powers": [
+            4,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "coefficient": "-27691718131107804187/1218276288819954524160000",
+          "powers": [
+            4,
+            1,
+            5,
+            2
+          ]
+        },
+        {
+          "coefficient": "1710354483447847/201434571564145920000",
+          "powers": [
+            4,
+            1,
+            7,
+            0
+          ]
+        },
+        {
+          "coefficient": "-374475518678061817/1028896801615570567680000",
+          "powers": [
+            4,
+            2,
+            1,
+            5
+          ]
+        },
+        {
+          "coefficient": "199308165813429940237/5507624055706877744640000",
+          "powers": [
+            4,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "coefficient": "-70357552285132117/966885943507900416000",
+          "powers": [
+            4,
+            2,
+            5,
+            1
+          ]
+        },
+        {
+          "coefficient": "-104452685957543893/25182788850730748160000",
+          "powers": [
+            4,
+            3,
+            1,
+            4
+          ]
+        },
+        {
+          "coefficient": "927159102568176937/17265279171494914560000",
+          "powers": [
+            4,
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "coefficient": "-73972693478587/4000907352446484480",
+          "powers": [
+            4,
+            3,
+            5,
+            0
+          ]
+        },
+        {
+          "coefficient": "-4527326630935/2934465031345655808",
+          "powers": [
+            4,
+            4,
+            1,
+            3
+          ]
+        },
+        {
+          "coefficient": "932108272155149/182220812430335078400",
+          "powers": [
+            4,
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "coefficient": "121891865126897/1135358494270640640000",
+          "powers": [
+            6,
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "coefficient": "-406897011196957733/59010257739716547264000",
+          "powers": [
+            6,
+            0,
+            3,
+            3
+          ]
+        },
+        {
+          "coefficient": "4544280707604907/403937761545077760000",
+          "powers": [
+            6,
+            0,
+            5,
+            1
+          ]
+        },
+        {
+          "coefficient": "1216491502833941/216929538607541760000",
+          "powers": [
+            6,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "coefficient": "-377642334488911/7553796433655472000",
+          "powers": [
+            6,
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "coefficient": "359761882135781/25368071981091840000",
+          "powers": [
+            6,
+            1,
+            5,
+            0
+          ]
+        },
+        {
+          "coefficient": "673849891334317/57422524925525760000",
+          "powers": [
+            6,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "coefficient": "-160424109917081/5610246688126080000",
+          "powers": [
+            6,
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "coefficient": "122502210107/89763947010017280",
+          "powers": [
+            6,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "coefficient": "-7886155093/10686184167859200",
+          "powers": [
+            6,
+            3,
+            3,
+            0
+          ]
+        },
+        {
+          "coefficient": "-622922890633/218581039797120000",
+          "powers": [
+            8,
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "coefficient": "21406410037/3834755084160000",
+          "powers": [
+            8,
+            0,
+            3,
+            1
+          ]
+        },
+        {
+          "coefficient": "-29960276861/8869955238144000",
+          "powers": [
+            8,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "coefficient": "104780821/66691392768000",
+          "powers": [
+            8,
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "coefficient": "-11521931/93367949875200",
+          "powers": [
+            8,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "coefficient": "55921/552129177600",
+          "powers": [
+            10,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "coefficient": "1/1937295360",
+          "powers": [
+            10,
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "per_degree_term_counts": [
+        {
+          "degree": 3,
+          "next_source_terms": 3,
+          "source_terms": 1
+        },
+        {
+          "degree": 4,
+          "next_source_terms": 6,
+          "source_terms": 3
+        },
+        {
+          "degree": 5,
+          "next_source_terms": 9,
+          "source_terms": 6
+        },
+        {
+          "degree": 6,
+          "next_source_terms": 14,
+          "source_terms": 9
+        },
+        {
+          "degree": 7,
+          "next_source_terms": 19,
+          "source_terms": 14
+        },
+        {
+          "degree": 8,
+          "next_source_terms": 27,
+          "source_terms": 19
+        },
+        {
+          "degree": 9,
+          "next_source_terms": 34,
+          "source_terms": 27
+        },
+        {
+          "degree": 10,
+          "next_source_terms": 45,
+          "source_terms": 34
+        },
+        {
+          "degree": 11,
+          "next_source_terms": 55,
+          "source_terms": 45
+        },
+        {
+          "degree": 12,
+          "next_source_terms": 70,
+          "source_terms": 55
+        }
+      ],
+      "quadratic_energy_conserving": true
+    }
+  ],
+  "owners": [
+    "LawSpaceAPI.analyze_phi_functional_estimate",
+    "FunctionalEstimateCalculus existing C69 exact Fourier and polynomial Lie"
+  ],
+  "previous_scientific_frontier_count_preserved": 34,
+  "schema": "atlas-c118-deeper-full-3d-c69-and-general-all-order-qualification/v1",
+  "scientific_findings": {
+    "C117_restricted_factorial_decay_is_not_a_universal_consequence_of_Stokes_inversion": true,
+    "N_independent_G17_proved": false,
+    "energy_conservation_alone_tested_on_multiple_generic_generators": true,
+    "full_3D_NSE_6th_corrector_on_expanded_support_computed": false,
+    "general_positive_Stokes_finite_degree_algorithm_extends_beyond_three_axes": true,
+    "genuine_fuller_3D_Galerkin_support_changes_quartic_groups_and_quintic_coefficient": true,
+    "global_3D_NSE_normal_form_convergence_proved": false,
+    "global_NSE_regularity_proved": false,
+    "world_priority_established": false
+  },
+  "status": "EXACT_BROAD_3D_NSE_QUINTIC_PREFIX_AND_GENERIC_ALL_ORDER_BOUNDARY",
+  "true_3D_NSE_C69_extended_support": [
+    {
+      "additional_3D_Fourier_modes": 0,
+      "exact_3D_Galerkin_C69_checks_pass": true,
+      "exact_H4": "-75/8 + 75*sqrt(2)/8",
+      "exact_J5": "0",
+      "exact_T5": "0",
+      "input_axis_count": 3,
+      "nonzero_quartet_groups": 3,
+      "quintic_decay_group_count": 0,
+      "raw_quartic_source_terms": 48
+    },
+    {
+      "additional_3D_Fourier_modes": 1,
+      "exact_3D_Galerkin_C69_checks_pass": true,
+      "exact_H4": "-475/54 + 25*sqrt(5)/48 + 25*sqrt(3)/27 + 3175*sqrt(2)/432",
+      "exact_J5": "-7375*sqrt(2)/384 + 1375*sqrt(5)/1152 + 10375/576",
+      "exact_T5": "-1475*sqrt(2)/128 + 275*sqrt(5)/384 + 2075/192",
+      "input_axis_count": 4,
+      "nonzero_quartet_groups": 5,
+      "quintic_decay_group_count": 1,
+      "raw_quartic_source_terms": 156
+    },
+    {
+      "additional_3D_Fourier_modes": 2,
+      "exact_3D_Galerkin_C69_checks_pass": true,
+      "exact_H4": "-1775/216 + 5*sqrt(6)/12 + 25*sqrt(5)/24 + 50*sqrt(3)/27 + 265*sqrt(2)/54",
+      "exact_J5": "-132685*sqrt(2)/6912 - 3925*sqrt(3)/1728 + 35*sqrt(6)/36 + 1375*sqrt(5)/1152 + 133415/6912",
+      "exact_T5": "-39799*sqrt(2)/3456 - 785*sqrt(3)/432 + 275*sqrt(5)/384 + 7*sqrt(6)/9 + 10229/864",
+      "input_axis_count": 5,
+      "nonzero_quartet_groups": 8,
+      "quintic_decay_group_count": 2,
+      "raw_quartic_source_terms": 368
+    }
+  ]
+}

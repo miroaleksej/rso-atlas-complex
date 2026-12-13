@@ -1,0 +1,627 @@
+{
+  "aggregate": {
+    "joint_signed_cancellation_supported_by_six_cases": false,
+    "max_heat_cross_operator_norm_sampled": 0.020137506380710244,
+    "max_joint_signed_rate_residual": 1.3877787807814457e-17,
+    "max_sampled_joint_cancellation_ratio": 2.854922034315643e-16,
+    "physical_flux_N_uniform_bound_proved": false,
+    "trajectories": 6
+  },
+  "candidate_frontier_additions": [
+    {
+      "candidate_id": "ATLAS-C108-HEAT-CYCLE-QUARTIC-JOINT-BUDGET-OPEN",
+      "digest": "b841542285044eeb0c105d5d961a98ea10f96c18aafed9ef82f57f7e756dc6b7",
+      "independent_world_attested": false,
+      "kind": "INTERNAL_OPERATOR_SEMIGROUP_AND_SIGNED_SOURCE_OBLIGATION",
+      "mathematical_content": "P exp(-nu Sigma t)C has uniform l2 norm <=1/2 for all finite N, while its signed readout I and Duhamel quartic input remain uncontrolled by u0,nu,T alone",
+      "negative_result": "No sampled signed cancellation between direct quartic and cycle viscosity in the six predeclared trajectories",
+      "next_obligation": "Find an N-independent input bound for signed fourth-order source in the heat-weighted graph norm with controlled physical readout 2 B^T w; otherwise construct a counterexample or refine the needed coordinate, without assuming critical smoothness",
+      "provenance": "NATIVE_C103_C107_GRAPH_SEMIGROUP_AND_SIGNED_QUARTIC_CHECK",
+      "scientific_law_proved": false,
+      "status": "OPEN_CUTOFF_UNIFORM_PHYSICAL_SIGNED_SOURCE_BUDGET"
+    }
+  ],
+  "checks": {
+    "PDE_regularization_not_promoted": true,
+    "exact_joint_signed_rate_all": true,
+    "heat_block_spectral_span_all": true,
+    "heat_block_uniform_half_all": true,
+    "native_graph_reused": true,
+    "negative_control_no_artificial_cancellation": true,
+    "old_reports_not_mutated": true,
+    "six_original_native_galerkin_trajectories": true
+  },
+  "digest": "7bff7cb13f3d588356ecd6947b06dc537911d17831dd8735d1ef968c4c6347bc",
+  "limitations": {
+    "global_NSE_regularization_proved": false,
+    "heat_operator_l2_bound_independent_of_N_proved": true,
+    "independent_world_attested": false,
+    "new_universal_physical_law_proved": false,
+    "not_a_blinded_OS_sequestration": true,
+    "time_series_samples_not_rigorous_interval_certificates": true,
+    "uniform_l1_quartic_forcing_budget_proved": false,
+    "uniform_physical_signed_flux_budget_proved": false
+  },
+  "native_witnesses": [
+    {
+      "c107_residuals": {
+        "cycle_divergence_zero": 5.5294310796760726e-18,
+        "gradient_carries_all_divergence": 5.6276869015575715e-18,
+        "gradient_cycle_orthogonal": 1.6119730654741144e-21,
+        "paired_signed_channels": 8.673617379884035e-19,
+        "projector_idempotent": 1.6653345369377348e-16,
+        "projector_symmetric": 0.0,
+        "shell_I_vs_native_C103": 1.3877787807814457e-17,
+        "viscous_gradient_cycle_split": 3.5236570605778894e-19,
+        "viscous_source_against_original_C103_sigma": 6.505213034913027e-19
+      },
+      "c108_joint_signed_rate_residuals": {
+        "joint_signed_rate": 1.3877787807814457e-17
+      },
+      "c108_operator_digest": "71bde6e4868ffc8f45771b00594b3bef71e04d481071b283f5df2b8e8df38395",
+      "cutoff_squared": 8,
+      "field": "C48_PHASE_SIGNED",
+      "graph": {
+        "canonical_oriented_mediator_edges": 37,
+        "cycle_space_dimension": 31,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 7,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "thermal_rates_dimension": 8,
+        "undirected_graph_rank": 6
+      },
+      "heat_only_probes": [
+        {
+          "cross_sector_operator_2norm": 0.0007259000230754021,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.0017443226225142827,
+          "time": 0.025,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.0014476300759670559,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.0034773308771025024,
+          "time": 0.05,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.0028787018036226268,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.006909645373590012,
+          "time": 0.1,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.011130078719212025,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.02658468168563677,
+          "time": 0.4,
+          "universal_upper": 0.5
+        }
+      ],
+      "native_signed_joint_quartic_cycle": {
+        "max_abs_full_restricted_I_rate": 0.12200846792814621,
+        "max_abs_joint_coupled_source": 0.12200846792814621,
+        "max_abs_quartic": 0.12200846792814621,
+        "max_abs_viscous_cycle": 0.00039748315940551593,
+        "sampled_joint_positive_variation": 0.012152510332161413,
+        "sampled_joint_signed_quartic_minus_viscous_cycle_abs_L1": 0.012152510332161413,
+        "sampled_separate_abs_L1": 0.012152510332161416,
+        "sampled_separate_positive_variation": 0.012152510332161416,
+        "sampled_signed_cancellation_L1": 3.469446951953614e-18,
+        "sampled_signed_cancellation_ratio": 2.854922034315643e-16,
+        "signed_time_quadrature_not_certified": true
+      },
+      "original_native_C103_digest": "83d811684713052a63cabcf6baeb1a57c49fd2302fab2322652552157145219b"
+    },
+    {
+      "c107_residuals": {
+        "cycle_divergence_zero": 6.2341624917916505e-18,
+        "gradient_carries_all_divergence": 6.024098320872584e-18,
+        "gradient_cycle_orthogonal": 5.0032213220725946e-21,
+        "paired_signed_channels": 8.673617379884035e-19,
+        "projector_idempotent": 1.6653345369377348e-16,
+        "projector_symmetric": 0.0,
+        "shell_I_vs_native_C103": 8.673617379884035e-18,
+        "viscous_gradient_cycle_split": 2.981555974335137e-19,
+        "viscous_source_against_original_C103_sigma": 9.75781955236954e-19
+      },
+      "c108_joint_signed_rate_residuals": {
+        "joint_signed_rate": 1.3877787807814457e-17
+      },
+      "c108_operator_digest": "6d2a30698f6e17a7bf91d21d195daef09cd742b1e04a8e10ddc2de4380543954",
+      "cutoff_squared": 8,
+      "field": "C48_PHASE_REVERSED",
+      "graph": {
+        "canonical_oriented_mediator_edges": 37,
+        "cycle_space_dimension": 31,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 7,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "thermal_rates_dimension": 8,
+        "undirected_graph_rank": 6
+      },
+      "heat_only_probes": [
+        {
+          "cross_sector_operator_2norm": 0.0007259000230754021,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.0017443226225142827,
+          "time": 0.025,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.0014476300759670559,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.0034773308771025024,
+          "time": 0.05,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.0028787018036226268,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.006909645373590012,
+          "time": 0.1,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.011130078719212025,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.02658468168563677,
+          "time": 0.4,
+          "universal_upper": 0.5
+        }
+      ],
+      "native_signed_joint_quartic_cycle": {
+        "max_abs_full_restricted_I_rate": 0.12200846792814621,
+        "max_abs_joint_coupled_source": 0.12200846792814621,
+        "max_abs_quartic": 0.12200846792814621,
+        "max_abs_viscous_cycle": 0.0003969391473856252,
+        "sampled_joint_positive_variation": 0.012136171992194331,
+        "sampled_joint_signed_quartic_minus_viscous_cycle_abs_L1": 0.012136171992194331,
+        "sampled_separate_abs_L1": 0.012136171992194331,
+        "sampled_separate_positive_variation": 0.012136171992194331,
+        "sampled_signed_cancellation_L1": 0.0,
+        "sampled_signed_cancellation_ratio": 0.0,
+        "signed_time_quadrature_not_certified": true
+      },
+      "original_native_C103_digest": "b6e0262fe189f8806bb45cc9919938f2cb13ed62578d8c9704e45801b31050f5"
+    },
+    {
+      "c107_residuals": {
+        "cycle_divergence_zero": 3.1763735522036263e-22,
+        "gradient_carries_all_divergence": 2.117582368135751e-22,
+        "gradient_cycle_orthogonal": 9.860761315262648e-30,
+        "paired_signed_channels": 2.117582368135751e-22,
+        "projector_idempotent": 1.6653345369377348e-16,
+        "projector_symmetric": 0.0,
+        "shell_I_vs_native_C103": 1.2705494208814505e-21,
+        "viscous_gradient_cycle_split": 1.6543612251060553e-23,
+        "viscous_source_against_original_C103_sigma": 1.3234889800848443e-22
+      },
+      "c108_joint_signed_rate_residuals": {
+        "joint_signed_rate": 8.470329472543003e-22
+      },
+      "c108_operator_digest": "e1fba1c8226461617c1c985433e42cc04cda106d5b6f33d51eea0a368457e924",
+      "cutoff_squared": 8,
+      "field": "SINGLE_SPHERE_MIXED_HELICITY",
+      "graph": {
+        "canonical_oriented_mediator_edges": 37,
+        "cycle_space_dimension": 31,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 7,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "thermal_rates_dimension": 8,
+        "undirected_graph_rank": 6
+      },
+      "heat_only_probes": [
+        {
+          "cross_sector_operator_2norm": 0.0007259000230754021,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.0017443226225142827,
+          "time": 0.025,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.0014476300759670559,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.0034773308771025024,
+          "time": 0.05,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.0028787018036226268,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.006909645373590012,
+          "time": 0.1,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.011130078719212025,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.02658468168563677,
+          "time": 0.4,
+          "universal_upper": 0.5
+        }
+      ],
+      "native_signed_joint_quartic_cycle": {
+        "max_abs_full_restricted_I_rate": 3.906542322731901e-05,
+        "max_abs_joint_coupled_source": 3.916478316013663e-05,
+        "max_abs_quartic": 3.9134655773244255e-05,
+        "max_abs_viscous_cycle": 3.012738689237216e-08,
+        "sampled_joint_positive_variation": 7.991381208033823e-07,
+        "sampled_joint_signed_quartic_minus_viscous_cycle_abs_L1": 7.991381208033823e-07,
+        "sampled_separate_abs_L1": 7.991381208033822e-07,
+        "sampled_separate_positive_variation": 7.991381208033822e-07,
+        "sampled_signed_cancellation_L1": 0.0,
+        "sampled_signed_cancellation_ratio": 0.0,
+        "signed_time_quadrature_not_certified": true
+      },
+      "original_native_C103_digest": "c6028641eb82e3f4039233c5600c005ceee5df084280fcb80b3df7c812415f20"
+    },
+    {
+      "c107_residuals": {
+        "cycle_divergence_zero": 1.0055975149803054e-17,
+        "gradient_carries_all_divergence": 9.852687242462022e-18,
+        "gradient_cycle_orthogonal": 2.541098841762901e-21,
+        "paired_signed_channels": 8.673617379884035e-19,
+        "projector_idempotent": 2.1510571102112408e-16,
+        "projector_symmetric": 0.0,
+        "shell_I_vs_native_C103": 1.5612511283791264e-17,
+        "viscous_gradient_cycle_split": 1.5178830414797062e-18,
+        "viscous_source_against_original_C103_sigma": 1.1926223897340549e-18
+      },
+      "c108_joint_signed_rate_residuals": {
+        "joint_signed_rate": 0.0
+      },
+      "c108_operator_digest": "84cb7daa07378f0995cc2af7a7f9289078335f7df0c2f5beace122dc6944a1d1",
+      "cutoff_squared": 12,
+      "field": "C48_PHASE_SIGNED",
+      "graph": {
+        "canonical_oriented_mediator_edges": 143,
+        "cycle_space_dimension": 133,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 11,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "thermal_rates_dimension": 14,
+        "undirected_graph_rank": 10
+      },
+      "heat_only_probes": [
+        {
+          "cross_sector_operator_2norm": 0.001333242156308884,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.003482550787372085,
+          "time": 0.025,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.0026561919295002186,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.006930405434231679,
+          "time": 0.05,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.005271512848707623,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.013723229708214324,
+          "time": 0.1,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.020137506380710244,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.051721538634595,
+          "time": 0.4,
+          "universal_upper": 0.5
+        }
+      ],
+      "native_signed_joint_quartic_cycle": {
+        "max_abs_full_restricted_I_rate": 0.12200846792814621,
+        "max_abs_joint_coupled_source": 0.1223474752161779,
+        "max_abs_quartic": 0.12200846792814621,
+        "max_abs_viscous_cycle": 0.0008346564260220997,
+        "sampled_joint_positive_variation": 0.012209845385145846,
+        "sampled_joint_signed_quartic_minus_viscous_cycle_abs_L1": 0.012209845385145846,
+        "sampled_separate_abs_L1": 0.012209845385145846,
+        "sampled_separate_positive_variation": 0.012209845385145846,
+        "sampled_signed_cancellation_L1": 0.0,
+        "sampled_signed_cancellation_ratio": 0.0,
+        "signed_time_quadrature_not_certified": true
+      },
+      "original_native_C103_digest": "b235c73436dc80cc0b63f1ca63f6da693107d9b4a42778325a1eb6c17e5f366f"
+    },
+    {
+      "c107_residuals": {
+        "cycle_divergence_zero": 1.0923336887791457e-17,
+        "gradient_carries_all_divergence": 1.088267930632325e-17,
+        "gradient_cycle_orthogonal": 5.929230630780102e-21,
+        "paired_signed_channels": 8.673617379884035e-19,
+        "projector_idempotent": 2.1510571102112408e-16,
+        "projector_symmetric": 0.0,
+        "shell_I_vs_native_C103": 8.673617379884035e-18,
+        "viscous_gradient_cycle_split": 1.1926223897340549e-18,
+        "viscous_source_against_original_C103_sigma": 3.2526065174565133e-19
+      },
+      "c108_joint_signed_rate_residuals": {
+        "joint_signed_rate": 1.3877787807814457e-17
+      },
+      "c108_operator_digest": "35281aadb5348b347ae6b63a1115dca48a881e0e0f29db52e15ea1a22df9e443",
+      "cutoff_squared": 12,
+      "field": "C48_PHASE_REVERSED",
+      "graph": {
+        "canonical_oriented_mediator_edges": 143,
+        "cycle_space_dimension": 133,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 11,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "thermal_rates_dimension": 14,
+        "undirected_graph_rank": 10
+      },
+      "heat_only_probes": [
+        {
+          "cross_sector_operator_2norm": 0.001333242156308884,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.003482550787372085,
+          "time": 0.025,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.0026561919295002186,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.006930405434231679,
+          "time": 0.05,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.005271512848707623,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.013723229708214324,
+          "time": 0.1,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.020137506380710244,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.051721538634595,
+          "time": 0.4,
+          "universal_upper": 0.5
+        }
+      ],
+      "native_signed_joint_quartic_cycle": {
+        "max_abs_full_restricted_I_rate": 0.12200846792814621,
+        "max_abs_joint_coupled_source": 0.12201607584312013,
+        "max_abs_quartic": 0.12200846792814621,
+        "max_abs_viscous_cycle": 0.0008328487919910649,
+        "sampled_joint_positive_variation": 0.01218643863479897,
+        "sampled_joint_signed_quartic_minus_viscous_cycle_abs_L1": 0.01218643863479897,
+        "sampled_separate_abs_L1": 0.01218643863479897,
+        "sampled_separate_positive_variation": 0.01218643863479897,
+        "sampled_signed_cancellation_L1": 0.0,
+        "sampled_signed_cancellation_ratio": 0.0,
+        "signed_time_quadrature_not_certified": true
+      },
+      "original_native_C103_digest": "784e77e9646822fb9a599aac4e328a3068dce0320fa28b880b369c58b6436ebc"
+    },
+    {
+      "c107_residuals": {
+        "cycle_divergence_zero": 5.790264287871194e-22,
+        "gradient_carries_all_divergence": 5.810943803185019e-22,
+        "gradient_cycle_orthogonal": 8.67746995743113e-30,
+        "paired_signed_channels": 7.940933880509066e-23,
+        "projector_idempotent": 2.1510571102112408e-16,
+        "projector_symmetric": 0.0,
+        "shell_I_vs_native_C103": 5.293955920339377e-22,
+        "viscous_gradient_cycle_split": 7.940933880509066e-23,
+        "viscous_source_against_original_C103_sigma": 8.602678370551488e-23
+      },
+      "c108_joint_signed_rate_residuals": {
+        "joint_signed_rate": 3.3881317890172014e-21
+      },
+      "c108_operator_digest": "b17d6499ad6577e4d28a4b9f76d59b98a19977c31677a51df4e55f29ec0b4b63",
+      "cutoff_squared": 12,
+      "field": "SINGLE_SPHERE_MIXED_HELICITY",
+      "graph": {
+        "canonical_oriented_mediator_edges": 143,
+        "cycle_space_dimension": 133,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 11,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "thermal_rates_dimension": 14,
+        "undirected_graph_rank": 10
+      },
+      "heat_only_probes": [
+        {
+          "cross_sector_operator_2norm": 0.001333242156308884,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.003482550787372085,
+          "time": 0.025,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.0026561919295002186,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.006930405434231679,
+          "time": 0.05,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.005271512848707623,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.013723229708214324,
+          "time": 0.1,
+          "universal_upper": 0.5
+        },
+        {
+          "cross_sector_operator_2norm": 0.020137506380710244,
+          "heat_only_bound_verified": true,
+          "heat_only_initial_cycle_to_gradient_l2": 0.0,
+          "heat_only_initial_cycle_to_visible_signed_flux": 0.0,
+          "spectral_span_upper": 0.051721538634595,
+          "time": 0.4,
+          "universal_upper": 0.5
+        }
+      ],
+      "native_signed_joint_quartic_cycle": {
+        "max_abs_full_restricted_I_rate": 3.9058889709426193e-05,
+        "max_abs_joint_coupled_source": 3.917864056854654e-05,
+        "max_abs_quartic": 3.912815076493671e-05,
+        "max_abs_viscous_cycle": 5.048980360982734e-08,
+        "sampled_joint_positive_variation": 7.993900101560695e-07,
+        "sampled_joint_signed_quartic_minus_viscous_cycle_abs_L1": 7.993900101560695e-07,
+        "sampled_separate_abs_L1": 7.993900101560694e-07,
+        "sampled_separate_positive_variation": 7.993900101560694e-07,
+        "sampled_signed_cancellation_L1": 0.0,
+        "sampled_signed_cancellation_ratio": 0.0,
+        "signed_time_quadrature_not_certified": true
+      },
+      "original_native_C103_digest": "a25d30031165080abfd29b45ef49437bce8fef06e3cd990d5c6d6dbc16b270f2"
+    }
+  ],
+  "owner": "LawSpaceAPI.analyze_phi_functional_estimate -> existing C103/C107 FunctionalEstimateCalculus",
+  "parent_report": "reports/ATLAS_C107_SIGNED_CYCLE_COMPENSATION_CURRENT.json",
+  "predeclared_protocol": {
+    "cutoffs_squared": [
+      8,
+      12
+    ],
+    "falsification": "no measurable signed cancellation across held native trajectories preserves negative result",
+    "high_frequency_radius": "1/2",
+    "joint_hypothesis": "quartic signed source and viscous leakage may mutually cancel",
+    "kind": "SIGNED_SHELL_HEAT_CYCLE_MEMORY",
+    "low_mediator_radius": "11/10",
+    "native_fields": [
+      "C48_PHASE_SIGNED",
+      "C48_PHASE_REVERSED",
+      "SINGLE_SPHERE_MIXED_HELICITY"
+    ],
+    "no_external_evidence": true,
+    "no_parallel_solver": true,
+    "no_regression": true,
+    "not_a_global_PDE_claim": true,
+    "parent": "ATLAS-C107-SIGNED-CYCLE-VISCOUS-LEAKAGE-OPEN",
+    "positive_hypothesis": "heat cycle cross-block is a uniform l2 contraction <=1/2",
+    "stage": "C108",
+    "time_horizon": "1/10",
+    "time_samples": 11,
+    "viscosity": "1/100"
+  },
+  "predeclared_protocol_digest": "946c9088ce4264962322ccec00e6c7dd29e97bc6134543332e03eda968f9a55a",
+  "schema": "atlas-c108-native-heat-cycle-memory-and-joint-signed-source/v1",
+  "status": "PASS_EXACT_HEAT_OPERATOR_AND_NEGATIVE_JOINT_SOURCE_WITNESS",
+  "theorems": {
+    "conditional_quartic_bound": "||g_from_cycles(t)||<=0.5(||C a0||+int_0^t ||C r4(s)||ds)",
+    "exact_finite_N_duhamel": "P a(t) = P exp(-nu Sigma t) a0 + int_0^t P exp(-nu Sigma(t-s)) r4(s) ds",
+    "native_joint_signed_source": "I_dot=-2nu w^T B Sigma P a + (sum_sigma R_sigma - 2nu w^T B Sigma C a)",
+    "proof": "For unit x in ran P, y in ker P, x perpendicular y, T=exp(-nu Sigma t) selfadjoint with spectrum [m,M]. Because <x,Ty>=<x,(T-mI)y>, the spectral midpoint and polarization identity bound |<x,Ty>|<=(M-m)/2. Duhamel follows by variation of constants in the original C103 edge evolution; signs remain unchanged.",
+    "spectral_span": "||H(t)||<=(max_e exp(-nu sigma_e t)-min_e exp(-nu sigma_e t))/2",
+    "statement_scope": "exact finite graph and all finite cutoffs; not uniform PDE critical flux bound",
+    "uniform_heat_cross_block": "H(t)=P exp(-nu Sigma t) (Id-P); ||H(t)||<=0.5 at all t>=0, every finite N"
+  }
+}

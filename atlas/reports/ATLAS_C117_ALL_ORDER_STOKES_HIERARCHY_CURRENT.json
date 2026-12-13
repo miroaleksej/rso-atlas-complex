@@ -1,0 +1,4227 @@
+{
+  "certified_true_3D_Galerkin_sextic": {
+    "H6_at_a_b_d_equals_1": "-5/1728 + 5*sqrt(2)/1728",
+    "T6_at_a_b_d_equals_1": "-5/144 + 5*sqrt(2)/144",
+    "T7_at_a_b_d_equals_1": "35/1728 - 35*sqrt(2)/1728",
+    "scope": "EXACT_INVARIANT_3D_GALERKIN_N2_2_SHEAR_VERTICAL_SUBSPACE",
+    "source_H6_generated_by_same_existing_exact_Lie_owner": true
+  },
+  "digest": "4d0bf16945ce7fd4963fa5b4acab0ae4cb1236a3e31725b440700cfa656646d2",
+  "general_stokes_lie_polynomial_certificate": {
+    "certificates": [
+      {
+        "corrector": [
+          {
+            "coefficient": "1 - sqrt(2)",
+            "powers": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "homological_residual_exact_zero": true,
+        "next_source": [
+          {
+            "coefficient": "1 - sqrt(2)",
+            "powers": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "-1/2 + sqrt(2)/2",
+            "powers": [
+              2,
+              2,
+              0
+            ]
+          }
+        ],
+        "nonlinear_lie_residual_exact_zero": true,
+        "order": 3,
+        "source": [
+          {
+            "coefficient": "4 - 4*sqrt(2)",
+            "powers": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "corrector": [
+          {
+            "coefficient": "1/6 - sqrt(2)/6",
+            "powers": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "-1/8 + sqrt(2)/8",
+            "powers": [
+              2,
+              2,
+              0
+            ]
+          }
+        ],
+        "homological_residual_exact_zero": true,
+        "next_source": [
+          {
+            "coefficient": "-5/12 + 5*sqrt(2)/12",
+            "powers": [
+              3,
+              1,
+              1
+            ]
+          }
+        ],
+        "nonlinear_lie_residual_exact_zero": true,
+        "order": 4,
+        "source": [
+          {
+            "coefficient": "1 - sqrt(2)",
+            "powers": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "-1/2 + sqrt(2)/2",
+            "powers": [
+              2,
+              2,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "corrector": [
+          {
+            "coefficient": "-5/72 + 5*sqrt(2)/72",
+            "powers": [
+              3,
+              1,
+              1
+            ]
+          }
+        ],
+        "homological_residual_exact_zero": true,
+        "next_source": [
+          {
+            "coefficient": "-5/72 + 5*sqrt(2)/72",
+            "powers": [
+              4,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "5/144 - 5*sqrt(2)/144",
+            "powers": [
+              4,
+              2,
+              0
+            ]
+          }
+        ],
+        "nonlinear_lie_residual_exact_zero": true,
+        "order": 5,
+        "source": [
+          {
+            "coefficient": "-5/12 + 5*sqrt(2)/12",
+            "powers": [
+              3,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "corrector": [
+          {
+            "coefficient": "-5/576 + 5*sqrt(2)/576",
+            "powers": [
+              4,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "5/864 - 5*sqrt(2)/864",
+            "powers": [
+              4,
+              2,
+              0
+            ]
+          }
+        ],
+        "homological_residual_exact_zero": true,
+        "next_source": [
+          {
+            "coefficient": "35/1728 - 35*sqrt(2)/1728",
+            "powers": [
+              5,
+              1,
+              1
+            ]
+          }
+        ],
+        "nonlinear_lie_residual_exact_zero": true,
+        "order": 6,
+        "source": [
+          {
+            "coefficient": "-5/72 + 5*sqrt(2)/72",
+            "powers": [
+              4,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "5/144 - 5*sqrt(2)/144",
+            "powers": [
+              4,
+              2,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "corrector": [
+          {
+            "coefficient": "35/13824 - 35*sqrt(2)/13824",
+            "powers": [
+              5,
+              1,
+              1
+            ]
+          }
+        ],
+        "homological_residual_exact_zero": true,
+        "next_source": [
+          {
+            "coefficient": "35/13824 - 35*sqrt(2)/13824",
+            "powers": [
+              6,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "-35/27648 + 35*sqrt(2)/27648",
+            "powers": [
+              6,
+              2,
+              0
+            ]
+          }
+        ],
+        "nonlinear_lie_residual_exact_zero": true,
+        "order": 7,
+        "source": [
+          {
+            "coefficient": "35/1728 - 35*sqrt(2)/1728",
+            "powers": [
+              5,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "corrector": [
+          {
+            "coefficient": "7/27648 - 7*sqrt(2)/27648",
+            "powers": [
+              6,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "-35/221184 + 35*sqrt(2)/221184",
+            "powers": [
+              6,
+              2,
+              0
+            ]
+          }
+        ],
+        "homological_residual_exact_zero": true,
+        "next_source": [
+          {
+            "coefficient": "-7/12288 + 7*sqrt(2)/12288",
+            "powers": [
+              7,
+              1,
+              1
+            ]
+          }
+        ],
+        "nonlinear_lie_residual_exact_zero": true,
+        "order": 8,
+        "source": [
+          {
+            "coefficient": "35/13824 - 35*sqrt(2)/13824",
+            "powers": [
+              6,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "-35/27648 + 35*sqrt(2)/27648",
+            "powers": [
+              6,
+              2,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "corrector": [
+          {
+            "coefficient": "-7/122880 + 7*sqrt(2)/122880",
+            "powers": [
+              7,
+              1,
+              1
+            ]
+          }
+        ],
+        "homological_residual_exact_zero": true,
+        "next_source": [
+          {
+            "coefficient": "-7/122880 + 7*sqrt(2)/122880",
+            "powers": [
+              8,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "7/245760 - 7*sqrt(2)/245760",
+            "powers": [
+              8,
+              2,
+              0
+            ]
+          }
+        ],
+        "nonlinear_lie_residual_exact_zero": true,
+        "order": 9,
+        "source": [
+          {
+            "coefficient": "-7/12288 + 7*sqrt(2)/12288",
+            "powers": [
+              7,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "corrector": [
+          {
+            "coefficient": "-7/1474560 + 7*sqrt(2)/1474560",
+            "powers": [
+              8,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "7/2457600 - 7*sqrt(2)/2457600",
+            "powers": [
+              8,
+              2,
+              0
+            ]
+          }
+        ],
+        "homological_residual_exact_zero": true,
+        "next_source": [
+          {
+            "coefficient": "77/7372800 - 77*sqrt(2)/7372800",
+            "powers": [
+              9,
+              1,
+              1
+            ]
+          }
+        ],
+        "nonlinear_lie_residual_exact_zero": true,
+        "order": 10,
+        "source": [
+          {
+            "coefficient": "-7/122880 + 7*sqrt(2)/122880",
+            "powers": [
+              8,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "7/245760 - 7*sqrt(2)/245760",
+            "powers": [
+              8,
+              2,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "corrector": [
+          {
+            "coefficient": "77/88473600 - 77*sqrt(2)/88473600",
+            "powers": [
+              9,
+              1,
+              1
+            ]
+          }
+        ],
+        "homological_residual_exact_zero": true,
+        "next_source": [
+          {
+            "coefficient": "77/88473600 - 77*sqrt(2)/88473600",
+            "powers": [
+              10,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "-77/176947200 + 77*sqrt(2)/176947200",
+            "powers": [
+              10,
+              2,
+              0
+            ]
+          }
+        ],
+        "nonlinear_lie_residual_exact_zero": true,
+        "order": 11,
+        "source": [
+          {
+            "coefficient": "77/7372800 - 77*sqrt(2)/7372800",
+            "powers": [
+              9,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "corrector": [
+          {
+            "coefficient": "11/176947200 - 11*sqrt(2)/176947200",
+            "powers": [
+              10,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "-77/2123366400 + 77*sqrt(2)/2123366400",
+            "powers": [
+              10,
+              2,
+              0
+            ]
+          }
+        ],
+        "homological_residual_exact_zero": true,
+        "next_source": [
+          {
+            "coefficient": "-143/1061683200 + 143*sqrt(2)/1061683200",
+            "powers": [
+              11,
+              1,
+              1
+            ]
+          }
+        ],
+        "nonlinear_lie_residual_exact_zero": true,
+        "order": 12,
+        "source": [
+          {
+            "coefficient": "77/88473600 - 77*sqrt(2)/88473600",
+            "powers": [
+              10,
+              0,
+              2
+            ]
+          },
+          {
+            "coefficient": "-77/176947200 + 77*sqrt(2)/176947200",
+            "powers": [
+              10,
+              2,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "claim_boundary": {
+      "analytic_inequalities_proved_inside_artifact": false,
+      "conditional_chain_is_unconditional_theorem": false,
+      "exponent_arithmetic_may_be_exact": true,
+      "pde_global_regularity_proved": false
+    },
+    "component": "FUNCTIONAL-ESTIMATE-CALCULUS/1.0.0-COMPONENT",
+    "computability_without_any_fixed_degree_ceiling": true,
+    "coordinate_count": 3,
+    "digest": "9a905cae1263855594b1294c6421862a9d8fd9e595f2965a37934dae2a1f7b72",
+    "external_formal_kernel_executed": false,
+    "induction_theorem": "At every finite degree m, all monomial rates nu*sum_j r_j*alpha_j are positive; the diagonal Stokes Lie operator has an exact inverse. Since the quadratic B increases polynomial degree by one, repeated application is a terminating finite arithmetic algorithm for each specified m.",
+    "initial_homogeneous_source": [
+      {
+        "coefficient": "4 - 4*sqrt(2)",
+        "powers": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "quadratic_generator": [
+      [],
+      [
+        {
+          "coefficient": "1",
+          "powers": [
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": "-1/2",
+          "powers": [
+            1,
+            1,
+            0
+          ]
+        }
+      ]
+    ],
+    "requested_order": 12,
+    "schema": "atlas-existing-exact-Lie-Stokes-sparse-polynomial-recursion/v1",
+    "scientific_boundary": {
+      "N_uniform_G17_proved": false,
+      "any_fixed_order_and_finite_dimension_computable_in_exact_arithmetic": true,
+      "full_infinite_normal_form_series_converges": false,
+      "requires_mean_zero_strictly_positive_Stokes_spectrum": true,
+      "uniform_complexity_in_dimension_or_order_proved": false
+    },
+    "status": "EXACT_FINITE_ORDER_CONSTRUCTIVE_RECURSION",
+    "stokes_rates": [
+      "1",
+      "1",
+      "2"
+    ],
+    "theorem_verified": false,
+    "verified": false,
+    "viscosity": "1"
+  },
+  "independent_4_axis_certificate": {
+    "all_orders_homological_residual_exact_zero": true,
+    "computed_orders": 8,
+    "coordinate_count": 4,
+    "last_corrector_at_order_10": [
+      {
+        "coefficient": "16963/42959513861435179008",
+        "powers": [
+          0,
+          2,
+          1,
+          7
+        ]
+      },
+      {
+        "coefficient": "-443835263/25429539214759680000000",
+        "powers": [
+          0,
+          2,
+          3,
+          5
+        ]
+      },
+      {
+        "coefficient": "20820039353/94660162301472768000000",
+        "powers": [
+          0,
+          2,
+          5,
+          3
+        ]
+      },
+      {
+        "coefficient": "-391/293462507520000",
+        "powers": [
+          0,
+          2,
+          7,
+          1
+        ]
+      },
+      {
+        "coefficient": "1010978021/249853240981792468500480",
+        "powers": [
+          0,
+          4,
+          1,
+          5
+        ]
+      },
+      {
+        "coefficient": "-10823735372327/15559981787873095372800000",
+        "powers": [
+          0,
+          4,
+          3,
+          3
+        ]
+      },
+      {
+        "coefficient": "1879501/74163242926080000",
+        "powers": [
+          0,
+          4,
+          5,
+          1
+        ]
+      },
+      {
+        "coefficient": "3251625439/241033277140579123200000",
+        "powers": [
+          0,
+          6,
+          1,
+          3
+        ]
+      },
+      {
+        "coefficient": "-115294999/9898320822534144000",
+        "powers": [
+          0,
+          6,
+          3,
+          1
+        ]
+      },
+      {
+        "coefficient": "1/43486543872000",
+        "powers": [
+          0,
+          8,
+          1,
+          1
+        ]
+      },
+      {
+        "coefficient": "1/6798191927374848",
+        "powers": [
+          1,
+          1,
+          0,
+          8
+        ]
+      },
+      {
+        "coefficient": "-123330968461/6952153470879576960000000",
+        "powers": [
+          1,
+          1,
+          2,
+          6
+        ]
+      },
+      {
+        "coefficient": "219463159627/611346881530344960000000",
+        "powers": [
+          1,
+          1,
+          4,
+          4
+        ]
+      },
+      {
+        "coefficient": "-34003022887/11432980641606451200000",
+        "powers": [
+          1,
+          1,
+          6,
+          2
+        ]
+      },
+      {
+        "coefficient": "4612559351/1287281509854041519161344",
+        "powers": [
+          1,
+          3,
+          0,
+          6
+        ]
+      },
+      {
+        "coefficient": "-1037911281050679089513/982955767964357176009574400000000",
+        "powers": [
+          1,
+          3,
+          2,
+          4
+        ]
+      },
+      {
+        "coefficient": "175238112768659175847/3262988804222655137710080000000",
+        "powers": [
+          1,
+          3,
+          4,
+          2
+        ]
+      },
+      {
+        "coefficient": "2479963678691/134254474820883153074257920",
+        "powers": [
+          1,
+          5,
+          0,
+          4
+        ]
+      },
+      {
+        "coefficient": "-96364049218558714669/4177743078175053421310115840000",
+        "powers": [
+          1,
+          5,
+          2,
+          2
+        ]
+      },
+      {
+        "coefficient": "4078037/97289892790272000000",
+        "powers": [
+          1,
+          7,
+          0,
+          2
+        ]
+      },
+      {
+        "coefficient": "-12697/3859801920975000000",
+        "powers": [
+          2,
+          0,
+          1,
+          7
+        ]
+      },
+      {
+        "coefficient": "1595530459/13208111638001280000000",
+        "powers": [
+          2,
+          0,
+          3,
+          5
+        ]
+      },
+      {
+        "coefficient": "-1181063771/816035881909248000000",
+        "powers": [
+          2,
+          0,
+          5,
+          3
+        ]
+      },
+      {
+        "coefficient": "391/45649723392000",
+        "powers": [
+          2,
+          0,
+          7,
+          1
+        ]
+      },
+      {
+        "coefficient": "-3519348660180800827/8080797599199273940992000000000",
+        "powers": [
+          2,
+          2,
+          1,
+          5
+        ]
+      },
+      {
+        "coefficient": "382084920015905677/10576719646658836070400000000",
+        "powers": [
+          2,
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "coefficient": "-390230803/348155223736320000",
+        "powers": [
+          2,
+          2,
+          5,
+          1
+        ]
+      },
+      {
+        "coefficient": "-90443757782448611/6643854114045819113963520000",
+        "powers": [
+          2,
+          4,
+          1,
+          3
+        ]
+      },
+      {
+        "coefficient": "1631593577/705008605593600000",
+        "powers": [
+          2,
+          4,
+          3,
+          1
+        ]
+      },
+      {
+        "coefficient": "-4641111157/22334672625205248000",
+        "powers": [
+          2,
+          6,
+          1,
+          1
+        ]
+      },
+      {
+        "coefficient": "-2364293/65007190248000000000",
+        "powers": [
+          3,
+          1,
+          0,
+          6
+        ]
+      },
+      {
+        "coefficient": "268484899365365942223361/33170404305090288213295718400000000",
+        "powers": [
+          3,
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "coefficient": "-1691915209676075767/4364878008026738442240000000",
+        "powers": [
+          3,
+          1,
+          4,
+          2
+        ]
+      },
+      {
+        "coefficient": "-335356209592462908601/148417315905293331382886400000000",
+        "powers": [
+          3,
+          3,
+          0,
+          4
+        ]
+      },
+      {
+        "coefficient": "105217731662914731937/122331357351783530496000000000",
+        "powers": [
+          3,
+          3,
+          2,
+          2
+        ]
+      },
+      {
+        "coefficient": "-17079310591906163/366374372722606608482304000",
+        "powers": [
+          3,
+          5,
+          0,
+          2
+        ]
+      },
+      {
+        "coefficient": "177660559/541284359616000000000",
+        "powers": [
+          4,
+          0,
+          1,
+          5
+        ]
+      },
+      {
+        "coefficient": "-29081523681239/744530989619876659200000",
+        "powers": [
+          4,
+          0,
+          3,
+          3
+        ]
+      },
+      {
+        "coefficient": "437489/343348346880000",
+        "powers": [
+          4,
+          0,
+          5,
+          1
+        ]
+      },
+      {
+        "coefficient": "699868807832021389/6268562481648255447859200000",
+        "powers": [
+          4,
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "coefficient": "-3109859861/176252151398400000",
+        "powers": [
+          4,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "coefficient": "30781833589/4195092529152000000",
+        "powers": [
+          4,
+          4,
+          1,
+          1
+        ]
+      },
+      {
+        "coefficient": "14383645711/7436584303948800000000",
+        "powers": [
+          5,
+          1,
+          0,
+          4
+        ]
+      },
+      {
+        "coefficient": "-675604859662039/463322628810619748352000",
+        "powers": [
+          5,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "coefficient": "167237503782733/392379088293303681024000",
+        "powers": [
+          5,
+          3,
+          0,
+          2
+        ]
+      },
+      {
+        "coefficient": "-10603871/910113376972800000",
+        "powers": [
+          6,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "coefficient": "30533/5394923520000",
+        "powers": [
+          6,
+          0,
+          3,
+          1
+        ]
+      },
+      {
+        "coefficient": "-523739/34527510528000",
+        "powers": [
+          6,
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "coefficient": "-150711/3048754452889600",
+        "powers": [
+          7,
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "coefficient": "3/12845056000",
+        "powers": [
+          8,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "source_term_at_order_10": [
+      {
+        "coefficient": "16963/511422784064704512",
+        "powers": [
+          0,
+          2,
+          1,
+          7
+        ]
+      },
+      {
+        "coefficient": "-8432869997/6357384803689920000000",
+        "powers": [
+          0,
+          2,
+          3,
+          5
+        ]
+      },
+      {
+        "coefficient": "20820039353/1392061210315776000000",
+        "powers": [
+          0,
+          2,
+          5,
+          3
+        ]
+      },
+      {
+        "coefficient": "-391/4891041792000",
+        "powers": [
+          0,
+          2,
+          7,
+          1
+        ]
+      },
+      {
+        "coefficient": "1010978021/3470183902524895395840",
+        "powers": [
+          0,
+          4,
+          1,
+          5
+        ]
+      },
+      {
+        "coefficient": "-10823735372327/243124715435517115200000",
+        "powers": [
+          0,
+          4,
+          3,
+          3
+        ]
+      },
+      {
+        "coefficient": "1879501/1324343623680000",
+        "powers": [
+          0,
+          4,
+          5,
+          1
+        ]
+      },
+      {
+        "coefficient": "3251625439/4017221285676318720000",
+        "powers": [
+          0,
+          6,
+          1,
+          3
+        ]
+      },
+      {
+        "coefficient": "-115294999/190352323510272000",
+        "powers": [
+          0,
+          6,
+          3,
+          1
+        ]
+      },
+      {
+        "coefficient": "1/905969664000",
+        "powers": [
+          0,
+          8,
+          1,
+          1
+        ]
+      },
+      {
+        "coefficient": "1/79048743341568",
+        "powers": [
+          1,
+          1,
+          0,
+          8
+        ]
+      },
+      {
+        "coefficient": "-123330968461/89130172703584320000000",
+        "powers": [
+          1,
+          1,
+          2,
+          6
+        ]
+      },
+      {
+        "coefficient": "219463159627/8733526879004928000000",
+        "powers": [
+          1,
+          1,
+          4,
+          4
+        ]
+      },
+      {
+        "coefficient": "-34003022887/184402913574297600000",
+        "powers": [
+          1,
+          1,
+          6,
+          2
+        ]
+      },
+      {
+        "coefficient": "4612559351/17395696079108669177856",
+        "powers": [
+          1,
+          3,
+          0,
+          6
+        ]
+      },
+      {
+        "coefficient": "-1037911281050679089513/14893269211581169333478400000000",
+        "powers": [
+          1,
+          3,
+          2,
+          4
+        ]
+      },
+      {
+        "coefficient": "175238112768659175847/56258427659011295477760000000",
+        "powers": [
+          1,
+          3,
+          4,
+          2
+        ]
+      },
+      {
+        "coefficient": "2479963678691/2165394755175534727004160",
+        "powers": [
+          1,
+          5,
+          0,
+          4
+        ]
+      },
+      {
+        "coefficient": "-96364049218558714669/77365612558797285579816960000",
+        "powers": [
+          1,
+          5,
+          2,
+          2
+        ]
+      },
+      {
+        "coefficient": "4078037/1945797855805440000",
+        "powers": [
+          1,
+          7,
+          0,
+          2
+        ]
+      },
+      {
+        "coefficient": "-12697/48247524012187500",
+        "powers": [
+          2,
+          0,
+          1,
+          7
+        ]
+      },
+      {
+        "coefficient": "1595530459/183445994972240000000",
+        "powers": [
+          2,
+          0,
+          3,
+          5
+        ]
+      },
+      {
+        "coefficient": "-1181063771/12750560654832000000",
+        "powers": [
+          2,
+          0,
+          5,
+          3
+        ]
+      },
+      {
+        "coefficient": "391/815173632000",
+        "powers": [
+          2,
+          0,
+          7,
+          1
+        ]
+      },
+      {
+        "coefficient": "-3519348660180800827/118835258811754028544000000000",
+        "powers": [
+          2,
+          2,
+          1,
+          5
+        ]
+      },
+      {
+        "coefficient": "382084920015905677/176278660777647267840000000",
+        "powers": [
+          2,
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "coefficient": "-390230803/6695292764160000",
+        "powers": [
+          2,
+          2,
+          5,
+          1
+        ]
+      },
+      {
+        "coefficient": "-90443757782448611/118640252036532484177920000",
+        "powers": [
+          2,
+          4,
+          1,
+          3
+        ]
+      },
+      {
+        "coefficient": "1631593577/14687679283200000",
+        "powers": [
+          2,
+          4,
+          3,
+          1
+        ]
+      },
+      {
+        "coefficient": "-4641111157/507606196027392000",
+        "powers": [
+          2,
+          6,
+          1,
+          1
+        ]
+      },
+      {
+        "coefficient": "-2364293/928674146400000000",
+        "powers": [
+          3,
+          1,
+          0,
+          6
+        ]
+      },
+      {
+        "coefficient": "268484899365365942223361/535006521049843358278963200000000",
+        "powers": [
+          3,
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "coefficient": "-1691915209676075767/80831074222717378560000000",
+        "powers": [
+          3,
+          1,
+          4,
+          2
+        ]
+      },
+      {
+        "coefficient": "-335356209592462908601/2558919239746436747980800000000",
+        "powers": [
+          3,
+          3,
+          0,
+          4
+        ]
+      },
+      {
+        "coefficient": "105217731662914731937/2446627147035670609920000000",
+        "powers": [
+          3,
+          3,
+          2,
+          2
+        ]
+      },
+      {
+        "coefficient": "-17079310591906163/7964660276578404532224000",
+        "powers": [
+          3,
+          5,
+          0,
+          2
+        ]
+      },
+      {
+        "coefficient": "177660559/8457568119000000000",
+        "powers": [
+          4,
+          0,
+          1,
+          5
+        ]
+      },
+      {
+        "coefficient": "-29081523681239/13295196243212083200000",
+        "powers": [
+          4,
+          0,
+          3,
+          3
+        ]
+      },
+      {
+        "coefficient": "437489/7153090560000",
+        "powers": [
+          4,
+          0,
+          5,
+          1
+        ]
+      },
+      {
+        "coefficient": "699868807832021389/120549278493235681689600000",
+        "powers": [
+          4,
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "coefficient": "-3109859861/4005730713600000",
+        "powers": [
+          4,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "coefficient": "30781833589/104877313228800000",
+        "powers": [
+          4,
+          4,
+          1,
+          1
+        ]
+      },
+      {
+        "coefficient": "14383645711/137714524147200000000",
+        "powers": [
+          5,
+          1,
+          0,
+          4
+        ]
+      },
+      {
+        "coefficient": "-675604859662039/10072231061100429312000",
+        "powers": [
+          5,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "coefficient": "167237503782733/9342359245078659072000",
+        "powers": [
+          5,
+          3,
+          0,
+          2
+        ]
+      },
+      {
+        "coefficient": "-10603871/18960695353600000",
+        "powers": [
+          6,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "coefficient": "30533/134873088000",
+        "powers": [
+          6,
+          0,
+          3,
+          1
+        ]
+      },
+      {
+        "coefficient": "-1571217/2877292544000",
+        "powers": [
+          6,
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "coefficient": "-150711/80230380339200",
+        "powers": [
+          7,
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "coefficient": "3/401408000",
+        "powers": [
+          8,
+          0,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "invariant_shear_hierarchy": {
+    "all_requested_homological_equations_certified": true,
+    "certificates": [
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "1",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-1/2",
+          "0",
+          "1"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 3,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "4",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-1/8",
+          "0",
+          "1/6"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-5/12",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 4,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-1/2",
+          "0",
+          "1"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-5/72",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "5/144",
+          "0",
+          "-5/72"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 5,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-5/12",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "5/864",
+          "0",
+          "-5/576"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "35/1728",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 6,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "5/144",
+          "0",
+          "-5/72"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "35/13824",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-35/27648",
+          "0",
+          "35/13824"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 7,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "35/1728",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-35/221184",
+          "0",
+          "7/27648"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-7/12288",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 8,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-35/27648",
+          "0",
+          "35/13824"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-7/122880",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "7/245760",
+          "0",
+          "-7/122880"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 9,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-7/12288",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "7/2457600",
+          "0",
+          "-7/1474560"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "77/7372800",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 10,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "7/245760",
+          "0",
+          "-7/122880"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "77/88473600",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-77/176947200",
+          "0",
+          "77/88473600"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 11,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "77/7372800",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-77/2123366400",
+          "0",
+          "11/176947200"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-143/1061683200",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 12,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-77/176947200",
+          "0",
+          "77/88473600"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-143/14863564800",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "143/29727129600",
+          "0",
+          "-143/14863564800"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 13,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-143/1061683200",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "143/416179814400",
+          "0",
+          "-143/237817036800"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "143/110981283840",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 14,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "143/29727129600",
+          "0",
+          "-143/14863564800"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "143/1775700541440",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-143/3551401082880",
+          "0",
+          "143/1775700541440"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 15,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "143/110981283840",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-143/56822417326080",
+          "0",
+          "143/31962609745920"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-2431/255700877967360",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 16,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-143/3551401082880",
+          "0",
+          "143/1775700541440"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-2431/4602615803412480",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "2431/9205231606824960",
+          "0",
+          "-2431/4602615803412480"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 17,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-2431/255700877967360",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "2431/165694168922849280",
+          "0",
+          "-2431/92052316068249600"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "46189/828470844614246400",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 18,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "2431/9205231606824960",
+          "0",
+          "-2431/4602615803412480"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "46189/16569416892284928000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-46189/33138833784569856000",
+          "0",
+          "46189/16569416892284928000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 19,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "46189/828470844614246400",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-46189/662776675691397120000",
+          "0",
+          "4199/33138833784569856000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-4199/15780397040271360000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 20,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-46189/33138833784569856000",
+          "0",
+          "46189/16569416892284928000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-4199/347168734885969920000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "4199/694337469771939840000",
+          "0",
+          "-4199/347168734885969920000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 21,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-4199/15780397040271360000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "4199/15275424334982676480000",
+          "0",
+          "-4199/8332049637263278080000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "96577/91652546009896058880000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 22,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "4199/694337469771939840000",
+          "0",
+          "-4199/347168734885969920000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "96577/2199661104237505413120000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-96577/4399322208475010826240000",
+          "0",
+          "96577/2199661104237505413120000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 23,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "96577/91652546009896058880000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-96577/105583733003400259829760000",
+          "0",
+          "7429/4399322208475010826240000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-7429/2111674660068005196595200",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 24,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-96577/4399322208475010826240000",
+          "0",
+          "96577/2199661104237505413120000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-7429/54903541161768135111475200",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "7429/109807082323536270222950400",
+          "0",
+          "-7429/54903541161768135111475200"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 25,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-7429/2111674660068005196595200",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "7429/2854984140411943025796710400",
+          "0",
+          "-7429/1537299152529507783121305600"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "7429/740181073440133377058406400",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 26,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "7429/109807082323536270222950400",
+          "0",
+          "-7429/54903541161768135111475200"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "7429/20725070056323734557635379200",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-7429/41450140112647469115270758400",
+          "0",
+          "7429/20725070056323734557635379200"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 27,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "7429/740181073440133377058406400",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-7429/1160603923154129135227581235200",
+          "0",
+          "7429/621752101689712036729061376000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-215441/8704529423655968514206859264000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 28,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-7429/41450140112647469115270758400",
+          "0",
+          "7429/20725070056323734557635379200"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-215441/261135882709679055426205777920000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "215441/522271765419358110852411555840000",
+          "0",
+          "-215441/261135882709679055426205777920000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 29,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-215441/8704529423655968514206859264000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "215441/15668152962580743325572346675200000",
+          "0",
+          "-215441/8356348246709729773638584893440000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "6678671/125345223700645946604578773401600000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 30,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "215441/522271765419358110852411555840000",
+          "0",
+          "-215441/261135882709679055426205777920000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "6678671/4011047158420670291346520748851200000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-6678671/8022094316841340582693041497702400000",
+          "0",
+          "6678671/4011047158420670291346520748851200000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 31,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "6678671/125345223700645946604578773401600000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-6678671/256707018138922898646177327926476800000",
+          "0",
+          "392863/8022094316841340582693041497702400000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-392863/3889500274832165131002686786764800000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 32,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-6678671/8022094316841340582693041497702400000",
+          "0",
+          "6678671/4011047158420670291346520748851200000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-392863/132243009344293614454091350750003200000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "392863/264486018688587228908182701500006400000",
+          "0",
+          "-392863/132243009344293614454091350750003200000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 33,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-392863/3889500274832165131002686786764800000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "392863/8992524635411965782878211851000217600000",
+          "0",
+          "-392863/4760748336394570120347288627000115200000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "392863/2312363477677362629882968761685770240000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 34,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "392863/264486018688587228908182701500006400000",
+          "0",
+          "-392863/132243009344293614454091350750003200000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "392863/83245085196385054675786875420687728640000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-392863/166490170392770109351573750841375457280000",
+          "0",
+          "392863/83245085196385054675786875420687728640000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 35,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "392863/2312363477677362629882968761685770240000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-392863/5993646134139723936656655030289516462080000",
+          "0",
+          "20677/166490170392770109351573750841375457280000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-765049/2996823067069861968328327515144758231040000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 36,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-392863/166490170392770109351573750841375457280000",
+          "0",
+          "392863/83245085196385054675786875420687728640000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-765049/113879276548654754796476445575500812779520000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "765049/227758553097309509592952891151001625559040000",
+          "0",
+          "-765049/113879276548654754796476445575500812779520000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 37,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-765049/2996823067069861968328327515144758231040000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "765049/8654825017697761364532209863738061771243520000",
+          "0",
+          "-765049/4555171061946190191859057823020032511180800000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "765049/2219185901973784965264669195830272249036800000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 38,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "765049/227758553097309509592952891151001625559040000",
+          "0",
+          "-765049/113879276548654754796476445575500812779520000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "765049/88767436078951398610586767833210889961472000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-765049/177534872157902797221173535666421779922944000000",
+          "0",
+          "765049/88767436078951398610586767833210889961472000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 39,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "765049/2219185901973784965264669195830272249036800000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-765049/7101394886316111888846941426656871196917760000000",
+          "0",
+          "765049/3728232315315958741644644248994857378381824000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-31367009/74564646306319174832892884979897147567636480000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 40,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-765049/177534872157902797221173535666421779922944000000",
+          "0",
+          "765049/88767436078951398610586767833210889961472000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-31367009/3131715144865405342981501169155680197840732160000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "31367009/6263430289730810685963002338311360395681464320000000",
+          "0",
+          "-31367009/3131715144865405342981501169155680197840732160000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 41,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-31367009/74564646306319174832892884979897147567636480000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "31367009/263064072168694048810446098209077136618621501440000000",
+          "0",
+          "-31367009/137795466374077835091186051442849928704992215040000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "1348781387/2893704793855634536914907080299848502804836515840000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 42,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "31367009/6263430289730810685963002338311360395681464320000000",
+          "0",
+          "-31367009/3131715144865405342981501169155680197840732160000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "1348781387/127323010929647919624255911533193334123412806696960000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-1348781387/254646021859295839248511823066386668246825613393920000000",
+          "0",
+          "1348781387/127323010929647919624255911533193334123412806696960000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 43,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "1348781387/2893704793855634536914907080299848502804836515840000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-1348781387/11204424961809016926934520214921013402860326989332480000000",
+          "0",
+          "58642669/254646021859295839248511823066386668246825613393920000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-58642669/124493610686766854743716891276900148920670299881472000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 44,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-1348781387/254646021859295839248511823066386668246825613393920000000",
+          "0",
+          "1348781387/127323010929647919624255911533193334123412806696960000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-58642669/5726706091591275318210976998737406850350833794547712000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "58642669/11453412183182550636421953997474813700701667589095424000000",
+          "0",
+          "-58642669/5726706091591275318210976998737406850350833794547712000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 45,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-58642669/124493610686766854743716891276900148920670299881472000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "58642669/526856960426397329275409883883841430232276709098389504000000",
+          "0",
+          "-58642669/274881892396381215274126895939395528816840022138290176000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "2756205443/6322283525116767951304918606606097162787320509180674048000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 46,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "58642669/11453412183182550636421953997474813700701667589095424000000",
+          "0",
+          "-58642669/5726706091591275318210976998737406850350833794547712000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "2756205443/303469609205604861662636093117092663813791384440672354304000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-2756205443/606939218411209723325272186234185327627582768881344708608000000",
+          "0",
+          "2756205443/303469609205604861662636093117092663813791384440672354304000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 47,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "2756205443/6322283525116767951304918606606097162787320509180674048000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-2756205443/29133082483738066719613064939240895726123972906304546013184000000",
+          "0",
+          "2756205443/15173480460280243083131804655854633190689569222033617715200000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-2756205443/7431908796871955795819659423275738705643870639363404595200000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 48,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-2756205443/606939218411209723325272186234185327627582768881344708608000000",
+          "0",
+          "2756205443/303469609205604861662636093117092663813791384440672354304000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-2756205443/371595439843597789790982971163786935282193531968170229760000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "2756205443/743190879687195579581965942327573870564387063936340459520000000000",
+          "0",
+          "-2756205443/371595439843597789790982971163786935282193531968170229760000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 49,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-2756205443/7431908796871955795819659423275738705643870639363404595200000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "2756205443/37159543984359778979098297116378693528219353196817022976000000000000",
+          "0",
+          "-2756205443/19322962871867085069131114500516920634674063662344851947520000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "2756205443/9472040623464257386828977696331823840526501795267084288000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 50,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "2756205443/743190879687195579581965942327573870564387063936340459520000000000",
+          "0",
+          "-2756205443/371595439843597789790982971163786935282193531968170229760000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "2756205443/492546112420141384115106840209254839707378093353888382976000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-2756205443/985092224840282768230213680418509679414756186707776765952000000000000",
+          "0",
+          "2756205443/492546112420141384115106840209254839707378093353888382976000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 51,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "2756205443/9472040623464257386828977696331823840526501795267084288000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-2756205443/51224795691694703947971111381762503329567321708804391829504000000000000",
+          "0",
+          "2756205443/26597490070687634742215769371299761344198417041109972680704000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-146078888479/691534741837878503297610003653793794949158843068859289698304000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 52,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-2756205443/985092224840282768230213680418509679414756186707776765952000000000000",
+          "0",
+          "2756205443/492546112420141384115106840209254839707378093353888382976000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-146078888479/37342876059245439178070940197304864927254577525718401643708416000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "146078888479/74685752118490878356141880394609729854509155051436803287416832000000000000",
+          "0",
+          "-146078888479/37342876059245439178070940197304864927254577525718401643708416000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 53,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-146078888479/691534741837878503297610003653793794949158843068859289698304000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "146078888479/4033030614398507431231661541308925412143494372777587377520508928000000000000",
+          "0",
+          "-146078888479/2091201059317744593971972651049072435926256341440230492047671296000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "146078888479/1026589610937801891586241119605908286727434931252476787005220454400000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 54,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "146078888479/74685752118490878356141880394609729854509155051436803287416832000000000000",
+          "0",
+          "-146078888479/37342876059245439178070940197304864927254577525718401643708416000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "146078888479/57489018212516905928829502697930864056736356150138700072292345446400000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-146078888479/114978036425033811857659005395861728113472712300277400144584690892800000000000",
+          "0",
+          "146078888479/57489018212516905928829502697930864056736356150138700072292345446400000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 55,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "146078888479/1026589610937801891586241119605908286727434931252476787005220454400000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-146078888479/6438770039801893464028904302168256774354471888815534408096742689996800000000000",
+          "0",
+          "5037203051/114978036425033811857659005395861728113472712300277400144584690892800000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-5037203051/56480438945630644421306178089195234862758525340487143930673181491200000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 56,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-146078888479/114978036425033811857659005395861728113472712300277400144584690892800000000000",
+          "0",
+          "146078888479/57489018212516905928829502697930864056736356150138700072292345446400000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-5037203051/3275865458846577376435758329173323622039994469748254347979044526489600000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "5037203051/6551730917693154752871516658346647244079988939496508695958089052979200000000000",
+          "0",
+          "-5037203051/3275865458846577376435758329173323622039994469748254347979044526489600000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 57,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-5037203051/56480438945630644421306178089195234862758525340487143930673181491200000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "5037203051/380000393226202975666547966184105540156639358490797504365569165072793600000000000",
+          "0",
+          "-5037203051/196551927530794642586145499750399417322399668184895260878742671589376000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "297194980009/5700005898393044634998219492761583102349590377361962565483537476091904000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 58,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "5037203051/6551730917693154752871516658346647244079988939496508695958089052979200000000000",
+          "0",
+          "-5037203051/3275865458846577376435758329173323622039994469748254347979044526489600000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "297194980009/342000353903582678099893169565694986140975422641717753929012248565514240000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-297194980009/684000707807165356199786339131389972281950845283435507858024497131028480000000000000",
+          "0",
+          "297194980009/342000353903582678099893169565694986140975422641717753929012248565514240000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 59,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "297194980009/5700005898393044634998219492761583102349590377361962565483537476091904000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-297194980009/41040042468429921371987180347883398336917050717006130471481469827861708800000000000000",
+          "0",
+          "9586934839/684000707807165356199786339131389972281950845283435507858024497131028480000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-584803025179/20520021234214960685993590173941699168458525358503065235740734913930854400000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 60,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-297194980009/684000707807165356199786339131389972281950845283435507858024497131028480000000000000",
+          "0",
+          "297194980009/342000353903582678099893169565694986140975422641717753929012248565514240000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-584803025179/1272241316521327562531602590784385348444428572227190044615925564663712972800000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "584803025179/2544482633042655125063205181568770696888857144454380089231851129327425945600000000000000",
+          "0",
+          "-584803025179/1272241316521327562531602590784385348444428572227190044615925564663712972800000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 61,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-584803025179/20520021234214960685993590173941699168458525358503065235740734913930854400000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "584803025179/157757923248644617753918721257263783207109142956171565532374770018300408627200000000000000",
+          "0",
+          "-584803025179/81423444257364964002022565810200662300443428622540162855419236138477630259200000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "584803025179/40065504317116093397820627620892389385932480750773730928857084449092167270400000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 62,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "584803025179/2544482633042655125063205181568770696888857144454380089231851129327425945600000000000000",
+          "0",
+          "-584803025179/1272241316521327562531602590784385348444428572227190044615925564663712972800000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "584803025179/2564192276295429977460520167737112920699678768049518779446853404741898705305600000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-584803025179/5128384552590859954921040335474225841399357536099037558893706809483797410611200000000000000",
+          "0",
+          "584803025179/2564192276295429977460520167737112920699678768049518779446853404741898705305600000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 63,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "584803025179/40065504317116093397820627620892389385932480750773730928857084449092167270400000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-584803025179/328216611365815037114946581470350453849558882310338403769197235806963034279116800000000000000",
+          "0",
+          "584803025179/169236690235498378512394331070649452766178798691268239443492324712965314550169600000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-584803025179/83316524423629970959947978373242807515657254740316671726026990627921385624698880000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 64,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-584803025179/5128384552590859954921040335474225841399357536099037558893706809483797410611200000000000000",
+          "0",
+          "584803025179/2564192276295429977460520167737112920699678768049518779446853404741898705305600000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-584803025179/5498890611959578083356566572634025296033378812860900333917781381442811451230126080000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "584803025179/10997781223919156166713133145268050592066757625721800667835562762885622902460252160000000000000",
+          "0",
+          "-584803025179/5498890611959578083356566572634025296033378812860900333917781381442811451230126080000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 65,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-584803025179/83316524423629970959947978373242807515657254740316671726026990627921385624698880000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "584803025179/725853560778664307003066787587691339076406003297638844077147142350451111562376642560000000000000",
+          "0",
+          "-584803025179/373924561613251309668246526939113720130269759274541222706409133938111178683648573440000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "39181802686993/12339510533237293219052135388990752764298902056059860349311501419957668896560402923520000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 66,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "584803025179/10997781223919156166713133145268050592066757625721800667835562762885622902460252160000000000000",
+          "0",
+          "-584803025179/5498890611959578083356566572634025296033378812860900333917781381442811451230126080000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "39181802686993/839086716260135938895545206451371187972325339812070503753182096557121484966107398799360000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-39181802686993/1678173432520271877791090412902742375944650679624141007506364193114242969932214797598720000000000000",
+          "0",
+          "39181802686993/839086716260135938895545206451371187972325339812070503753182096557121484966107398799360000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 67,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "39181802686993/12339510533237293219052135388990752764298902056059860349311501419957668896560402923520000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-39181802686993/114115793411378487689794148077386481564236246214441588510432765131768521955390606236712960000000000000",
+          "0",
+          "39181802686993/58736070138209515722688164451595983158062773786844935262722746758998503947627517915955200000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-39181802686993/28942411372451065718426052048612513440204845054387359404819904200086219336512110277427200000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 68,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-39181802686993/1678173432520271877791090412902742375944650679624141007506364193114242969932214797598720000000000000",
+          "0",
+          "39181802686993/839086716260135938895545206451371187972325339812070503753182096557121484966107398799360000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-39181802686993/2025968796071574600289823643402875940814339153807115158337393294006035353555847719419904000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "39181802686993/4051937592143149200579647286805751881628678307614230316674786588012070707111695438839808000000000000000",
+          "0",
+          "-39181802686993/2025968796071574600289823643402875940814339153807115158337393294006035353555847719419904000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 69,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-39181802686993/28942411372451065718426052048612513440204845054387359404819904200086219336512110277427200000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "39181802686993/283635631450020444040575310076402631714007481532996122167235061160844949497818680718786560000000000000000",
+          "0",
+          "-39181802686993/145869753317153371220867302325007067738632419074112291400292317168434545456021035798233088000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "2781907990776503/5105441366100367992730355581375247370852134667593930199010231100895209090960736252938158080000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 70,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "39181802686993/4051937592143149200579647286805751881628678307614230316674786588012070707111695438839808000000000000000",
+          "0",
+          "-39181802686993/2025968796071574600289823643402875940814339153807115158337393294006035353555847719419904000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "2781907990776503/367591778359226495476585601859017810701353696066762974328736639264455054549173010211547381760000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-2781907990776503/735183556718452990953171203718035621402707392133525948657473278528910109098346020423094763520000000000000000",
+          "0",
+          "2781907990776503/367591778359226495476585601859017810701353696066762974328736639264455054549173010211547381760000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 71,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "2781907990776503/5105441366100367992730355581375247370852134667593930199010231100895209090960736252938158080000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-2781907990776503/52933216083728615348628326667698564740994932233613868303338076054081527855080913470462822973440000000000000000",
+          "0",
+          "75186702453419/735183556718452990953171203718035621402707392133525948657473278528910109098346020423094763520000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-5488629279099587/26466608041864307674314163333849282370497466116806934151669038027040763927540456735231411486720000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 72,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-2781907990776503/735183556718452990953171203718035621402707392133525948657473278528910109098346020423094763520000000000000000",
+          "0",
+          "2781907990776503/367591778359226495476585601859017810701353696066762974328736639264455054549173010211547381760000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-5488629279099587/1958528995097958767899248086704846895416812492643713127223508814001016530637993798407124450017280000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "5488629279099587/3917057990195917535798496173409693790833624985287426254447017628002033061275987596814248900034560000000000000000",
+          "0",
+          "-5488629279099587/1958528995097958767899248086704846895416812492643713127223508814001016530637993798407124450017280000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 73,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-5488629279099587/26466608041864307674314163333849282370497466116806934151669038027040763927540456735231411486720000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "5488629279099587/289862291274497897649088716832317340521688248911269542829079304472150446534423082164254418602557440000000000000000",
+          "0",
+          "-5488629279099587/148848203627444866360342854589568364051677749440922197668986669864077256328487528678941458201313280000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "5488629279099587/73431780456206134071102474930853726265494356390854950850033423799611446455387180814944452712647884800000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 74,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "5488629279099587/3917057990195917535798496173409693790833624985287426254447017628002033061275987596814248900034560000000000000000",
+          "0",
+          "-5488629279099587/1958528995097958767899248086704846895416812492643713127223508814001016530637993798407124450017280000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "5488629279099587/5580815314671666189403788094744883196177571085704976264602540208770469930609425741935778406161239244800000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-5488629279099587/11161630629343332378807576189489766392355142171409952529205080417540939861218851483871556812322478489600000000000000",
+          "0",
+          "5488629279099587/5580815314671666189403788094744883196177571085704976264602540208770469930609425741935778406161239244800000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 75,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "5488629279099587/73431780456206134071102474930853726265494356390854950850033423799611446455387180814944452712647884800000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-5488629279099587/848283927830093260789375790401222245818990805027156392219586111733111429452632712774238317736508365209600000000000000",
+          "0",
+          "5488629279099587/435303594544389962773495471390100889301850544684988148638998136284096654587535207870990715680576661094400000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-5488629279099587/214825150554374267342763998867841997317796372701682462964700378945398349017225167520748664881323547033600000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 76,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-5488629279099587/11161630629343332378807576189489766392355142171409952529205080417540939861218851483871556812322478489600000000000000",
+          "0",
+          "5488629279099587/5580815314671666189403788094744883196177571085704976264602540208770469930609425741935778406161239244800000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-5488629279099587/16756361743241192852735591911691675790788117070731232111246629557741071223343563066618395860743236668620800000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "5488629279099587/33512723486482385705471183823383351581576234141462464222493259115482142446687126133236791721486473337241600000000000000",
+          "0",
+          "-5488629279099587/16756361743241192852735591911691675790788117070731232111246629557741071223343563066618395860743236668620800000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 77,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-5488629279099587/214825150554374267342763998867841997317796372701682462964700378945398349017225167520748664881323547033600000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "5488629279099587/2613992431945626085026752338223901423362946263034072209354474211007607110841595838392469754275944920304844800000000000000",
+          "0",
+          "-5488629279099587/1340508939459295428218847352935334063263049365658498568899730364619285697867485045329471668859458933489664000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "433601713048867373/52279848638912521700535046764478028467258925260681444187089484220152142216831916767849395085518898406096896000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 78,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "5488629279099587/33512723486482385705471183823383351581576234141462464222493259115482142446687126133236791721486473337241600000000000000",
+          "0",
+          "-5488629279099587/16756361743241192852735591911691675790788117070731232111246629557741071223343563066618395860743236668620800000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "433601713048867373/4182387891113001736042803741158242277380714020854515534967158737612171377346553341427951606841511872487751680000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-433601713048867373/8364775782226003472085607482316484554761428041709031069934317475224342754693106682855903213683023744975503360000000000000000",
+          "0",
+          "433601713048867373/4182387891113001736042803741158242277380714020854515534967158737612171377346553341427951606841511872487751680000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 79,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "433601713048867373/52279848638912521700535046764478028467258925260681444187089484220152142216831916767849395085518898406096896000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-433601713048867373/669182062578080277766848598585318764380914243336722485594745398017947420375448534628472257094641899598040268800000000000000000",
+          "0",
+          "10575651537777253/8364775782226003472085607482316484554761428041709031069934317475224342754693106682855903213683023744975503360000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-10575651537777253/4130753472704199245474374065341473854203174341584706701202132086530539631947213176718964549966925306160742400000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 80,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-433601713048867373/8364775782226003472085607482316484554761428041709031069934317475224342754693106682855903213683023744975503360000000000000000",
+          "0",
+          "433601713048867373/4182387891113001736042803741158242277380714020854515534967158737612171377346553341427951606841511872487751680000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-10575651537777253/338721784761744338128898673358000856044660296009945949498574831095504249819671480490955093097287875105180876800000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "10575651537777253/677443569523488676257797346716001712089320592019891898997149662191008499639342960981910186194575750210361753600000000000000000",
+          "0",
+          "-10575651537777253/338721784761744338128898673358000856044660296009945949498574831095504249819671480490955093097287875105180876800000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 81,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-10575651537777253/4130753472704199245474374065341473854203174341584706701202132086530539631947213176718964549966925306160742400000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "10575651537777253/55550372700926071453139382430712140391324288545631135717766272299662696970426122800516635267955211517249663795200000000000000000",
+          "0",
+          "-10575651537777253/28452629919986524402827488562072071907751464864835459757880285812022356984852404361240227820172181508835193651200000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "877779077635511999/1166557826719447500515927031044954948217810059458253850073091718292916636378948578810849340627059441862242939699200000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 82,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "10575651537777253/677443569523488676257797346716001712089320592019891898997149662191008499639342960981910186194575750210361753600000000000000000",
+          "0",
+          "-10575651537777253/338721784761744338128898673358000856044660296009945949498574831095504249819671480490955093097287875105180876800000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "877779077635511999/97990857444433590043337870607776215650296044994493323406139704336604997455831680620111344612672993116428406934732800000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-877779077635511999/195981714888867180086675741215552431300592089988986646812279408673209994911663361240222689225345986232856813869465600000000000000000",
+          "0",
+          "877779077635511999/97990857444433590043337870607776215650296044994493323406139704336604997455831680620111344612672993116428406934732800000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 83,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "877779077635511999/1166557826719447500515927031044954948217810059458253850073091718292916636378948578810849340627059441862242939699200000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-877779077635511999/16462464050664843127280762262106404229249735559074878332231470328549639572579722344178705894929062843559972365035110400000000000000000",
+          "0",
+          "20413466921756093/195981714888867180086675741215552431300592089988986646812279408673209994911663361240222689225345986232856813869465600000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-20413466921756093/96838023827440253689886836835920024877939620935734578424891001932644938662233660848110034676053310844470425676677120000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 84,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-877779077635511999/195981714888867180086675741215552431300592089988986646812279408673209994911663361240222689225345986232856813869465600000000000000000",
+          "0",
+          "877779077635511999/97990857444433590043337870607776215650296044994493323406139704336604997455831680620111344612672993116428406934732800000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-20413466921756093/8328070049159861817330267967889122139502807400473173744540626166207464724952094832937462982140584732624456608194232320000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "20413466921756093/16656140098319723634660535935778244279005614800946347489081252332414929449904189665874925964281169465248913216388464640000000000000000",
+          "0",
+          "-20413466921756093/8328070049159861817330267967889122139502807400473173744540626166207464724952094832937462982140584732624456608194232320000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 85,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-20413466921756093/96838023827440253689886836835920024877939620935734578424891001932644938662233660848110034676053310844470425676677120000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "20413466921756093/1432428048455496232580806090476929007994482872881385884060987700587683932691760311265243632928180574011406536609407959040000000000000000",
+          "0",
+          "-20413466921756093/732870164326067839925063581174242748276247051241639289519575102626256895795784345298496742428371456470952181521092444160000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "20413466921756093/362223184666907093296295792994165956044581875901040108613123326585391339301364676411900688786436466991390158682838794240000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 86,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "20413466921756093/16656140098319723634660535935778244279005614800946347489081252332414929449904189665874925964281169465248913216388464640000000000000000",
+          "0",
+          "-20413466921756093/8328070049159861817330267967889122139502807400473173744540626166207464724952094832937462982140584732624456608194232320000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "20413466921756093/31875640250687824210074029783486604131923205079291529557954852739514437858520091524247260613206409095242333964089813893120000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-20413466921756093/63751280501375648420148059566973208263846410158583059115909705479028875717040183048494521226412818190484667928179627786240000000000000000",
+          "0",
+          "20413466921756093/31875640250687824210074029783486604131923205079291529557954852739514437858520091524247260613206409095242333964089813893120000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 87,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "20413466921756093/362223184666907093296295792994165956044581875901040108613123326585391339301364676411900688786436466991390158682838794240000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-20413466921756093/5610112684121057060973029241893642327218484093955309202200054082154541063099536108267517867924328000762650777679807245189120000000000000000",
+          "0",
+          "20413466921756093/2868807622561904178906662680513794371873088457136237660215936746556299407266808237182253455188576818571810056768083250380800000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-1816798556036292277/126227535392723783871893157942606952362415892113994457049501216848477173919739562436019152028297380017159642497795663016755200000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 88,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-20413466921756093/63751280501375648420148059566973208263846410158583059115909705479028875717040183048494521226412818190484667928179627786240000000000000000",
+          "0",
+          "20413466921756093/31875640250687824210074029783486604131923205079291529557954852739514437858520091524247260613206409095242333964089813893120000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-1816798556036292277/11360478185345140548470384214834625712617430290259501134455109516362945652776560619241723682546764201544367824801609671507968000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "1816798556036292277/22720956370690281096940768429669251425234860580519002268910219032725891305553121238483447365093528403088735649603219343015936000000000000000000",
+          "0",
+          "-1816798556036292277/11360478185345140548470384214834625712617430290259501134455109516362945652776560619241723682546764201544367824801609671507968000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 89,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-1816798556036292277/126227535392723783871893157942606952362415892113994457049501216848477173919739562436019152028297380017159642497795663016755200000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "1816798556036292277/2044886073362125298724669158670232628271137452246710204201919712945330217499780911463510262858417556277986208464289740871434240000000000000000000",
+          "0",
+          "-1816798556036292277/1045163993051752930459275347764785565560803586703874104369870075505391000055443576970238578794302306542081839881748089778733056000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "1816798556036292277/516839337223394306271070226916652202749847927490926754908177509865303241785658911688579516986193448290040470271194110330142720000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 90,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "1816798556036292277/22720956370690281096940768429669251425234860580519002268910219032725891305553121238483447365093528403088735649603219343015936000000000000000000",
+          "0",
+          "-1816798556036292277/11360478185345140548470384214834625712617430290259501134455109516362945652776560619241723682546764201544367824801609671507968000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "1816798556036292277/47549219024552276176938460876332002652986009329165261451552330907607898244280619875349315562729797242683723264949858150373130240000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-1816798556036292277/95098438049104552353876921752664005305972018658330522903104661815215796488561239750698631125459594485367446529899716300746260480000000000000000000",
+          "0",
+          "1816798556036292277/47549219024552276176938460876332002652986009329165261451552330907607898244280619875349315562729797242683723264949858150373130240000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 91,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "1816798556036292277/516839337223394306271070226916652202749847927490926754908177509865303241785658911688579516986193448290040470271194110330142720000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-1816798556036292277/8749056300517618816556676801245088488149425716566408107085628886999853276947634057064274063542282692653805080750773899668655964160000000000000000000",
+          "0",
+          "38655288426304091/95098438049104552353876921752664005305972018658330522903104661815215796488561239750698631125459594485367446529899716300746260480000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-38655288426304091/47037937099557090411595036565833809076072181271862409177879725198923942349180828263786419696463885444375296133068676879939010560000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 92,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-1816798556036292277/95098438049104552353876921752664005305972018658330522903104661815215796488561239750698631125459594485367446529899716300746260480000000000000000000",
+          "0",
+          "1816798556036292277/47549219024552276176938460876332002652986009329165261451552330907607898244280619875349315562729797242683723264949858150373130240000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-38655288426304091/4421566087358366498689933437188378053150785039555066462720694168698850580822997856795923451467605231771277836508455626714266992640000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "38655288426304091/8843132174716732997379866874376756106301570079110132925441388337397701161645995713591846902935210463542555673016911253428533985280000000000000000000",
+          "0",
+          "-38655288426304091/4421566087358366498689933437188378053150785039555066462720694168698850580822997856795923451467605231771277836508455626714266992640000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 93,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-38655288426304091/47037937099557090411595036565833809076072181271862409177879725198923942349180828263786419696463885444375296133068676879939010560000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "38655288426304091/831254424423372901753707486191415073992347587436352494991490503715383909194723597077633608875909783573000233263589657822282194616320000000000000000000",
+          "0",
+          "-38655288426304091/424470344386403183874233609970084293102475363797286380421186640195089655759007794252408651340890102250042672304811740164569631293440000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "38655288426304091/210001117749062627811462943879936439745435179983920630313639706201781198112351224524875859084440366376336901035012124081418659692544000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 94,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "38655288426304091/8843132174716732997379866874376756106301570079110132925441388337397701161645995713591846902935210463542555673016911253428533985280000000000000000000",
+          "0",
+          "-38655288426304091/4421566087358366498689933437188378053150785039555066462720694168698850580822997856795923451467605231771277836508455626714266992640000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "38655288426304091/20160107303910012269900442612473898215561777278456380510109411795370995018785717554388082472106275172128342499361163911816191330484224000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-38655288426304091/40320214607820024539800885224947796431123554556912761020218823590741990037571435108776164944212550344256684998722327823632382660968448000000000000000000",
+          "0",
+          "38655288426304091/20160107303910012269900442612473898215561777278456380510109411795370995018785717554388082472106275172128342499361163911816191330484224000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 95,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "38655288426304091/210001117749062627811462943879936439745435179983920630313639706201781198112351224524875859084440366376336901035012124081418659692544000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-38655288426304091/3870740602350722355820884981594988457387861237463625057941007064711231043606857770442511834644404833048641759877343471068708735452971008000000000000000000",
+          "0",
+          "38655288426304091/1975690515783181202450243376022442025125054173288725289990722355946357511841000320330032082266414966868577564937394063357986750387453952000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-3749562977351496827/94833144757592697717611682049077217206002600317858813919554673085425160568368015375841539948787918409691723116994915041183364018597789696000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 96,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-38655288426304091/40320214607820024539800885224947796431123554556912761020218823590741990037571435108776164944212550344256684998722327823632382660968448000000000000000000",
+          "0",
+          "38655288426304091/20160107303910012269900442612473898215561777278456380510109411795370995018785717554388082472106275172128342499361163911816191330484224000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-3749562977351496827/9293648186244084376325944840809567286188254831150163764116357962371665735700065506832470914981216004149788865465501674035969673822583390208000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "3749562977351496827/18587296372488168752651889681619134572376509662300327528232715924743331471400131013664941829962432008299577730931003348071939347645166780416000000000000000000",
+          "0",
+          "-3749562977351496827/9293648186244084376325944840809567286188254831150163764116357962371665735700065506832470914981216004149788865465501674035969673822583390208000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 97,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-3749562977351496827/94833144757592697717611682049077217206002600317858813919554673085425160568368015375841539948787918409691723116994915041183364018597789696000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "3749562977351496827/1821555044503840537759885188798675188092897946905432097766806160624846484197212839339164299336318336813358617631238328111050056069226344480768000000000000000000",
+          "0",
+          "-3749562977351496827/929364818624408437632594484080956728618825483115016376411635796237166573570006550683247091498121600414978886546550167403596967382258339020800000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "3749562977351496827/459988647601979933777748785050170502043661097703391943880506606218395576817477989732112196802100590104383489300817759624002539411420794060800000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 98,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "3749562977351496827/18587296372488168752651889681619134572376509662300327528232715924743331471400131013664941829962432008299577730931003348071939347645166780416000000000000000000",
+          "0",
+          "-3749562977351496827/9293648186244084376325944840809567286188254831150163764116357962371665735700065506832470914981216004149788865465501674035969673822583390208000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "3749562977351496827/45998864760197993377774878505017050204366109770339194388050660621839557681747798973211219680210059010438348930081775962400253941142079406080000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-3749562977351496827/91997729520395986755549757010034100408732219540678388776101321243679115363495597946422439360420118020876697860163551924800507882284158812160000000000000000000000",
+          "0",
+          "3749562977351496827/45998864760197993377774878505017050204366109770339194388050660621839557681747798973211219680210059010438348930081775962400253941142079406080000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 99,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "3749562977351496827/459988647601979933777748785050170502043661097703391943880506606218395576817477989732112196802100590104383489300817759624002539411420794060800000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-3749562977351496827/9199772952039598675554975701003410040873221954067838877610132124367911536349559794642243936042011802087669786016355192480050788228415881216000000000000000000000000",
+          "0",
+          "3749562977351496827/4691884205540195324533037607511739120845343196574597827581167383427634883538275495267544407381426019064711590868341148164825901996492099420160000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-378705860712501179527/234594210277009766226651880375586956042267159828729891379058369171381744176913774763377220369071300953235579543417057408241295099824604971008000000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 100,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-3749562977351496827/91997729520395986755549757010034100408732219540678388776101321243679115363495597946422439360420118020876697860163551924800507882284158812160000000000000000000000",
+          "0",
+          "3749562977351496827/45998864760197993377774878505017050204366109770339194388050660621839557681747798973211219680210059010438348930081775962400253941142079406080000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-378705860712501179527/23928609448254996155118491798309869516311250302530448920663953655480937906045205025864476477645272697230029113428539855640612100182109707042816000000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "378705860712501179527/47857218896509992310236983596619739032622500605060897841327907310961875812090410051728952955290545394460058226857079711281224200364219414085632000000000000000000000000",
+          "0",
+          "-378705860712501179527/23928609448254996155118491798309869516311250302530448920663953655480937906045205025864476477645272697230029113428539855640612100182109707042816000000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 101,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-378705860712501179527/234594210277009766226651880375586956042267159828729891379058369171381744176913774763377220369071300953235579543417057408241295099824604971008000000000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "378705860712501179527/4881436327444019215644172326855213381327495061716211579815446545718111332833221825276353201439635630234925939139422130550684868437150380236734464000000000000000000000000",
+          "0",
+          "-378705860712501179527/2488575382618519600132323147024226429696370031463166687749051180170017542228701322689905553675108360511923027796568144986623658418939409532452864000000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "39006703653387621491281/126917344513544499606748480498235547914514871604621501075201610188670894653663767457185183237430526386108074417624975394317806579365909886155096064000000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 102,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "378705860712501179527/47857218896509992310236983596619739032622500605060897841327907310961875812090410051728952955290545394460058226857079711281224200364219414085632000000000000000000000000",
+          "0",
+          "-378705860712501179527/23928609448254996155118491798309869516311250302530448920663953655480937906045205025864476477645272697230029113428539855640612100182109707042816000000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "39006703653387621491281/13199403829408627959101841971816496983109546646880636111820967459621773043981031815547259056692774744155239739432997441009051884254054628160129990656000000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-39006703653387621491281/26398807658817255918203683943632993966219093293761272223641934919243546087962063631094518113385549488310479478865994882018103768508109256320259981312000000000000000000000000",
+          "0",
+          "39006703653387621491281/13199403829408627959101841971816496983109546646880636111820967459621773043981031815547259056692774744155239739432997441009051884254054628160129990656000000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 103,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "39006703653387621491281/126917344513544499606748480498235547914514871604621501075201610188670894653663767457185183237430526386108074417624975394317806579365909886155096064000000000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-39006703653387621491281/2745475996516994615493183130137831372486785702551172311258761231601328793148054617633829883792097146784289865802063467729882791924843362657307038056448000000000000000000000000",
+          "0",
+          "735975540629955122477/26398807658817255918203683943632993966219093293761272223641934919243546087962063631094518113385549488310479478865994882018103768508109256320259981312000000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-735975540629955122477/13073695221509498169015157762561101773746598583577011005994101102863470443562164845875380399009986413258523170486016512999441866308777917415747800268800000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 104,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-39006703653387621491281/26398807658817255918203683943632993966219093293761272223641934919243546087962063631094518113385549488310479478865994882018103768508109256320259981312000000000000000000000000",
+          "0",
+          "39006703653387621491281/13199403829408627959101841971816496983109546646880636111820967459621773043981031815547259056692774744155239739432997441009051884254054628160129990656000000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-735975540629955122477/1385811693480006805915606722831476788017139449859163166635374716903527867017589473662790322295058559805403456071517750377940837828730459246069266828492800000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "735975540629955122477/2771623386960013611831213445662953576034278899718326333270749433807055734035178947325580644590117119610806912143035500755881675657460918492138533656985600000000000000000000000",
+          "0",
+          "-735975540629955122477/1385811693480006805915606722831476788017139449859163166635374716903527867017589473662790322295058559805403456071517750377940837828730459246069266828492800000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 105,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-735975540629955122477/13073695221509498169015157762561101773746598583577011005994101102863470443562164845875380399009986413258523170486016512999441866308777917415747800268800000000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "735975540629955122477/293792079017761442854108625240273079059633563370142591326699439983547907807728968416511548326552414678745532687161763080123457619690857360166684567640473600000000000000000000000",
+          "0",
+          "-735975540629955122477/149667662895840735038885526065799493105851060584789621996620469425581009637899663155581354807866324458983573255723917040817610485502889598575480817477222400000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "78749382847405198105039/7932386133479558957060932881487373134610106210993849965820884879555793510808682147245811804816915196326129382553367603163333355731653148724500483326292787200000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 106,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "735975540629955122477/2771623386960013611831213445662953576034278899718326333270749433807055734035178947325580644590117119610806912143035500755881675657460918492138533656985600000000000000000000000",
+          "0",
+          "-735975540629955122477/1385811693480006805915606722831476788017139449859163166635374716903527867017589473662790322295058559805403456071517750377940837828730459246069266828492800000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "78749382847405198105039/856697702415792367362580751200636298537891470787335796308655566992025699167337671902547674920226841203221973315763701141640002419018540062246052199239621017600000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-78749382847405198105039/1713395404831584734725161502401272597075782941574671592617311133984051398334675343805095349840453682406443946631527402283280004838037080124492104398479242035200000000000000000000000",
+          "0",
+          "78749382847405198105039/856697702415792367362580751200636298537891470787335796308655566992025699167337671902547674920226841203221973315763701141640002419018540062246052199239621017600000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 107,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "78749382847405198105039/7932386133479558957060932881487373134610106210993849965820884879555793510808682147245811804816915196326129382553367603163333355731653148724500483326292787200000000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-78749382847405198105039/185046703721811151350317442259337440484184557690064532002669602470277551020144937130950297782768997699895946236204959446594240522508004653445147275035758139801600000000000000000000000",
+          "0",
+          "78749382847405198105039/94236747265737160409883882632069992839168061786606937593952112369122826908407143909280244241224952532354417064734007125580400266092039406847065741916358311936000000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-8583682730367166593449251/5088784352349806662133729662131779613315075336476774630073414067932632653053985771101133189026147436747138521495636384781341614368970127969741550063483348844544000000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 108,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-78749382847405198105039/1713395404831584734725161502401272597075782941574671592617311133984051398334675343805095349840453682406443946631527402283280004838037080124492104398479242035200000000000000000000000",
+          "0",
+          "78749382847405198105039/856697702415792367362580751200636298537891470787335796308655566992025699167337671902547674920226841203221973315763701141640002419018540062246052199239621017600000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-8583682730367166593449251/559766278758478732834710262834495757464658287012445209308075547472589591835938434821124650792876218042185237364520002325947577580586714076671570506983168372899840000000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "8583682730367166593449251/1119532557516957465669420525668991514929316574024890418616151094945179183671876869642249301585752436084370474729040004651895155161173428153343141013966336745799680000000000000000000000000",
+          "0",
+          "-8583682730367166593449251/559766278758478732834710262834495757464658287012445209308075547472589591835938434821124650792876218042185237364520002325947577580586714076671570506983168372899840000000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 109,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-8583682730367166593449251/5088784352349806662133729662131779613315075336476774630073414067932632653053985771101133189026147436747138521495636384781341614368970127969741550063483348844544000000000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "8583682730367166593449251/123148581326865321223636257823589066642224823142737946047776620443969710203906455660647423174432767969280752220194400511708467067729077096867745511536297042037964800000000000000000000000000",
+          "0",
+          "-8583682730367166593449251/62693823220949618077487549437463524836041728145393863442504461316930034285625104699965960888802136420724746584826240260506128689025711976587215896782114857764782080000000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "8583682730367166593449251/31064507001371432380737074045590034828669324756726689093132841193073440411796223049532683323280337866124874433922911840791325026093821249660332201108255109703270400000000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 110,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "8583682730367166593449251/1119532557516957465669420525668991514929316574024890418616151094945179183671876869642249301585752436084370474729040004651895155161173428153343141013966336745799680000000000000000000000000",
+          "0",
+          "-8583682730367166593449251/559766278758478732834710262834495757464658287012445209308075547472589591835938434821124650792876218042185237364520002325947577580586714076671570506983168372899840000000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "8583682730367166593449251/3479224784153600426642552293106083900810964372753389178430878213624225326121176981547660532207397841005985936599366126168628402922507979961957206524124572286766284800000000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-8583682730367166593449251/6958449568307200853285104586212167801621928745506778356861756427248450652242353963095321064414795682011971873198732252337256805845015959923914413048249144573532569600000000000000000000000000",
+          "0",
+          "8583682730367166593449251/3479224784153600426642552293106083900810964372753389178430878213624225326121176981547660532207397841005985936599366126168628402922507979961957206524124572286766284800000000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 111,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "8583682730367166593449251/31064507001371432380737074045590034828669324756726689093132841193073440411796223049532683323280337866124874433922911840791325026093821249660332201108255109703270400000000000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-8583682730367166593449251/779346351650406495567931713655762793781656019496759175968516719851826473051143643866675959214457116385340849798258012261772762254641787511478414261403904192235647795200000000000000000000000000",
+          "0",
+          "8583682730367166593449251/396631625393510448637250961414093564692449938493886366341120116353161687177814175896433300671643353874682396772327738383223637933165909715663121543750201240691356467200000000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-969956148531489825059765363/22211371022036585123686053839189239622777196555657636515102726515777054481957593850200264837612027816982214219250353349460523724257290944077134806450011269478715962163200000000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 112,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-8583682730367166593449251/6958449568307200853285104586212167801621928745506778356861756427248450652242353963095321064414795682011971873198732252337256805845015959923914413048249144573532569600000000000000000000000000",
+          "0",
+          "8583682730367166593449251/3479224784153600426642552293106083900810964372753389178430878213624225326121176981547660532207397841005985936599366126168628402922507979961957206524124572286766284800000000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-969956148531489825059765363/2532096296512170704100210137667573316996600407344970562721710822798584210943165698922830191487771171135972420994540281838499704565331167624793367935301284720573619686604800000000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "969956148531489825059765363/5064192593024341408200420275335146633993200814689941125443421645597168421886331397845660382975542342271944841989080563676999409130662335249586735870602569441147239373209600000000000000000000000000",
+          "0",
+          "-969956148531489825059765363/2532096296512170704100210137667573316996600407344970562721710822798584210943165698922830191487771171135972420994540281838499704565331167624793367935301284720573619686604800000000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 113,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-969956148531489825059765363/22211371022036585123686053839189239622777196555657636515102726515777054481957593850200264837612027816982214219250353349460523724257290944077134806450011269478715962163200000000000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "969956148531489825059765363/577317955604774920534847911388206716275224892874653288300550067598077200095041779354405283659211827019001711986755184259177932640895506218452887889248692916290785288545894400000000000000000000000000",
+          "0",
+          "-969956148531489825059765363/293723170395411801675624375969438504771605647252016585275718455444635768469407221075048302212581455851772800835366672693265965729578415444476030680494949027586539883646156800000000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "969956148531489825059765363/145584527935117153874005125480504302365056712116216916180138712698645554806575753054589158487975156378704779544486089943618783013791040698566380424245322561499415420589834240000000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 114,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "969956148531489825059765363/5064192593024341408200420275335146633993200814689941125443421645597168421886331397845660382975542342271944841989080563676999409130662335249586735870602569441147239373209600000000000000000000000000",
+          "0",
+          "-969956148531489825059765363/2532096296512170704100210137667573316996600407344970562721710822798584210943165698922830191487771171135972420994540281838499704565331167624793367935301284720573619686604800000000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "969956148531489825059765363/16887805240473589849384594555738499074346578605481162276896090673042884357562787354332342384605118139929754427160386433459778829599760721033700129212457417133932188788420771840000000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-969956148531489825059765363/33775610480947179698769189111476998148693157210962324553792181346085768715125574708664684769210236279859508854320772866919557659199521442067400258424914834267864377576841543680000000000000000000000000",
+          "0",
+          "969956148531489825059765363/16887805240473589849384594555738499074346578605481162276896090673042884357562787354332342384605118139929754427160386433459778829599760721033700129212457417133932188788420771840000000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 115,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "969956148531489825059765363/145584527935117153874005125480504302365056712116216916180138712698645554806575753054589158487975156378704779544486089943618783013791040698566380424245322561499415420589834240000000000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-969956148531489825059765363/3917970815789872845057225936931331785248406236471629648239893036145949170954566666205103433228387408463703027101209652562668688467144487279818429977290120775072267798913619066880000000000000000000000000",
+          "0",
+          "16439934720872708899318057/33775610480947179698769189111476998148693157210962324553792181346085768715125574708664684769210236279859508854320772866919557659199521442067400258424914834267864377576841543680000000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-16439934720872708899318057/16743465024743046346398401439877486261745325796887306189059371949341663123737464385491895013796527386597021483338502788729353369517711484101788162296111627243898580337237688320000000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 116,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-969956148531489825059765363/33775610480947179698769189111476998148693157210962324553792181346085768715125574708664684769210236279859508854320772866919557659199521442067400258424914834267864377576841543680000000000000000000000000",
+          "0",
+          "969956148531489825059765363/16887805240473589849384594555738499074346578605481162276896090673042884357562787354332342384605118139929754427160386433459778829599760721033700129212457417133932188788420771840000000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-16439934720872708899318057/1975728872919679468875011369905543378885948444032702130309005890022316248601020797488043611627990231618448535033943329070063697603089955124011003150941172014780032479794047221760000000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "16439934720872708899318057/3951457745839358937750022739811086757771896888065404260618011780044632497202041594976087223255980463236897070067886658140127395206179910248022006301882344029560064959588094443520000000000000000000000000",
+          "0",
+          "-16439934720872708899318057/1975728872919679468875011369905543378885948444032702130309005890022316248601020797488043611627990231618448535033943329070063697603089955124011003150941172014780032479794047221760000000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 117,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-16439934720872708899318057/16743465024743046346398401439877486261745325796887306189059371949341663123737464385491895013796527386597021483338502788729353369517711484101788162296111627243898580337237688320000000000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "16439934720872708899318057/466272014009044354654502683297708237417083832791717702752925390045266634669840908207178292344205694661953854268010625660535032634329229409266596743622116595488087665231395144335360000000000000000000000000",
+          "0",
+          "-16439934720872708899318057/237087464750361536265001364388665205466313813283924255637080706802677949832122495698565233395358827794213824204073199488407643712370794614881320378112940641773603897575285666611200000000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "16439934720872708899318057/117547566556901938148193953772531488424474915829844799013342535305529403698279220556431502271648494452593408638994275376605470412015772119983175649652634435837333024848250876723200000000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 118,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "16439934720872708899318057/3951457745839358937750022739811086757771896888065404260618011780044632497202041594976087223255980463236897070067886658140127395206179910248022006301882344029560064959588094443520000000000000000000000000",
+          "0",
+          "-16439934720872708899318057/1975728872919679468875011369905543378885948444032702130309005890022316248601020797488043611627990231618448535033943329070063697603089955124011003150941172014780032479794047221760000000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "16439934720872708899318057/14105707986828232577783274452703778610936989899581375881601104236663528443793506466771780272597819334311209036679313045192656449441892654397981077958316132300479962981790105206784000000000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-16439934720872708899318057/28211415973656465155566548905407557221873979799162751763202208473327056887587012933543560545195638668622418073358626090385312898883785308795962155916632264600959925963580210413568000000000000000000000000000",
+          "0",
+          "16439934720872708899318057/14105707986828232577783274452703778610936989899581375881601104236663528443793506466771780272597819334311209036679313045192656449441892654397981077958316132300479962981790105206784000000000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 119,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "16439934720872708899318057/117547566556901938148193953772531488424474915829844799013342535305529403698279220556431502271648494452593408638994275376605470412015772119983175649652634435837333024848250876723200000000000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-16439934720872708899318057/3385369916838775818667985868648906866624877575899530211584265016799246826510441552025227265423476640234690168803035130846237547866054237055515458709995871752115191115629625249628160000000000000000000000000000",
+          "0",
+          "269507126571683752447837/28211415973656465155566548905407557221873979799162751763202208473327056887587012933543560545195638668622418073358626090385312898883785308795962155916632264600959925963580210413568000000000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-269507126571683752447837/13989131887763536440776801110119449862086270974791447155306880234707631514505956826550525890179655538159876730591054259695196478785348087006262226074363106413699136841444732436480000000000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 120,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-16439934720872708899318057/28211415973656465155566548905407557221873979799162751763202208473327056887587012933543560545195638668622418073358626090385312898883785308795962155916632264600959925963580210413568000000000000000000000000000",
+          "0",
+          "16439934720872708899318057/14105707986828232577783274452703778610936989899581375881601104236663528443793506466771780272597819334311209036679313045192656449441892654397981077958316132300479962981790105206784000000000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-269507126571683752447837/1706674090307151445774769735434572883174525058924556552947439388634331044769726732839164158601917975655504961132108619682813970411812466614763991581072298982471294694656257357250560000000000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "269507126571683752447837/3413348180614302891549539470869145766349050117849113105894878777268662089539453465678328317203835951311009922264217239365627940823624933229527983162144597964942589389312514714501120000000000000000000000000000",
+          "0",
+          "-269507126571683752447837/1706674090307151445774769735434572883174525058924556552947439388634331044769726732839164158601917975655504961132108619682813970411812466614763991581072298982471294694656257357250560000000000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 121,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-269507126571683752447837/13989131887763536440776801110119449862086270974791447155306880234707631514505956826550525890179655538159876730591054259695196478785348087006262226074363106413699136841444732436480000000000000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "269507126571683752447837/416428478034944952769043815446035783494584114377591798919175210826776774923813322812756054698867986059943210516234503202606608780482241854002413945781640951722995905496126795169136640000000000000000000000000000",
+          "0",
+          "-269507126571683752447837/211627587198086779276071447193887037513641107306645012565482484190657049551446114872056355666637828981282615180381468840668932331064745860230734956052965073826440542137375912299069440000000000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "269507126571683752447837/104953518854335719803580148608350482018960223948823949321092939314065691240961081359312501590771606242749914845555037392526868879633735751821746604221389182954576203824227078457262080000000000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 122,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "269507126571683752447837/3413348180614302891549539470869145766349050117849113105894878777268662089539453465678328317203835951311009922264217239365627940823624933229527983162144597964942589389312514714501120000000000000000000000000000",
+          "0",
+          "-269507126571683752447837/1706674090307151445774769735434572883174525058924556552947439388634331044769726732839164158601917975655504961132108619682813970411812466614763991581072298982471294694656257357250560000000000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "269507126571683752447837/13014236337937629255643938427435459770351067769654169715815524474944145713879174088554750197255679174100989440848824636673331741074583233225896578923452258686367449274204157728700497920000000000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-269507126571683752447837/26028472675875258511287876854870919540702135539308339431631048949888291427758348177109500394511358348201978881697649273346663482149166466451793157846904517372734898548408315457400995840000000000000000000000000000",
+          "0",
+          "269507126571683752447837/13014236337937629255643938427435459770351067769654169715815524474944145713879174088554750197255679174100989440848824636673331741074583233225896578923452258686367449274204157728700497920000000000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 123,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "269507126571683752447837/104953518854335719803580148608350482018960223948823949321092939314065691240961081359312501590771606242749914845555037392526868879633735751821746604221389182954576203824227078457262080000000000000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-269507126571683752447837/3227530611808532055399696730003994023047064806874234089522250069786148137042035173961578048919408435177045381330508509894986271786496641840022351573016160154219127420002631116717723484160000000000000000000000000000",
+          "0",
+          "269507126571683752447837/1639793778580141286211136241856867931064234538976425384192756083842962359948775935157898524854215575936724669546951904220839799375397487386462968944354984594482298608549723873816262737920000000000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-269507126571683752447837/813337714175750077960723575961006493807860331332306990559607017586109330534592863838317668327690925664615436095288144493536540490197153743685632596400072358863220109840663041412866318008320000000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 124,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-269507126571683752447837/26028472675875258511287876854870919540702135539308339431631048949888291427758348177109500394511358348201978881697649273346663482149166466451793157846904517372734898548408315457400995840000000000000000000000000000",
+          "0",
+          "269507126571683752447837/13014236337937629255643938427435459770351067769654169715815524474944145713879174088554750197255679174100989440848824636673331741074583233225896578923452258686367449274204157728700497920000000000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-269507126571683752447837/102480551986144509823051170571086818219790401747870680810510484215849775647358700843628026209289056633741544948006306206185604101764841371704389707146409117216765733839923543218021156069048320000000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "269507126571683752447837/204961103972289019646102341142173636439580803495741361621020968431699551294717401687256052418578113267483089896012612412371208203529682743408779414292818234433531467679847086436042312138096640000000000000000000000000",
+          "0",
+          "-269507126571683752447837/102480551986144509823051170571086818219790401747870680810510484215849775647358700843628026209289056633741544948006306206185604101764841371704389707146409117216765733839923543218021156069048320000000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 125,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-269507126571683752447837/813337714175750077960723575961006493807860331332306990559607017586109330534592863838317668327690925664615436095288144493536540490197153743685632596400072358863220109840663041412866318008320000000000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "269507126571683752447837/25825099100508416475408894983913878191387181240463411564248642022394143463134392612594262604740842271702869326897589163958772233644740025669506206200895097538624964927660732890941331329400176640000000000000000000000000",
+          "0",
+          "-269507126571683752447837/13117510654226497257350549833099112732133171423727447143745341979628771282861913707984387354788999249118917753344807194391757325025899695578161882514740367003746013931510213531906707976838184960000000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "34227405074603836560875299/826403171216269327213084639485244102124389799694829170055956544716612590820300563603016403351706952694491818460722853246680711476631680821424198598428643121235998877685143452510122602540805652480000000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 126,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "269507126571683752447837/204961103972289019646102341142173636439580803495741361621020968431699551294717401687256052418578113267483089896012612412371208203529682743408779414292818234433531467679847086436042312138096640000000000000000000000000",
+          "0",
+          "-269507126571683752447837/102480551986144509823051170571086818219790401747870680810510484215849775647358700843628026209289056633741544948006306206185604101764841371704389707146409117216765733839923543218021156069048320000000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "34227405074603836560875299/105779605915682473883274833854111245071921894360938133767162437723726411624998472141186099629018489944894952762972525215575131069008855145142297420598866319518207856343698361921295693125223123517440000000000000000000000000",
+          "0"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "-34227405074603836560875299/211559211831364947766549667708222490143843788721876267534324875447452823249996944282372199258036979889789905525945050431150262138017710290284594841197732639036415712687396723842591386250446247034880000000000000000000000000",
+          "0",
+          "34227405074603836560875299/105779605915682473883274833854111245071921894360938133767162437723726411624998472141186099629018489944894952762972525215575131069008855145142297420598866319518207856343698361921295693125223123517440000000000000000000000000"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 127,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "34227405074603836560875299/826403171216269327213084639485244102124389799694829170055956544716612590820300563603016403351706952694491818460722853246680711476631680821424198598428643121235998877685143452510122602540805652480000000000000000000000000",
+          "0"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      },
+      {
+        "corrector_coefficients_factored_1_minus_sqrt2": [
+          "-34227405074603836560875299/27079579114414713314118357466652478738412004956400162244393584057273961375999608868143641505028733425893107907320966455187233553666266917156428139673309777796661211223986780651851697440057119620464640000000000000000000000000",
+          "0",
+          "34227405074603836560875299/13751348769038721604825728401034461859349846266921957389731116904084433511249801378354192951772403692836343859186428278024767038971151168868498664677852621537367021324680787049768440106279006057267200000000000000000000000000"
+        ],
+        "next_source_coefficients_factored_1_minus_sqrt2": [
+          "0",
+          "-34227405074603836560875299/6822374583088978160533694710590740767429381093666707542192182029933362362170444094687351541964603382492449666573111703826241011582586626415379182475833858747220847788988917606086667959704313082675200000000000000000000000000",
+          "0"
+        ],
+        "nonlinear_lie_remainder_residual_exact_zero": true,
+        "order": 128,
+        "source_coefficients_factored_1_minus_sqrt2": [
+          "-34227405074603836560875299/211559211831364947766549667708222490143843788721876267534324875447452823249996944282372199258036979889789905525945050431150262138017710290284594841197732639036415712687396723842591386250446247034880000000000000000000000000",
+          "0",
+          "34227405074603836560875299/105779605915682473883274833854111245071921894360938133767162437723726411624998472141186099629018489944894952762972525215575131069008855145142297420598866319518207856343698361921295693125223123517440000000000000000000000000"
+        ],
+        "source_nonzero": true,
+        "stokes_homological_residual_exact_zero": true
+      }
+    ],
+    "claim_boundary": {
+      "G17_proved": false,
+      "NSE_invariant_sector_normal_form_all_orders_converges": true,
+      "actual_full_3D_T6_computed": false,
+      "analytic_inequalities_proved_inside_artifact": false,
+      "conditional_chain_is_unconditional_theorem": false,
+      "entire_full_3D_NSE_normal_form_converges": false,
+      "exponent_arithmetic_may_be_exact": true,
+      "global_3D_NSE_regularity_proved": false,
+      "new_world_mathematical_priority_established": false,
+      "no_external_Fourier_engine_created": true,
+      "pde_global_regularity_proved": false,
+      "uniform_in_N_algorithm_runtime_proved": false,
+      "uniform_in_N_analytic_positivity_proved": false
+    },
+    "component": "FUNCTIONAL-ESTIMATE-CALCULUS/1.0.0-COMPONENT",
+    "computed_order_count": 126,
+    "digest": "1ae591d16e6e030dad357daf1d1e6234e9dc7b3d3aeae84d6801c5e36736e72f",
+    "every_preassigned_finite_order_constructible": true,
+    "external_formal_kernel_executed": false,
+    "mathematical_context": {
+      "Galerkin_cutoff_squared": 2,
+      "PDE": "UNFORCED_3D_PERIODIC_INCOMPRESSIBLE_NAVIER_STOKES",
+      "coordinates": [
+        "a",
+        "b",
+        "d"
+      ],
+      "critical_X": "a^2/2+2*b^2+4*sqrt(2)*d^2",
+      "equations": [
+        "a_dot=-nu*a",
+        "b_dot=-nu*b+a*d",
+        "d_dot=-2*nu*d-a*b/2"
+      ],
+      "exact_invariant_shear_vertical_sector": true,
+      "no_new_fourier_solver": true,
+      "nonlinear_source_T3": "4*(1-sqrt(2))*a*b*d",
+      "only_restricted_internal_flux_when_K=L=1/2": true,
+      "viscosity": "1"
+    },
+    "requested_maximum_order": 128,
+    "schema": "atlas-native-all-finite-order-invariant-galerkin-heat-recurrence/v1",
+    "status": "EXACT_ALL_REQUESTED_FINITE_ORDERS_AND_RESTRICTED_SERIES_CONVERGENCE",
+    "theorem": {
+      "Stokes_inverse": "H_m=(1-sqrt(2))*a^(m-2)*(x_m*b^2/(nu*m)+y_m*b*d/(nu*(m+1))+z_m*d^2/(nu*(m+2)))",
+      "ansatz": "T_m=(1-sqrt(2))*a^(m-2)*(x_m*b^2+y_m*b*d+z_m*d^2)",
+      "coefficient_l1_bound": "||t_m||_1 <=4*(2/nu)^(m-3)*2!/(m-1)!",
+      "convergence": "For every finite a,b,d and nu>0, the series sum_(m>=3) H_m and all first derivatives converge absolutely and locally uniformly by factorial majorant; T_(M+1) tends to zero; therefore L_F H=-T3 on the invariant sector.",
+      "full_3D_stokes_homological_inverse_each_finite_order": "For fixed finite N and zero mean, each degree-m Fourier monomial has positive Stokes rate nu*sum |k_j|^2; polynomial Lie_B maps degree m to m+1. Thus each finite order of the full Galerkin model is also constructible in finitely many algebraic steps, albeit potentially with combinatorial complexity.",
+      "initial_coefficients": "T3=(1-sqrt(2))*a*b*d*4",
+      "next_source": "(x_(m+1),y_(m+1),z_(m+1))=(-h_y/2,2*h_x-h_z,h_y)",
+      "normal_form_balance": "L_F sum_(m=3)^M H_m=-T3+T_(M+1)",
+      "only_invariant_sector_convergence_proved": true,
+      "proof_of_no_fixed_ceiling": "All recursions are rational and denominators nu*(m+i)>0 for every integer m>=3. Each step has exactly three coefficient coordinates; hence any requested finite order terminates after finite arithmetic operations."
+    },
+    "theorem_verified": false,
+    "verified": false
+  },
+  "native_C69_crosscheck_count": 3,
+  "native_C69_fourier_crosschecks": [
+    {
+      "a": 1,
+      "b": 1,
+      "cutoff_squared": 2,
+      "d": 1,
+      "native_C69_Stokes_residual": "0",
+      "native_C69_balance_residual": "0",
+      "native_exact_H3": "1 - sqrt(2)",
+      "native_exact_H4": "1/24 - sqrt(2)/24",
+      "native_exact_H5": "-5/72 + 5*sqrt(2)/72",
+      "native_exact_T3": "4 - 4*sqrt(2)",
+      "native_exact_T4": "1/2 - sqrt(2)/2",
+      "native_exact_T5": "-5/12 + 5*sqrt(2)/12",
+      "true_3D_Galerkin_critical_X": "5/2 + 4*sqrt(2)"
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "cutoff_squared": 2,
+      "d": 1,
+      "native_C69_Stokes_residual": "0",
+      "native_C69_balance_residual": "0",
+      "native_exact_H3": "2 - 2*sqrt(2)",
+      "native_exact_H4": "1/6 - sqrt(2)/6",
+      "native_exact_H5": "-5/9 + 5*sqrt(2)/9",
+      "native_exact_T3": "8 - 8*sqrt(2)",
+      "native_exact_T4": "2 - 2*sqrt(2)",
+      "native_exact_T5": "-10/3 + 10*sqrt(2)/3",
+      "true_3D_Galerkin_critical_X": "4 + 4*sqrt(2)"
+    },
+    {
+      "a": -1,
+      "b": 2,
+      "cutoff_squared": 2,
+      "d": 1,
+      "native_C69_Stokes_residual": "0",
+      "native_C69_balance_residual": "0",
+      "native_exact_H3": "-2 + 2*sqrt(2)",
+      "native_exact_H4": "-1/3 + sqrt(2)/3",
+      "native_exact_H5": "5/36 - 5*sqrt(2)/36",
+      "native_exact_T3": "-8 + 8*sqrt(2)",
+      "native_exact_T4": "-1 + sqrt(2)",
+      "native_exact_T5": "5/6 - 5*sqrt(2)/6",
+      "true_3D_Galerkin_critical_X": "4*sqrt(2) + 17/2"
+    }
+  ],
+  "native_owner": "LawSpaceAPI.analyze_phi_functional_estimate",
+  "origin": "C116_MATH_ONLY_SEALED",
+  "result_boundary": {
+    "actual_arbitrary_order_computed_on_N2_2_invariant_subspace_up_to": 128,
+    "formal_full_finite_N_any_requested_finite_order_constructible": true,
+    "global_3D_NSE_regularity_established": false,
+    "infinite_series_full_3D_NSE_proved_convergent": false,
+    "original_34_frontier_objects_preserved": true,
+    "restricted_normal_form_infinite_series_analytic": true,
+    "uniform_complexity_all_N_and_order_proved": false,
+    "uniform_in_N_G17_established": false,
+    "world_first_claim_established": false
+  },
+  "schema": "atlas-c117-native-unbounded-finite-order-homological-research/v1",
+  "status": "EXACT_ALL_FINITE_ORDERS_CERTIFIED_RESTRICTED_INFINITE_SERIES_CONVERGES_GLOBAL_NSE_OPEN"
+}

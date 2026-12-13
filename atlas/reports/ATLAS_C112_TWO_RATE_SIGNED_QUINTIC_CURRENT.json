@@ -1,0 +1,126 @@
+{
+  "aggregate": {
+    "exact_native_carriers": 2,
+    "sign_reversal_pairs": 1,
+    "signed_H4_numeric": 4.365888144674955,
+    "signed_T5_exact": "-1475*sqrt(2)/128 + 275*sqrt(5)/384 + 2075/192",
+    "signed_T5_numeric": -3.8879591658554777,
+    "summed_N_uniform_quintic_budget_proved": false,
+    "uniform_N_G17_proved": false,
+    "uniform_termwise_frequency_decay_proved": true
+  },
+  "candidate_frontier_additions": [
+    {
+      "candidate_id": "ATLAS-C112-TWO-RATE-QUINTIC-SIGNED-TIME-BUDGET-OPEN",
+      "digest": "61ced583968c9ee4325e3b81c2a7d0aa757107fa2f373cb32d4b160c3931bf5b",
+      "independent_world_attested": false,
+      "kind": "TWO_RATE_HEAT_SMOOTHING_VERSUS_SUMMABLE_SIGNED_QUINTIC_FEEDBACK",
+      "mathematical_content": "Two-rate positive Green kernel gives per-quartet |p|^-3 thermal gain; C69 signed quintic sources have both signs on opposite Fourier fields. Sum over growing interactions remains uncontrolled.",
+      "negative_result": "No universal nonpositive quintic feedback for the tested C48 native Fourier carrier at its stated finite cutoff",
+      "next_obligation": "Prove cutoff-independent signed time-integrated T5 coupled to retained viscous Y and born-mode correlations, or exhibit a precise false proposed absorption inequality. Preserve all prior candidates.",
+      "provenance": "EXISTING_C69_EXACT_TWO_RATE_QUARTET_NORMAL_FORM_AND_C111_SIGN_REVERSAL",
+      "scientific_law_proved": false,
+      "status": "OPEN_UNIFORM_SIGNED_FIFTH_ORDER_DYNAMIC_BUDGET"
+    }
+  ],
+  "checks": {
+    "full_signed_time_budget_not_asserted": true,
+    "global_unforced_NSE_regularity_not_asserted": true,
+    "native_cutoff_8_initial_parity": true,
+    "native_existing_C69_two_rate_normal_form_reused": true,
+    "nonzero_opposite_T5_signs": true,
+    "quartic_even_each_decay_rate": true,
+    "quintic_odd_each_decay_rate": true,
+    "same_C69_balance_all_four_carriers": true,
+    "termwise_high_mediator_cubic_inverse_decay_proved": true,
+    "two_rate_positive_kernel_mass_proved": true
+  },
+  "claim_boundary": {
+    "constant_independent_of_cutoff_in_per_quartet_estimate": true,
+    "external_novelty_literature_not_part_of_native_math_certificate": true,
+    "finite_Galerkin_exact_two_rate_formula": true,
+    "global_unforced_3d_NSE_regularity_proved": false,
+    "independent_world_attestation": false,
+    "test_is_blind": false,
+    "uniform_full_signed_source_budget_proved": false,
+    "world_first_mathematical_priority_established": false
+  },
+  "digest": "c9769e8961a1d3b8d83a11abdf5f2eed744c57a06de8d15e61aa99448eaf3fcf",
+  "frozen_protocol": {
+    "cutoffs_squared": [
+      8
+    ],
+    "experiment_scope": "exact initial-time algebra for existing finite Galerkin carriers, not an independent world blind test",
+    "falsification": "nonzero exact normal-form residual, sign/parity mismatch, or invalid two-rate kernel mass; no global sign assumed",
+    "fields": [
+      "C48_PHASE_SIGNED",
+      "C48_PHASE_REVERSED"
+    ],
+    "frozen_obligation": "Does the two-rate heat smoothing plus signed T5 dynamically absorb the critical positive defect without N-dependent constants?",
+    "high_frequency_radius": "1/2",
+    "low_mediator_radius": "1/2",
+    "native_API_kind": "SIGNED_PHASE_COHERENCE_EVOLUTION",
+    "native_C69_flag": "quartet_audit=True",
+    "no_new_neural_organ": true,
+    "no_parallel_Galerkin_solver": true,
+    "parent": "ATLAS-C111-P19-QUINTIC-MISSING-STATE-NONCLOSURE-OPEN",
+    "stage": "C112",
+    "viscosity": "1/10"
+  },
+  "frozen_protocol_digest": "8d16bcce282aeb55429e3c1615329a767dcac538aa40eb8b35d26662dd555c66",
+  "native_initial_exact_witnesses": [
+    {
+      "C69_native_digest": "40377e88a6b7854bb9e568ea0c53c110a5072da3821b917e73c81e245d045874",
+      "H4_signed_exact": "-475/54 + 25*sqrt(5)/48 + 25*sqrt(3)/27 + 3175*sqrt(2)/432",
+      "H4_signed_rate_count": 4,
+      "T5_sign_exact": -1,
+      "T5_signed_exact": "-1475*sqrt(2)/128 + 275*sqrt(5)/384 + 2075/192",
+      "T5_signed_rate_count": 5,
+      "cutoff_squared": 8,
+      "each_decay_pair_positive": true,
+      "field": "C48_PHASE_SIGNED",
+      "normal_form_algebraic_residual": "0",
+      "quintic_signed_vs_absolute_gain": 1.3027642986420522
+    },
+    {
+      "C69_native_digest": "853c6b46f9d6b96129c41441d9aff352416aed3b8f6cdadda5660c351725fbce",
+      "H4_signed_exact": "-475/54 + 25*sqrt(5)/48 + 25*sqrt(3)/27 + 3175*sqrt(2)/432",
+      "H4_signed_rate_count": 4,
+      "T5_sign_exact": 1,
+      "T5_signed_exact": "-2075/192 - 275*sqrt(5)/384 + 1475*sqrt(2)/128",
+      "T5_signed_rate_count": 5,
+      "cutoff_squared": 8,
+      "each_decay_pair_positive": true,
+      "field": "C48_PHASE_REVERSED",
+      "normal_form_algebraic_residual": "0",
+      "quintic_signed_vs_absolute_gain": 1.3027642986420522
+    }
+  ],
+  "native_sign_reversal_controls": [
+    {
+      "H4_even_under_sign_reversal_exact": true,
+      "T5_signed_minus_exact": "-2075/192 - 275*sqrt(5)/384 + 1475*sqrt(2)/128",
+      "T5_signed_plus_exact": "-1475*sqrt(2)/128 + 275*sqrt(5)/384 + 2075/192",
+      "cutoff_squared": 8,
+      "every_thermal_rate_T5_odd_exact": true,
+      "first_higher_order_source_both_signs_realizable": true,
+      "positive_quintic_cannot_be_assumed_negative": true
+    }
+  ],
+  "owner": "LawSpaceAPI -> original C69 quartet/two-rate normal form (C58/C103 unchanged)",
+  "parent_report": "reports/ATLAS_C111_P19_QUINTIC_NONCLOSURE_CURRENT.json",
+  "schema": "atlas-c112-native-two-rate-signed-quintic-budget-obstruction/v1",
+  "status": "PASS_TWO_RATE_TERM_SMOOTHING_AND_QUINTIC_SIGN_OBSTRUCTION",
+  "theorem": {
+    "fifth_order_dynamic_term": "sum_(Gamma,sigma) int_0^t K_sigma,tauGamma(t-s) T5_(Gamma,sigma)(s) ds",
+    "geometric_proof": "triad radius gap<=|p|; sigma>=|p|^2; tauGamma>=|p|^2/2 when one Fourier input is p or p=r+s by Cauchy-Schwarz",
+    "initial_fourth_order_term": "sum_(Gamma,sigma) R_(Gamma,sigma)(0) K_sigma,tauGamma(t)",
+    "integrated_kernel_mass": "int_0^infinity K_sigma,tau(t)dt=1/(nu^2 sigma tau)",
+    "not_a_global_estimate": "N-independent bound per term cannot be summed over unbounded quadruples/quintuples without an a priori signed source estimate",
+    "per_quartet_smoothing": "| |k|-|q| |/(nu^2 sigma tauGamma) <= 2/(nu^2 |p|^3) for p=k-q with |p|>L",
+    "preserved_obligation": "(G.17) signed quartic/quintic minus viscous global-in-time budget remains OPEN",
+    "resonance_compatible": "K_sigma,sigma(t)=t exp(-nu sigma t)",
+    "sign_no_go": "C48 pair has equal H4 at each sigma,tau and opposite nonzero T5 at each sigma,tau; no universal T5<=0 hypothesis",
+    "two_rate_kernel": "K_sigma,tau(t)=int_0^t exp(-nu sigma(t-s))exp(-nu tau s)ds>=0"
+  }
+}

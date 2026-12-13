@@ -1,0 +1,26 @@
+{
+  "axes": [
+    {
+      "allowed_values": [],
+      "axis_id": "example_axis",
+      "description_ru": "Domain-specific coordinate",
+      "forbidden_for": [],
+      "provenance": "DOMAIN_OWNER",
+      "required_for": [],
+      "value_kind": "TEXT"
+    }
+  ],
+  "axis_schema_version": "1",
+  "common_rules_owner": "COMMON-SCIENTIFIC-RULES/1.0.0",
+  "constraints": [],
+  "description_ru": "Предметная область",
+  "domain_id": "new_science",
+  "domain_role": "natural_science",
+  "entity_profiles": [],
+  "owner": {
+    "class": "NewScienceDomainOwner",
+    "contract_schema": "phi-domain-owner-contract/v1",
+    "module": "source.lawspace.new_science"
+  },
+  "schema": "phi-domain-plugin-manifest/v1"
+}

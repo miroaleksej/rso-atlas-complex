@@ -1,0 +1,223 @@
+{
+  "schema": "atlas-c126-jhtdb-published-dns-spatial-comparative-audit/v1",
+  "status": "NO_TRANSFERABLE_LAW_VALIDATED",
+  "source_dataset": "JHTDB:isotropic8192:snapshot0",
+  "preregistered_freeze_sha256": "12eaf9cfb18f84866dfd885909fbebcc0801fbcfa9122e8d1e17637222bd354d",
+  "source_archive_provenance_digest": "c41038ac515826c3d6acf722488e788b13ad337e5beb40f9d903d7a401fda4bf",
+  "input_manifest_sha256": "a4e56d1aceac42eaece54ced73d7c5329fcde16f9963bc9f4ad44f18f288d90f",
+  "native_executor": "LawSpaceAPI.advance_adaptive_research called by unchanged run_experiment",
+  "target_adapter": "existing evaluation.turbulence_dns_closure_experiment._sgs_residual",
+  "train": [
+    "JHTDB-8192-S0-R1"
+  ],
+  "holdout": [
+    "JHTDB-8192-S0-R2",
+    "JHTDB-8192-S0-R3"
+  ],
+  "models_discovery_fitted_sealed_only_evaluated": [
+    {
+      "model": "ZERO",
+      "coefficients_discovery_only": [],
+      "sealed_samples": [
+        {
+          "sample_id": "JHTDB-8192-S0-R2",
+          "points": 729,
+          "rmse": 17.720463501250673,
+          "nrmse_zero_rms": 1.0,
+          "pearson_r": null
+        },
+        {
+          "sample_id": "JHTDB-8192-S0-R3",
+          "points": 729,
+          "rmse": 3.9306944699912667,
+          "nrmse_zero_rms": 1.0,
+          "pearson_r": null
+        }
+      ],
+      "pooled_sealed_rmse": 12.834819549093341,
+      "pooled_sealed_nrmse_zero_rms": 1.0
+    },
+    {
+      "model": "TRAIN_MEAN",
+      "coefficients_discovery_only": [
+        0.16859458589844678
+      ],
+      "sealed_samples": [
+        {
+          "sample_id": "JHTDB-8192-S0-R2",
+          "points": 729,
+          "rmse": 17.72682260626386,
+          "nrmse_zero_rms": 1.000358856584803,
+          "pearson_r": null
+        },
+        {
+          "sample_id": "JHTDB-8192-S0-R3",
+          "points": 729,
+          "rmse": 3.9458986353985788,
+          "nrmse_zero_rms": 1.0038680608537214,
+          "pearson_r": null
+        }
+      ],
+      "pooled_sealed_rmse": 12.841541102118308,
+      "pooled_sealed_nrmse_zero_rms": 1.0005236967297637
+    },
+    {
+      "model": "SMAGORINSKY_FORCE_ONE_COEFF",
+      "coefficients_discovery_only": [
+        0.00016371840100514462
+      ],
+      "sealed_samples": [
+        {
+          "sample_id": "JHTDB-8192-S0-R2",
+          "points": 729,
+          "rmse": 17.711388847955504,
+          "nrmse_zero_rms": 0.9994878997778738,
+          "pearson_r": 0.48035722753793303
+        },
+        {
+          "sample_id": "JHTDB-8192-S0-R3",
+          "points": 729,
+          "rmse": 3.931293534566978,
+          "nrmse_zero_rms": 1.0001524068024836,
+          "pearson_r": -0.1367491992990084
+        }
+      ],
+      "pooled_sealed_rmse": 12.828646923553762,
+      "pooled_sealed_nrmse_zero_rms": 0.9995190718875346
+    },
+    {
+      "model": "CLARK_GRADIENT_FORCE_ONE_COEFF",
+      "coefficients_discovery_only": [
+        0.08335820996302469
+      ],
+      "sealed_samples": [
+        {
+          "sample_id": "JHTDB-8192-S0-R2",
+          "points": 729,
+          "rmse": 17.1637234693138,
+          "nrmse_zero_rms": 0.9685820841030722,
+          "pearson_r": 0.33329439412288964
+        },
+        {
+          "sample_id": "JHTDB-8192-S0-R3",
+          "points": 729,
+          "rmse": 4.007776154442366,
+          "nrmse_zero_rms": 1.0196101948496827,
+          "pearson_r": -0.07485381033883239
+        }
+      ],
+      "pooled_sealed_rmse": 12.463058874834665,
+      "pooled_sealed_nrmse_zero_rms": 0.9710349901814601
+    },
+    {
+      "model": "SMAG_PLUS_CLARK_TWO_COEFF",
+      "coefficients_discovery_only": [
+        -0.00853777487908751,
+        0.09485658439425981
+      ],
+      "sealed_samples": [
+        {
+          "sample_id": "JHTDB-8192-S0-R2",
+          "points": 729,
+          "rmse": 17.61413155026292,
+          "nrmse_zero_rms": 0.9939994825202936,
+          "pearson_r": 0.20169310078138397
+        },
+        {
+          "sample_id": "JHTDB-8192-S0-R3",
+          "points": 729,
+          "rmse": 3.9946618043564333,
+          "nrmse_zero_rms": 1.0162737996691227,
+          "pearson_r": -0.03194569817091483
+        }
+      ],
+      "pooled_sealed_rmse": 12.771353749723476,
+      "pooled_sealed_nrmse_zero_rms": 0.995055185690215
+    }
+  ],
+  "native_atlas": {
+    "model": "ATLAS_NATIVE_AXIS_BIRTH",
+    "sealed_rmse_native": 15.669899929707205,
+    "sealed_nrmse_native": 1.2016942177551582,
+    "null_control_sealed_nrmse_on_permuted_targets": 1.011908610136805,
+    "selected_axes": [
+      {
+        "axis_id": "pf_94ffb0a7dba0bf6e",
+        "signature": {
+          "kind": "POINTWISE_MONOMIAL_X_LOCAL_TRANSLATION_MOMENT_RESPONSE",
+          "response_field": "g0",
+          "coordinate": "r2",
+          "moment_rank": 2,
+          "carrier_factors": [
+            {
+              "field": "g2",
+              "power": 1
+            },
+            {
+              "field": "g3",
+              "power": 1
+            }
+          ],
+          "carrier_factor_count": 2,
+          "dimension": [
+            1.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "postfreeze_generic_decode": "g2^1*g3^1*D[r2]^2(g0)"
+      }
+    ],
+    "coefficients": [
+      -3.0354231734097827,
+      0.1633566847516585
+    ],
+    "protocol_status": "PASS_PROTOCOL_INTEGRITY",
+    "native_receipt_sha256": "edfc96b9e0e63a8ffe164d733267ef79bd5526097c3a169d139b37a7a286757a",
+    "status": "REPRESENTATION_GAP_OR_TRANSFER_FAILURE"
+  },
+  "best_classical_pooled": "CLARK_GRADIENT_FORCE_ONE_COEFF",
+  "native_rmse_vs_best_baseline_ratio": 1.25730770327562,
+  "sample_quality": [
+    {
+      "sample_id": "JHTDB-8192-S0-R1",
+      "rms_target": 5.155396481506328,
+      "cutout_wrap_jump_to_adjacent_gradient_ratio": 9.373043074090816,
+      "periodic_spectral_divergence_to_gradient_ratio": 0.12060292244853002
+    },
+    {
+      "sample_id": "JHTDB-8192-S0-R2",
+      "rms_target": 17.720463501250673,
+      "cutout_wrap_jump_to_adjacent_gradient_ratio": 10.615849513479427,
+      "periodic_spectral_divergence_to_gradient_ratio": 0.29990400511188386
+    },
+    {
+      "sample_id": "JHTDB-8192-S0-R3",
+      "rms_target": 3.9306944699912667,
+      "cutout_wrap_jump_to_adjacent_gradient_ratio": 12.809707476719009,
+      "periodic_spectral_divergence_to_gradient_ratio": 0.17487509762862224
+    }
+  ],
+  "predeclared_success_criterion_met": false,
+  "claim_boundary": {
+    "holdout_same_snapshot_and_reynolds_regime": true,
+    "raw_subcubes_not_periodic": true,
+    "spectral_periodization_artifacts_unquantified_as_true_DNS_error": true,
+    "native_and_classical_nrmse_use_potentially_different_normalizers": true,
+    "use_absolute_rmse_to_compare_same_target": true,
+    "fresh_external_download_in_this_run": false,
+    "frozen_before_current_target_analysis_but_archive_preexisted": true,
+    "blind_world_independence_certified": false,
+    "historical_C125_phase_viscous_axes_directly_tested": false,
+    "new_physical_law_established": false,
+    "global_regular_nse_proved": false,
+    "source_forced_isotropic_not_unforced_nse": true,
+    "baseline_fit_only_R1": true,
+    "statistical_significance_established": false
+  },
+  "digest": "7038128d4a9ca6191f5e5562a3b504f979010cf484a85af26ade27a409ea6ef0"
+}

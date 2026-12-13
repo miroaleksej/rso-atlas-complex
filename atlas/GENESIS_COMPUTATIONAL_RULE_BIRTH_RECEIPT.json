@@ -1,0 +1,333 @@
+{
+  "affine_birth_control_rejected": true,
+  "cold_neural_nodes_and_junctions_zero": true,
+  "digest": "80b012ad1cd654ab5493b87eddfa80606cead73c4bb01697abba2af2d00c84c4",
+  "globally_novel_mathematical_primitive_proven": false,
+  "independent_WORLD_attestation": false,
+  "maximum_neural_reset_prediction_drift": 0.0,
+  "negative_transfers": 3,
+  "new_executable_rule_outside_F9_TENSOR": true,
+  "no_semantic_memory_control_rejected": true,
+  "positive_transfers": 6,
+  "restricted_budget_ablation_is_development_not_external_blind": true,
+  "restricted_budget_neural_accepts": 3,
+  "restricted_budget_no_pulse_accepts": 0,
+  "rows": [
+    {
+      "affine_control_mse": 1.206789383955066,
+      "cold_neural_junctions": 0,
+      "cold_neural_nodes": 0,
+      "frozen_transfer_digest": "04662f6f5043752f8974cd94b2f0971c3e479351d7c04e2abd31a3e1ec2fc62e",
+      "future_answers_seen_before_freeze": false,
+      "independent_WORLD_attestation": false,
+      "input_arity": 2,
+      "max_abs_prediction_drift": 0.0,
+      "mean_squared_error": 0.15832703132013343,
+      "outcome": "POSITIVE",
+      "relative_gain": 0.8688030956974108,
+      "source_digest": "8ae1eb4a9840b72fd3683f475d91392372f24a305102ed70307e1361d35c0dee",
+      "world": "positive-A"
+    },
+    {
+      "affine_control_mse": 1.1788264683747405,
+      "cold_neural_junctions": 0,
+      "cold_neural_nodes": 0,
+      "frozen_transfer_digest": "a037e5a82b9a9fd03193678b184159859aa0bdae0ad1ef2f0e8eb8746f266883",
+      "future_answers_seen_before_freeze": false,
+      "independent_WORLD_attestation": false,
+      "input_arity": 2,
+      "max_abs_prediction_drift": 0.0,
+      "mean_squared_error": 0.18924849770719146,
+      "outcome": "POSITIVE",
+      "relative_gain": 0.8394602574812303,
+      "source_digest": "8ae1eb4a9840b72fd3683f475d91392372f24a305102ed70307e1361d35c0dee",
+      "world": "positive-permuted"
+    },
+    {
+      "affine_control_mse": 6.245029231699149,
+      "cold_neural_junctions": 0,
+      "cold_neural_nodes": 0,
+      "frozen_transfer_digest": "11216a2b66e1fd7480d75530d75d9bf2401c010b873507fd89af4bac6570a309",
+      "future_answers_seen_before_freeze": false,
+      "independent_WORLD_attestation": false,
+      "input_arity": 2,
+      "max_abs_prediction_drift": 0.0,
+      "mean_squared_error": 11.596983775077888,
+      "outcome": "NEGATIVE",
+      "relative_gain": -0.8569943141679383,
+      "source_digest": "8ae1eb4a9840b72fd3683f475d91392372f24a305102ed70307e1361d35c0dee",
+      "world": "negative-shift"
+    },
+    {
+      "affine_control_mse": 1.2505292312425178,
+      "cold_neural_junctions": 0,
+      "cold_neural_nodes": 0,
+      "frozen_transfer_digest": "51ba52dffd3dbd2522ffd2cb0326f135128a59ea4242109d06eef2ee05da7b85",
+      "future_answers_seen_before_freeze": false,
+      "independent_WORLD_attestation": false,
+      "input_arity": 3,
+      "max_abs_prediction_drift": 0.0,
+      "mean_squared_error": 0.11605027737838107,
+      "outcome": "POSITIVE",
+      "relative_gain": 0.9071990686190723,
+      "source_digest": "a77614edc8d38615073f572f9c79cf91f0a5d2f02ae60b52425d5c4f8ec896f6",
+      "world": "positive-A"
+    },
+    {
+      "affine_control_mse": 1.2543561243557682,
+      "cold_neural_junctions": 0,
+      "cold_neural_nodes": 0,
+      "frozen_transfer_digest": "95edf265addcace1280044067f8e0e178ac920517278e6868e26a7a4edd788bc",
+      "future_answers_seen_before_freeze": false,
+      "independent_WORLD_attestation": false,
+      "input_arity": 3,
+      "max_abs_prediction_drift": 0.0,
+      "mean_squared_error": 0.1859172567542987,
+      "outcome": "POSITIVE",
+      "relative_gain": 0.8517827169299428,
+      "source_digest": "a77614edc8d38615073f572f9c79cf91f0a5d2f02ae60b52425d5c4f8ec896f6",
+      "world": "positive-permuted"
+    },
+    {
+      "affine_control_mse": 5.776163627906391,
+      "cold_neural_junctions": 0,
+      "cold_neural_nodes": 0,
+      "frozen_transfer_digest": "fce2facb72e196459d8c6ed06a71b129fb4e472567394a36501e8debacb70566",
+      "future_answers_seen_before_freeze": false,
+      "independent_WORLD_attestation": false,
+      "input_arity": 3,
+      "max_abs_prediction_drift": 0.0,
+      "mean_squared_error": 11.09526536828299,
+      "outcome": "NEGATIVE",
+      "relative_gain": -0.9208710284241968,
+      "source_digest": "a77614edc8d38615073f572f9c79cf91f0a5d2f02ae60b52425d5c4f8ec896f6",
+      "world": "negative-shift"
+    },
+    {
+      "affine_control_mse": 1.17228434862804,
+      "cold_neural_junctions": 0,
+      "cold_neural_nodes": 0,
+      "frozen_transfer_digest": "8d205f8d380b955c125de13a0b240ce46ff01ae90eb1987285320bdf2790be9e",
+      "future_answers_seen_before_freeze": false,
+      "independent_WORLD_attestation": false,
+      "input_arity": 5,
+      "max_abs_prediction_drift": 0.0,
+      "mean_squared_error": 0.18618169412798094,
+      "outcome": "POSITIVE",
+      "relative_gain": 0.841180431739215,
+      "source_digest": "d1a81d23365eb26c049c7c3fdc784a8de80f00725b1d52d7962ce22ad65f5018",
+      "world": "positive-A"
+    },
+    {
+      "affine_control_mse": 1.2873360660312894,
+      "cold_neural_junctions": 0,
+      "cold_neural_nodes": 0,
+      "frozen_transfer_digest": "4316be0ee570e2b458206f82cf00309b082279d7f5388991161ad07cdb2f16a6",
+      "future_answers_seen_before_freeze": false,
+      "independent_WORLD_attestation": false,
+      "input_arity": 5,
+      "max_abs_prediction_drift": 0.0,
+      "mean_squared_error": 0.2596034445154499,
+      "outcome": "POSITIVE",
+      "relative_gain": 0.7983405799265939,
+      "source_digest": "d1a81d23365eb26c049c7c3fdc784a8de80f00725b1d52d7962ce22ad65f5018",
+      "world": "positive-permuted"
+    },
+    {
+      "affine_control_mse": 5.834350002840656,
+      "cold_neural_junctions": 0,
+      "cold_neural_nodes": 0,
+      "frozen_transfer_digest": "45ead5e125f4386eff92950f2143d317a8680b6d71c834b8dfcd6f646473dec7",
+      "future_answers_seen_before_freeze": false,
+      "independent_WORLD_attestation": false,
+      "input_arity": 5,
+      "max_abs_prediction_drift": 0.0,
+      "mean_squared_error": 10.73218987839374,
+      "outcome": "NEGATIVE",
+      "relative_gain": -0.8394833825821899,
+      "source_digest": "d1a81d23365eb26c049c7c3fdc784a8de80f00725b1d52d7962ce22ad65f5018",
+      "world": "negative-shift"
+    }
+  ],
+  "schema": "atlas-genesis-executable-program-birth-experiment/v1",
+  "scientific_law_promotion": false,
+  "scientific_scope": "SYNTHETIC_PRECOMMITTED_COLD_PROCESS_NOT_WORLD_ATTESTED",
+  "source_neural_junctions_nonempty": true,
+  "sources": [
+    {
+      "five_fold_incremental_gain": [
+        0.7933441257452467,
+        0.7655012457660014,
+        0.917428264052797,
+        0.9739114166550219,
+        0.9142718525778951
+      ],
+      "input_arity": 2,
+      "learned_source_neural_junctions": 5,
+      "neural_ranked_hypotheses": 21,
+      "one_candidate_neural_accepted": true,
+      "one_candidate_neural_fold_gains": [
+        0.7727951056025505,
+        0.6002665781644889,
+        0.510698792159154,
+        0.9921713511161855,
+        0.6949731656175214
+      ],
+      "one_candidate_no_pulse_accepted": false,
+      "one_candidate_no_pulse_fold_gains": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "semantic_snapshot_digest": "676046f5884ab1cde60789a5956b373511493eae2bc33fd8cd3cdc799397e0fc",
+      "source_predicate_branches": 2,
+      "source_rule_digest": "8ae1eb4a9840b72fd3683f475d91392372f24a305102ed70307e1361d35c0dee",
+      "source_train_count": 380,
+      "typed_computation_program": {
+        "algorithm_topology_learned_from_observation": true,
+        "authority": "PHI-MATHEMATICAL-INVENTION-KERNEL/1.6.0",
+        "axis_arguments": [
+          0,
+          1
+        ],
+        "axis_ids": [
+          "axis:0",
+          "axis:1"
+        ],
+        "carrier": "FINITE_REAL_COORDINATE_PRODUCT",
+        "codomain": "REAL",
+        "conditional_nodes": 2,
+        "digest": "a86f33a8b426c5ec3f90dde11e8ee0dc0b73a8e49be253a1ddca0905dbdf64b8",
+        "execution": "FINITE_TYPED_CONDITIONAL_GRAPH_OVER_AFFINE_LEAVES",
+        "globally_new_mathematical_primitive_claim": false,
+        "independent_world_attestation": false,
+        "input_arity": 2,
+        "neural_weights_needed_for_execution": false,
+        "operator_arity": 2,
+        "program_digest": "1dbe8565edb443757ceb697461ef08fc1e26dc5cc1ea75225c22c198510809e2",
+        "program_nodes": 5,
+        "schema": "phi-mathematical-invention-observed-executable-program/v1"
+      }
+    },
+    {
+      "five_fold_incremental_gain": [
+        0.8597240405932559,
+        0.8266268890174148,
+        0.935150710553017,
+        0.8897585803462065,
+        0.8620674479381393
+      ],
+      "input_arity": 3,
+      "learned_source_neural_junctions": 5,
+      "neural_ranked_hypotheses": 36,
+      "one_candidate_neural_accepted": true,
+      "one_candidate_neural_fold_gains": [
+        0.5810031013688169,
+        0.7508092184701964,
+        0.5949394149050102,
+        0.4824782660534472,
+        0.36050962018998606
+      ],
+      "one_candidate_no_pulse_accepted": false,
+      "one_candidate_no_pulse_fold_gains": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "semantic_snapshot_digest": "b3a6e4c0a05ab16accdf36e0819ba54f69490a5f494220ebe376db7370004424",
+      "source_predicate_branches": 2,
+      "source_rule_digest": "a77614edc8d38615073f572f9c79cf91f0a5d2f02ae60b52425d5c4f8ec896f6",
+      "source_train_count": 380,
+      "typed_computation_program": {
+        "algorithm_topology_learned_from_observation": true,
+        "authority": "PHI-MATHEMATICAL-INVENTION-KERNEL/1.6.0",
+        "axis_arguments": [
+          0,
+          2
+        ],
+        "axis_ids": [
+          "axis:0",
+          "axis:1",
+          "axis:2"
+        ],
+        "carrier": "FINITE_REAL_COORDINATE_PRODUCT",
+        "codomain": "REAL",
+        "conditional_nodes": 2,
+        "digest": "60b41985cf1719ce8ba784ac7351c970eef4f0eb6a42b73b55db4d2c4e544ddd",
+        "execution": "FINITE_TYPED_CONDITIONAL_GRAPH_OVER_AFFINE_LEAVES",
+        "globally_new_mathematical_primitive_claim": false,
+        "independent_world_attestation": false,
+        "input_arity": 3,
+        "neural_weights_needed_for_execution": false,
+        "operator_arity": 2,
+        "program_digest": "0441637c39d96e770d1ef7a36aeb51fe45d0f2766bba18d3944ed7014304aa28",
+        "program_nodes": 5,
+        "schema": "phi-mathematical-invention-observed-executable-program/v1"
+      }
+    },
+    {
+      "five_fold_incremental_gain": [
+        0.7858873330345926,
+        0.8091102526946662,
+        0.9341195864717324,
+        0.9207812063041348,
+        0.8133033505551397
+      ],
+      "input_arity": 5,
+      "learned_source_neural_junctions": 5,
+      "neural_ranked_hypotheses": 84,
+      "one_candidate_neural_accepted": true,
+      "one_candidate_neural_fold_gains": [
+        0.5874939400881541,
+        0.6507495735801597,
+        0.792960735904785,
+        0.5307475332016541,
+        0.5958750942645274
+      ],
+      "one_candidate_no_pulse_accepted": false,
+      "one_candidate_no_pulse_fold_gains": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "semantic_snapshot_digest": "4d91b9567e9af4427203df87850c05f80a0513d80ab8d0963aa5890c4ede1ffe",
+      "source_predicate_branches": 2,
+      "source_rule_digest": "d1a81d23365eb26c049c7c3fdc784a8de80f00725b1d52d7962ce22ad65f5018",
+      "source_train_count": 380,
+      "typed_computation_program": {
+        "algorithm_topology_learned_from_observation": true,
+        "authority": "PHI-MATHEMATICAL-INVENTION-KERNEL/1.6.0",
+        "axis_arguments": [
+          1,
+          4
+        ],
+        "axis_ids": [
+          "axis:0",
+          "axis:1",
+          "axis:2",
+          "axis:3",
+          "axis:4"
+        ],
+        "carrier": "FINITE_REAL_COORDINATE_PRODUCT",
+        "codomain": "REAL",
+        "conditional_nodes": 2,
+        "digest": "070e6048d1fa47acc7cc81bc6fc1a12389b3f5b6dea9f9992d103a64bb5f60fe",
+        "execution": "FINITE_TYPED_CONDITIONAL_GRAPH_OVER_AFFINE_LEAVES",
+        "globally_new_mathematical_primitive_claim": false,
+        "independent_world_attestation": false,
+        "input_arity": 5,
+        "neural_weights_needed_for_execution": false,
+        "operator_arity": 2,
+        "program_digest": "87e8dce165f3ecb304b048739b4cacf7c4f6e7f8c2423a564a7fadaa0c8897a7",
+        "program_nodes": 5,
+        "schema": "phi-mathematical-invention-observed-executable-program/v1"
+      }
+    }
+  ]
+}

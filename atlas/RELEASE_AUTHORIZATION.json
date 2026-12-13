@@ -1,0 +1,12 @@
+{
+  "algorithm": "ECDSA-secp256k1-SHA256",
+  "schema": "atlas-secp256k1-release-authorization/v1",
+  "signature_base64": "MEQCIEQOsRn5QsE6ScAugo6rpP7YB4hn7jmYsVuo/rjM6GrGAiARhqvq2j9agDQWATdcwJyP0uqZLL/EsImYJaQyHNE6BQ==",
+  "subject": {
+    "change_authority_sha256": "3f28281d2f093eb897e23b3a21209dd1182a2069317b0391d46c835546c12f81",
+    "distribution_manifest_sha256": "b3f395beff16ab9ceb9cecc3e780b08658d5780a50b3a541dc4a544dd14d968b",
+    "file_tree_sha256": "33b30a4ed089c037bf54584d7ac109c1ae3419b24db2e022d52fa24cd78fcbce",
+    "release_manifest_sha256": "2cbeb565f79a9fa34b2bde7f9d65cca57d5368b54ed43a356b314f1ed1066c4b",
+    "schema": "atlas-sealed-release-signature-subject/v1"
+  }
+}

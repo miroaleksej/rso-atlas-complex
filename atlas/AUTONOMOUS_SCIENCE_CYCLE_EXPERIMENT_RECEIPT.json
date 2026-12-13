@@ -1,0 +1,199 @@
+{
+  "archive_kind": "RETROSPECTIVE_NASA_EXOPLANET_PSCOMPPARS",
+  "data_reveal_policy": "SEPARATE_STAGES_WITH_TARGETS_STRIPPED_FROM_COVARIATE_RECEIPTS; NOT A HARD OS SANDBOX",
+  "digest": "9d4315f01b8779b16ee4427396d3229cd4c1c7db2ac0a4925630b4afdd0b254d",
+  "experiment_date": "2026-10-09",
+  "feedback": {
+    "familywise_p": null,
+    "feedback_receipt_digest": "f2a09903a7570a5ee2f7387e8981a7c963dd4f8fd04df4909c175676ac8bb4e4",
+    "memory_digest_after": "9cc465aa9f2faeadb8e5152559cfd1cf397c9a3e85f3683c0e84a4e9dbbfee9a",
+    "neural_thought": {
+      "attention_candidate": "SUBSPACE-3C0180F281B8AA92588B",
+      "attention_window_size": 8,
+      "choice_margin": 0.002780022307598995,
+      "estimated_information_gain_proxy": 0.7758169156032092,
+      "experiment_obligation": {
+        "experiment_executed": false,
+        "hypothesis": "NEURAL-ATTENTION-ZETA-60AB40B7C7EB48169C03",
+        "status": "AWAITING_TYPED_DISCRIMINATING_MEASUREMENT_AND_INDEPENDENT_WORLD_EVIDENCE",
+        "world_response_observed": false
+      },
+      "mathematical_invention": {
+        "digest": "78dae664dc90d5dff8c3eb1993bc339e99819f333d4cdbc40ef2c5db20362ddf",
+        "status": "NEURAL_RESEARCH_THOUGHTS_ROUTED_TO_MATHEMATICAL_INVENTION",
+        "structurally_lowered_count": 1
+      },
+      "mediator": {
+        "id": "astronomy",
+        "kind": "DOMAIN"
+      },
+      "novelty_activation": 0.141097292304039,
+      "provisional_birth": null,
+      "science_cues_applied": 3,
+      "science_feedback_digest": "1335213792cbea4efdc817373929927090a008450f5d70f872bec05e6a246355",
+      "step": 0,
+      "thought_id": "NEURAL-ATTENTION-ZETA-60AB40B7C7EB48169C03",
+      "top_attention_candidates": [
+        {
+          "candidate_id": "SUBSPACE-3C0180F281B8AA92588B",
+          "priority": 0.16527531137736368
+        },
+        {
+          "candidate_id": "SUBSPACE-FA843620E6F02430EAB9",
+          "priority": 0.16249528906976468
+        },
+        {
+          "candidate_id": "SUBSPACE-DE9BE144949BBFDB3EDB",
+          "priority": 0.16146454236437663
+        },
+        {
+          "candidate_id": "SUBSPACE-50F110AF3139413CC307",
+          "priority": 0.15800803446851638
+        }
+      ],
+      "window_first": "SUBSPACE-3C0180F281B8AA92588B"
+    },
+    "selected_channel": null
+  },
+  "independent_equal_data_no_neural_receipt_digest": "7a9bd7390cc1c51985dd62ca988f92ee24bab5b9eb37302f803f083a5f07db16",
+  "independent_no_neural_forecast_different": false,
+  "partition": {
+    "feedback": {
+      "hosts": 89,
+      "rows": 139
+    },
+    "final": {
+      "hosts": 101,
+      "rows": 169
+    },
+    "fit": {
+      "hosts": 214,
+      "rows": 344
+    },
+    "internal_selection": {
+      "hosts": 68,
+      "rows": 129
+    }
+  },
+  "research_model_after_feedback": {
+    "axes": [
+      "stellar_radius"
+    ],
+    "candidate_digest": "9fd66def0e2fe9ceb2c7741309dc5b3049348a4dae8e8ff4d3aa686815524ad9",
+    "expression": "c0 + c1*stellar_radius",
+    "parameter_vector": [
+      8.587301812987274,
+      0.33329086864577034
+    ]
+  },
+  "research_model_before_feedback": {
+    "axes": [
+      "stellar_radius"
+    ],
+    "candidate_digest": "20ae7537aa3ed8066f4da6ec1cba446ef46a814ffb6b15b67766d8049db1c0d9",
+    "expression": "c0 + c1*stellar_radius",
+    "parameter_vector": [
+      8.587939781435312,
+      0.35798372706438664
+    ]
+  },
+  "schema": "atlas-autonomous-science-cycle-controlled-experiment-receipt/v1",
+  "scientific_boundary": {
+    "claim_growth_of_general_intelligence": false,
+    "claim_neural_specific_predictive_gain": false,
+    "claim_new_law": false,
+    "experimental_pipeline_with_measured_feedback_executed": true,
+    "formula_given_to_atlas": false,
+    "full_cycle_success": false,
+    "independent_world_attestation": false,
+    "observation_is_synthetic": false,
+    "prospective_external_measurement": false
+  },
+  "self_selected_question": {
+    "best_additional": {
+      "inner_rmse": 0.06902701091985099,
+      "relative_gain": 0.05124854158059444,
+      "second": "stellar_mass"
+    },
+    "initial_inner_rmse": 0.07275563089499555,
+    "initial_predictor": "stellar_radius",
+    "ranked_additional": [
+      {
+        "inner_rmse": 0.06902701091985099,
+        "relative_gain": 0.05124854158059444,
+        "second": "stellar_mass"
+      },
+      {
+        "inner_rmse": 0.07275023023848047,
+        "relative_gain": 7.423008293161448e-05,
+        "second": "orbital_period"
+      },
+      {
+        "inner_rmse": 0.07275563089499555,
+        "relative_gain": 0.0,
+        "second": "planet_mass"
+      },
+      {
+        "inner_rmse": 0.07275563089499555,
+        "relative_gain": 0.0,
+        "second": "planet_radius"
+      },
+      {
+        "inner_rmse": 0.07443832296012487,
+        "relative_gain": -0.023127997715501447,
+        "second": "stellar_metallicity"
+      }
+    ],
+    "target": "stellar_temperature"
+  },
+  "source_archive_sha256": "6129d26e657e1a26256b12fe151886fa28f5530e460578b5d68ab8bda939af9a",
+  "source_composite_selection_bias": true,
+  "source_target_provenance_constraints": [
+    "semi_major_axis",
+    "stellar_irradiance",
+    "equilibrium_temperature"
+  ],
+  "statistical_result": {
+    "after_feedback_freeze_digest": "d941e619793fdbc09e057003862013508746a0bf11b96fb6f6be98b8bc7a32d3",
+    "claim_boundary": {
+      "all_numeric_predictions_from_existing_Atlas_hypothesis_synthesis": true,
+      "full_autonomous_scientific_intelligence_growth_proven": false,
+      "independent_WORLD_attestation": false,
+      "neural_causally_better_on_new_task": false,
+      "neural_thought_became_candidate_native_numeric_prediction": false,
+      "new_physical_law_discovered": false,
+      "new_prospective_world": false,
+      "observations_revealed_only_after_frozen_predictions": true
+    },
+    "digest": "54843418fa7d16e6649ea4d5c4e40126a39c5da9fdfe213ebd0ac963b69f0af7",
+    "feedback_revised_model_rmse": 0.0830862370194853,
+    "final_disjoint_hosts": 101,
+    "final_planets": 169,
+    "frozen_model_rmse": 0.08000319200779622,
+    "historical_archive_blind_generalization_improved": false,
+    "initial_model_rmse": 0.08000319200779622,
+    "neural_feedback_cycle_digest": "1e95673cd02e907d245c069fabaad4ec178c0310fd3f5a1d92fdf07d93a7a005",
+    "neural_forward_effect_observed": false,
+    "pre_feedback_freeze_digest": "4f6b3f38c4d808258d3141739a476a6646f16132f4df07539d03a8e09e66889d",
+    "question_selection_receipt_digest": "3aa6580f18aa28e7faad1d399698ea64c3815ca43cdc6b7c77154d58e9de7496",
+    "rmse_gain_after_feedback": -0.03853652503500893,
+    "same_observations_no_neural_model_rmse": 0.0830862370194853,
+    "schema": "atlas-autonomous-science-cycle-strict-audit/v1",
+    "selected_target_by_atlas_synthesis_search": "stellar_temperature",
+    "source_sha256": "6129d26e657e1a26256b12fe151886fa28f5530e460578b5d68ab8bda939af9a",
+    "statistical_audit": {
+      "95pct_bootstrap_ci": [
+        -0.0012494817423680162,
+        0.0005359329641590045
+      ],
+      "host_count": 101,
+      "mse_difference_baseline_minus_updated_mean": -0.0005197876493983303,
+      "one_sided_nonpositive_fraction": 0.8575,
+      "resamples": 2000,
+      "unit": "STELLAR_HOST"
+    },
+    "status": "FULL_AUTONOMOUS_SCIENTIFIC_DISCOVERY_NOT_ESTABLISHED",
+    "updated_vs_no_neural_difference": 0.0
+  },
+  "status": "FULL_AUTONOMOUS_SCIENTIFIC_DISCOVERY_NOT_ESTABLISHED"
+}

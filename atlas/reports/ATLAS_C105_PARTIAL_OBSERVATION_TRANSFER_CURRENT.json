@@ -1,0 +1,675 @@
+{
+  "acceptance": {
+    "hidden_trajectory_parameter_distinguished": true,
+    "negative_alternative_falsifies_transfer": true,
+    "no_target_refit": true,
+    "postfreeze_exact_coordinate_morphism": true,
+    "postfreeze_exact_invariant": true,
+    "source_coefficient_near_minus_one": true,
+    "source_law_family_recovered": true,
+    "target_frozen_transfer_accuracy": true,
+    "target_improves_over_harmonic_control": true
+  },
+  "candidate_frontier_additions": [
+    {
+      "born_axis_diagnostic_digest": "5c39d7a587bb976e12d9e15e5777ecfade16389ccb4c0146f935023db47806ca",
+      "candidate_id": "ATLAS-C105-NOISY-LATENT-MORPHISM-OPEN",
+      "digest": "d15b29cdad9fa879d109d8cc6a491f0086c127ac27ddde2453e07fab109df265",
+      "falsifying_control": 0.13880086712474696,
+      "independent_world_attested": false,
+      "kind": "UNINTERPRETED_CROSS_DOMAIN_REPRESENTATION_SEAM",
+      "mathematical_content": "x_double_prime = -kappa*x + beta*x**3, kappa episode-dependent; source beta fitted only; full known-generator invariant J=2*z-x**2 verified after freeze",
+      "next_obligation": "Uncalibrated hidden-coordinate and chart recovery from independent, preregistered physical measurements; separate global NSE proof",
+      "positive_replay": 0.017100249774321383,
+      "provenance": "SYNTHETIC_NOISY_PARTIAL_OBSERVATION_NOT_WORLD_ATTESTED",
+      "scientific_law_proved": false,
+      "source_training_digest": "299ddbfd4ac88a905d7d1e24f5514829abe9f24106fa9beed32c42db99b828fc",
+      "status": "OPEN_INDEPENDENT_WORLD_AND_UNCALIBRATED_TRANSFER"
+    }
+  ],
+  "claim_boundary": {
+    "candidate_promoted": false,
+    "cross_domain_scale_given_by_instrument_not_discovered": true,
+    "exact_postfreeze_certificate_uses_known_generator": true,
+    "existing_scientific_portfolio_mutated": false,
+    "iid_perm_null_calibration_applied_to_temporal_data": false,
+    "invariant_not_uniquely_identified_from_one_trajectory_without_anchor": true,
+    "latent_linear_coefficient_calibrated_on_early_target_window": true,
+    "law_structure_selected_without_target_oracle": true,
+    "new_physical_law_proved": false,
+    "nse_global_regularity_proved": false,
+    "physical_distinctness_does_not_imply_independent_world_validation": true,
+    "synthetic_reference_simulation_not_world_measurement": true,
+    "target_system_generated_by_analytically_conjugate_model": true
+  },
+  "digest": "8d83a7cfe39c95bd5400a1b22cf5565209640049bae840d84bafb481ff866945",
+  "exact_verification_owner": "TYPED-OBSERVABLE-EVOLUTION-CALCULUS/1.0.0",
+  "falsifying_electrical_holdout": [
+    {
+      "candidate_nrmse": 0.13075819544816975,
+      "episode_id": "negative-quintic-0",
+      "frozen_source_digest": "299ddbfd4ac88a905d7d1e24f5514829abe9f24106fa9beed32c42db99b828fc",
+      "harmonic_baseline_nrmse": 0.3011304780366133,
+      "holdout_used_for_law_selection": false,
+      "holdout_used_for_parameter_fit": false,
+      "improvement_factor": 2.3029568204463033,
+      "known_internal_oracle_initial_J_after_reveal": -0.7597665871793985,
+      "local_linear_latent_coefficient": -1.1966654060457311,
+      "measurement_digest": "96d91e33e4a69434181a870a41adc9e0e5b5e1f6c7d8614af2f0628a5483065b",
+      "recovered_hidden_kappa": 1.1966654060457311,
+      "time_calibration": [
+        1.25,
+        3.8
+      ],
+      "time_seal": [
+        6.0,
+        11.0
+      ]
+    },
+    {
+      "candidate_nrmse": 0.14684353880132417,
+      "episode_id": "negative-quintic-1",
+      "frozen_source_digest": "299ddbfd4ac88a905d7d1e24f5514829abe9f24106fa9beed32c42db99b828fc",
+      "harmonic_baseline_nrmse": 0.31858658007389423,
+      "holdout_used_for_law_selection": false,
+      "holdout_used_for_parameter_fit": false,
+      "improvement_factor": 2.1695648489167394,
+      "known_internal_oracle_initial_J_after_reveal": -1.2420354792142345,
+      "local_linear_latent_coefficient": -1.6409879712297648,
+      "measurement_digest": "788b20447b131d22d2c1142f5a1ca045b1262ec6350983c8024c961aa2f5a874",
+      "recovered_hidden_kappa": 1.6409879712297648,
+      "time_calibration": [
+        1.25,
+        3.8
+      ],
+      "time_seal": [
+        6.0,
+        11.0
+      ]
+    },
+    {
+      "candidate_nrmse": 0.24369813319835157,
+      "episode_id": "negative-quintic-2",
+      "frozen_source_digest": "299ddbfd4ac88a905d7d1e24f5514829abe9f24106fa9beed32c42db99b828fc",
+      "harmonic_baseline_nrmse": 0.4651827400599939,
+      "holdout_used_for_law_selection": false,
+      "holdout_used_for_parameter_fit": false,
+      "improvement_factor": 1.9088481883501784,
+      "known_internal_oracle_initial_J_after_reveal": -2.08477420474373,
+      "local_linear_latent_coefficient": -0.6915771463891169,
+      "measurement_digest": "8ad7c49ce616cdbff8fd5a410307a6046f5c48b53c3571cd8b77a6c5a92c6d0f",
+      "recovered_hidden_kappa": 0.6915771463891169,
+      "time_calibration": [
+        1.25,
+        3.8
+      ],
+      "time_seal": [
+        6.0,
+        11.0
+      ]
+    },
+    {
+      "candidate_nrmse": 0.03483928122687169,
+      "episode_id": "negative-quintic-3",
+      "frozen_source_digest": "299ddbfd4ac88a905d7d1e24f5514829abe9f24106fa9beed32c42db99b828fc",
+      "harmonic_baseline_nrmse": 0.13062605315616974,
+      "holdout_used_for_law_selection": false,
+      "holdout_used_for_parameter_fit": false,
+      "improvement_factor": 3.749390014838116,
+      "known_internal_oracle_initial_J_after_reveal": 0.4637707816819443,
+      "local_linear_latent_coefficient": -1.7928182490181992,
+      "measurement_digest": "6cf451b0cb07cfb6c000f143da5919137df51af695c4e27e696b0285436eac34",
+      "recovered_hidden_kappa": 1.7928182490181992,
+      "time_calibration": [
+        1.25,
+        3.8
+      ],
+      "time_seal": [
+        6.0,
+        11.0
+      ]
+    },
+    {
+      "candidate_nrmse": 0.22635171378979713,
+      "episode_id": "negative-quintic-4",
+      "frozen_source_digest": "299ddbfd4ac88a905d7d1e24f5514829abe9f24106fa9beed32c42db99b828fc",
+      "harmonic_baseline_nrmse": 0.44242345137239475,
+      "holdout_used_for_law_selection": false,
+      "holdout_used_for_parameter_fit": false,
+      "improvement_factor": 1.954584058432418,
+      "known_internal_oracle_initial_J_after_reveal": -1.818269345346839,
+      "local_linear_latent_coefficient": -0.816940448513055,
+      "measurement_digest": "d92f589877fc6777ffe3ccb9d4c6948ac33971d049247230f9028080cdc9a2ac",
+      "recovered_hidden_kappa": 0.816940448513055,
+      "time_calibration": [
+        1.25,
+        3.8
+      ],
+      "time_seal": [
+        6.0,
+        11.0
+      ]
+    },
+    {
+      "candidate_nrmse": 0.08727711886555758,
+      "episode_id": "negative-quintic-5",
+      "frozen_source_digest": "299ddbfd4ac88a905d7d1e24f5514829abe9f24106fa9beed32c42db99b828fc",
+      "harmonic_baseline_nrmse": 0.23599440281712414,
+      "holdout_used_for_law_selection": false,
+      "holdout_used_for_parameter_fit": false,
+      "improvement_factor": 2.703966467782374,
+      "known_internal_oracle_initial_J_after_reveal": -0.4178158001030118,
+      "local_linear_latent_coefficient": -0.9933611317994316,
+      "measurement_digest": "52b160a6d77234b84817799c3b1dbddaf151f79324b4f257ce3f610fe5918d2d",
+      "recovered_hidden_kappa": 0.9933611317994316,
+      "time_calibration": [
+        1.25,
+        3.8
+      ],
+      "time_seal": [
+        6.0,
+        11.0
+      ]
+    }
+  ],
+  "frozen_source_law": {
+    "candidate_family": [
+      [
+        "x",
+        3
+      ]
+    ],
+    "candidate_not_promoted_to_world_law": true,
+    "digest": "299ddbfd4ac88a905d7d1e24f5514829abe9f24106fa9beed32c42db99b828fc",
+    "instrument_readout_scale": 2.0,
+    "native_latent_diagnosis_digest": "5c39d7a587bb976e12d9e15e5777ecfade16389ccb4c0146f935023db47806ca",
+    "research_owner": "PiGenesisBridgeOwner",
+    "schema": "atlas-c105-source-only-freeze/v1",
+    "source_episode_measurement_digests": [
+      "76770ff96fd1abfb8c4c42e1481de6b9cf0fc896783710bae08edaa686997386",
+      "72ea3840323336db18e691a70ea73cccb103e3a3a3f01badfc07ae42a8b6696c",
+      "453769aa9efb0a3c7c78b0efaa77bf63ff7f1458424694cc1557c501535e12f2",
+      "ee1c5b83083e313929de177fabef112af20026863ee581264daad38ae5c65177",
+      "f2cbd95455156b692e88f285c371eae5f168d31bbaed1923c53282be309d63d7",
+      "4ffa946094ef42277a3237a762462bbfa21b78118f0ff2d086d609a30f23867d",
+      "56a7ee05e86eb36357df295f17795238e65a91154a405cd9d7c9cd8b7e45fd07",
+      "791736a9443e9b62a359b99fe3ec36d4258dd599b553e515d0791cad2f346dfa"
+    ],
+    "source_fit_count": 7,
+    "source_fit_digests": [
+      "6067d302cb6cb8e61a3a7061efb5debe2d3a4bb82bcc1519f18dd27fd4b21fc4",
+      "6d36ca765935d6b47ba8db51be8bcfaf9d98b8515b676b6ef7f49339310b5332",
+      "b554401a69bf5d39cf79a9aabcfddf81a141b1283809ff130cce8cf64b4daa8f",
+      "f37af125bd1beb261ad047f886b0296c1a897ea9c9112afd0ef9becc9fc820d3",
+      "b976edbcf74fa1c54f4f7b6d39996784c84f9dd90795b14decd0b35221580852",
+      "b76de0a5506dc08bfe46a59ee27b767270c1a27e53f63c36e7d0a51973de6106",
+      "0b28a537e9a07e5c9a7ae064d81f07537b3972c0d5258d5bf42acaa33775a65a",
+      "b415313803597f40107b44b49f8106a582eae552dee6850074eecde8b74abc69"
+    ],
+    "target_observation_used_before_freeze": false,
+    "temporal_samples_assumed_IID": false,
+    "transfer_cubic_coefficient": -0.9570930356701607
+  },
+  "latent_axis_diagnosis": {
+    "all_previous_candidate_statuses_preserved": true,
+    "born_uninterpreted_axes": [
+      {
+        "axis_id": "zeta_coefficient_dbf791627f4d",
+        "evidence": "FROZEN_SOURCE_FITS_ONLY",
+        "identifiability": "EPISODE_SPECIFIC_NOT_INSTANTANEOUS_STATE",
+        "observed_coefficient_range": 1.7229220501598088,
+        "status": "UNPROMOTED_RESEARCH_AXIS",
+        "term": [
+          [
+            "x",
+            1
+          ]
+        ]
+      }
+    ],
+    "claim_boundary": {
+      "latent_coordinate_mathematically_conserved": false,
+      "physical_state_or_mechanism_identified": false,
+      "repeated_trajectory_samples_independent": false,
+      "sealed_outcomes_seen": false,
+      "world_law_promoted": false
+    },
+    "coefficient_statistics": [
+      {
+        "episode_support": 8,
+        "median": -0.00015070457203607027,
+        "median_absolute_deviation": 0.0003766439836261548,
+        "range": 0.004722663854658808,
+        "status": "SHARED_COEFFICIENT_CANDIDATE",
+        "term": []
+      },
+      {
+        "episode_support": 7,
+        "median": 0.026640460900263053,
+        "median_absolute_deviation": 0.44420705084757456,
+        "range": 1.7229220501598088,
+        "status": "EPISODE_SPECIFIC_LATENT_CANDIDATE",
+        "term": [
+          [
+            "x",
+            1
+          ]
+        ]
+      },
+      {
+        "episode_support": 8,
+        "median": -0.9570930356701607,
+        "median_absolute_deviation": 0.01372208063082142,
+        "range": 0.08589309329876216,
+        "status": "SHARED_COEFFICIENT_CANDIDATE",
+        "term": [
+          [
+            "x",
+            3
+          ]
+        ]
+      }
+    ],
+    "digest": "5c39d7a587bb976e12d9e15e5777ecfade16389ccb4c0146f935023db47806ca",
+    "input_fit_digests": [
+      "6067d302cb6cb8e61a3a7061efb5debe2d3a4bb82bcc1519f18dd27fd4b21fc4",
+      "6d36ca765935d6b47ba8db51be8bcfaf9d98b8515b676b6ef7f49339310b5332",
+      "b554401a69bf5d39cf79a9aabcfddf81a141b1283809ff130cce8cf64b4daa8f",
+      "f37af125bd1beb261ad047f886b0296c1a897ea9c9112afd0ef9becc9fc820d3",
+      "b976edbcf74fa1c54f4f7b6d39996784c84f9dd90795b14decd0b35221580852",
+      "b76de0a5506dc08bfe46a59ee27b767270c1a27e53f63c36e7d0a51973de6106",
+      "0b28a537e9a07e5c9a7ae064d81f07537b3972c0d5258d5bf42acaa33775a65a",
+      "b415313803597f40107b44b49f8106a582eae552dee6850074eecde8b74abc69"
+    ],
+    "owner_id": "PI-GENESIS-BRIDGE/2.0.0",
+    "schema": "atlas-frozen-episode-latent-axis-diagnostic/v1",
+    "selection_from_fit_only": true,
+    "status": "EPISODE_PARAMETER_VARIATION_DETECTED"
+  },
+  "metrics": {
+    "negative_median_nrmse": 0.13880086712474696,
+    "positive_median_harmonic_gain": 18.346195511075297,
+    "positive_median_nrmse": 0.017100249774321383,
+    "source_cubic_median": -0.9570930356701607,
+    "source_linear_coefficient_spread": 1.7229220501598088,
+    "source_supported_episodes": 7
+  },
+  "next_proof_obligations": [
+    "identify hidden state without a calibrated target linear coefficient",
+    "blindly discover physical chart transform rather than using instrument metadata",
+    "independent hardware/measurement WORLD attestation",
+    "nonstationary latent evolution / stochastic observation",
+    "transfer to NSE signed spectral triads with cutoff-uniform estimates"
+  ],
+  "positive_electrical_holdout": [
+    {
+      "candidate_nrmse": 0.016065488341661646,
+      "episode_id": "electrical-0",
+      "frozen_source_digest": "299ddbfd4ac88a905d7d1e24f5514829abe9f24106fa9beed32c42db99b828fc",
+      "harmonic_baseline_nrmse": 0.12970520099578192,
+      "holdout_used_for_law_selection": false,
+      "holdout_used_for_parameter_fit": false,
+      "improvement_factor": 8.073529931824442,
+      "known_internal_oracle_initial_J_after_reveal": 0.07321362600714432,
+      "local_linear_latent_coefficient": -1.1108974364056676,
+      "measurement_digest": "43b77afe567d026027147efac32b402efcd3016bae4b0b28f49bbe3890ee0e06",
+      "recovered_hidden_kappa": 1.1108974364056676,
+      "time_calibration": [
+        1.25,
+        3.8
+      ],
+      "time_seal": [
+        6.0,
+        11.0
+      ]
+    },
+    {
+      "candidate_nrmse": 0.028587210462745753,
+      "episode_id": "electrical-1",
+      "frozen_source_digest": "299ddbfd4ac88a905d7d1e24f5514829abe9f24106fa9beed32c42db99b828fc",
+      "harmonic_baseline_nrmse": 0.5409320881270597,
+      "holdout_used_for_law_selection": false,
+      "holdout_used_for_parameter_fit": false,
+      "improvement_factor": 18.922171116765345,
+      "known_internal_oracle_initial_J_after_reveal": -1.5653637753830583,
+      "local_linear_latent_coefficient": 0.4910336101016814,
+      "measurement_digest": "a39977fbeb153289f0a6b489196f98e018ee959c52a3ca22666f591b5f4cdb1f",
+      "recovered_hidden_kappa": -0.4910336101016814,
+      "time_calibration": [
+        1.25,
+        3.8
+      ],
+      "time_seal": [
+        6.0,
+        11.0
+      ]
+    },
+    {
+      "candidate_nrmse": 0.035404759692906684,
+      "episode_id": "electrical-2",
+      "frozen_source_digest": "299ddbfd4ac88a905d7d1e24f5514829abe9f24106fa9beed32c42db99b828fc",
+      "harmonic_baseline_nrmse": 1.1497222456132048,
+      "holdout_used_for_law_selection": false,
+      "holdout_used_for_parameter_fit": false,
+      "improvement_factor": 32.47366330362499,
+      "known_internal_oracle_initial_J_after_reveal": -1.6430173212149766,
+      "local_linear_latent_coefficient": 0.6089139634643824,
+      "measurement_digest": "83107eb9391539ed3a601e5c7fbd8b224744e0417ad1aa00fe03dc60af229b6e",
+      "recovered_hidden_kappa": -0.6089139634643824,
+      "time_calibration": [
+        1.25,
+        3.8
+      ],
+      "time_seal": [
+        6.0,
+        11.0
+      ]
+    },
+    {
+      "candidate_nrmse": 0.01767740704448305,
+      "episode_id": "electrical-3",
+      "frozen_source_digest": "299ddbfd4ac88a905d7d1e24f5514829abe9f24106fa9beed32c42db99b828fc",
+      "harmonic_baseline_nrmse": 0.2566998993166741,
+      "holdout_used_for_law_selection": false,
+      "holdout_used_for_parameter_fit": false,
+      "improvement_factor": 14.521354781881753,
+      "known_internal_oracle_initial_J_after_reveal": -0.7386805956934995,
+      "local_linear_latent_coefficient": -0.3127537324817612,
+      "measurement_digest": "cb401261eccd251243399447fe6f1e8de53fda575296399b843597dc9a7767f1",
+      "recovered_hidden_kappa": 0.3127537324817612,
+      "time_calibration": [
+        1.25,
+        3.8
+      ],
+      "time_seal": [
+        6.0,
+        11.0
+      ]
+    },
+    {
+      "candidate_nrmse": 0.006744444214471054,
+      "episode_id": "electrical-4",
+      "frozen_source_digest": "299ddbfd4ac88a905d7d1e24f5514829abe9f24106fa9beed32c42db99b828fc",
+      "harmonic_baseline_nrmse": 0.13876703926554915,
+      "holdout_used_for_law_selection": false,
+      "holdout_used_for_parameter_fit": false,
+      "improvement_factor": 20.57501476071327,
+      "known_internal_oracle_initial_J_after_reveal": -0.2365855893224349,
+      "local_linear_latent_coefficient": -0.7896278374696912,
+      "measurement_digest": "b8de68aa9457d1f11ca25be8e8320bcc9af1a7cc12750e46d53cc88828ac982a",
+      "recovered_hidden_kappa": 0.7896278374696912,
+      "time_calibration": [
+        1.25,
+        3.8
+      ],
+      "time_seal": [
+        6.0,
+        11.0
+      ]
+    },
+    {
+      "candidate_nrmse": 0.016523092504159717,
+      "episode_id": "electrical-5",
+      "frozen_source_digest": "299ddbfd4ac88a905d7d1e24f5514829abe9f24106fa9beed32c42db99b828fc",
+      "harmonic_baseline_nrmse": 0.2936189873159408,
+      "holdout_used_for_law_selection": false,
+      "holdout_used_for_parameter_fit": false,
+      "improvement_factor": 17.77021990538525,
+      "known_internal_oracle_initial_J_after_reveal": -0.875637195888373,
+      "local_linear_latent_coefficient": -0.17716512329656806,
+      "measurement_digest": "ffa81bd2ef7d7cd81157b73726d79cb97ff30848647ceccfda0b98d79f971129",
+      "recovered_hidden_kappa": 0.17716512329656806,
+      "time_calibration": [
+        1.25,
+        3.8
+      ],
+      "time_seal": [
+        6.0,
+        11.0
+      ]
+    }
+  ],
+  "postfreeze_oracle_exact_check": {
+    "C104_invariant": "-x**2 + 2*z",
+    "DTF_minus_G_of_T": [
+      "0",
+      "0",
+      "0"
+    ],
+    "global_invertible_linear_chart": true,
+    "invariant_lie_derivative": "0",
+    "jacobian_determinant": "16",
+    "known_full_generator_supplied_only_after_reveal": true,
+    "morphism": "(q,i,h)=(2*x,2*y,4*z)"
+  },
+  "protocol": {
+    "derivative_estimator": "Savitzky-Golay window=81 polynomial=5 second derivative",
+    "family_selection": "FIT_ONLY_EXISTING_BOUNDED_POLYNOMIAL_GRAMMAR",
+    "noise_sigma_normalized": 0.0002,
+    "only_measured_channel": "noisy position / charge readout",
+    "sample_spacing": 0.02,
+    "source": "synthetic mechanical hidden-state oscillator",
+    "source_only_freeze_before_target_generation": true,
+    "source_reported_full_field": false,
+    "target": "synthetic electrical LC-equivalent hidden-state circuit analogue",
+    "target_one_scalar_calibration": "first-time-window only, frozen cubic coefficient",
+    "target_reported_full_field": false,
+    "temporal_null_permutation": "NOT_USED_AUTOCORRELATED_OBSERVATIONS"
+  },
+  "schema": "atlas-c105-partial-observation-cross-domain-transfer/v1",
+  "seed": 20261108,
+  "source_owner": "PiGenesisBridgeOwner.diagnose_multiaxis_operator_genesis",
+  "status": "PASS_SYNTHETIC_BLIND_TRANSFER",
+  "training": [
+    {
+      "chosen_terms": [
+        [],
+        [
+          [
+            "x",
+            1
+          ]
+        ],
+        [
+          [
+            "x",
+            3
+          ]
+        ]
+      ],
+      "constant_coefficient": -0.0011584444085262092,
+      "cubic_coefficient": -0.9575869533189283,
+      "episode_id": "mechanics-0",
+      "epistemic_status": "RESEARCH_CANDIDATE_NOT_PROMOTED",
+      "fit_only_frozen_digest": "6067d302cb6cb8e61a3a7061efb5debe2d3a4bb82bcc1519f18dd27fd4b21fc4",
+      "input_digest": "76770ff96fd1abfb8c4c42e1481de6b9cf0fc896783710bae08edaa686997386",
+      "linear_coefficient": 0.6841859441624294,
+      "sealed_gain_bp": 9993,
+      "sealed_no_refit": true,
+      "selection": "FIT_ONLY_EXACT_RATIONAL_LS_PENALIZED_SSE"
+    },
+    {
+      "chosen_terms": [
+        [],
+        [
+          [
+            "x",
+            1
+          ]
+        ],
+        [
+          [
+            "x",
+            3
+          ]
+        ]
+      ],
+      "constant_coefficient": -0.0002721662986475529,
+      "cubic_coefficient": -0.9733972489039777,
+      "episode_id": "mechanics-1",
+      "epistemic_status": "RESEARCH_CANDIDATE_NOT_PROMOTED",
+      "fit_only_frozen_digest": "6d36ca765935d6b47ba8db51be8bcfaf9d98b8515b676b6ef7f49339310b5332",
+      "input_digest": "72ea3840323336db18e691a70ea73cccb103e3a3a3f01badfc07ae42a8b6696c",
+      "linear_coefficient": -0.022002537774523254,
+      "sealed_gain_bp": 9999,
+      "sealed_no_refit": true,
+      "selection": "FIT_ONLY_EXACT_RATIONAL_LS_PENALIZED_SSE"
+    },
+    {
+      "chosen_terms": [
+        [],
+        [
+          [
+            "x",
+            1
+          ]
+        ],
+        [
+          [
+            "x",
+            3
+          ]
+        ]
+      ],
+      "constant_coefficient": -2.9242845424587645e-05,
+      "cubic_coefficient": -0.9348315486861217,
+      "episode_id": "mechanics-2",
+      "epistemic_status": "RESEARCH_CANDIDATE_NOT_PROMOTED",
+      "fit_only_frozen_digest": "b554401a69bf5d39cf79a9aabcfddf81a141b1283809ff130cce8cf64b4daa8f",
+      "input_digest": "453769aa9efb0a3c7c78b0efaa77bf63ff7f1458424694cc1557c501535e12f2",
+      "linear_coefficient": -0.5672566037787948,
+      "sealed_gain_bp": 9999,
+      "sealed_no_refit": true,
+      "selection": "FIT_ONLY_EXACT_RATIONAL_LS_PENALIZED_SSE"
+    },
+    {
+      "chosen_terms": [
+        [],
+        [
+          [
+            "x",
+            3
+          ]
+        ]
+      ],
+      "constant_coefficient": 0.0002929548477070064,
+      "cubic_coefficient": -0.9565991180213931,
+      "episode_id": "mechanics-3",
+      "epistemic_status": "RESEARCH_CANDIDATE_NOT_PROMOTED",
+      "fit_only_frozen_digest": "f37af125bd1beb261ad047f886b0296c1a897ea9c9112afd0ef9becc9fc820d3",
+      "input_digest": "ee1c5b83083e313929de177fabef112af20026863ee581264daad38ae5c65177",
+      "linear_coefficient": null,
+      "sealed_gain_bp": 9999,
+      "sealed_no_refit": true,
+      "selection": "FIT_ONLY_EXACT_RATIONAL_LS_PENALIZED_SSE"
+    },
+    {
+      "chosen_terms": [
+        [],
+        [
+          [
+            "x",
+            1
+          ]
+        ],
+        [
+          [
+            "x",
+            3
+          ]
+        ]
+      ],
+      "constant_coefficient": 0.00015892397547316258,
+      "cubic_coefficient": -0.8875041556052156,
+      "episode_id": "mechanics-4",
+      "epistemic_status": "RESEARCH_CANDIDATE_NOT_PROMOTED",
+      "fit_only_frozen_digest": "b976edbcf74fa1c54f4f7b6d39996784c84f9dd90795b14decd0b35221580852",
+      "input_digest": "f2cbd95455156b692e88f285c371eae5f168d31bbaed1923c53282be309d63d7",
+      "linear_coefficient": -0.4175665899473115,
+      "sealed_gain_bp": 9998,
+      "sealed_no_refit": true,
+      "selection": "FIT_ONLY_EXACT_RATIONAL_LS_PENALIZED_SSE"
+    },
+    {
+      "chosen_terms": [
+        [],
+        [
+          [
+            "x",
+            1
+          ]
+        ],
+        [
+          [
+            "x",
+            3
+          ]
+        ]
+      ],
+      "constant_coefficient": -0.004112673070423538,
+      "cubic_coefficient": -0.9342579304300564,
+      "episode_id": "mechanics-5",
+      "epistemic_status": "RESEARCH_CANDIDATE_NOT_PROMOTED",
+      "fit_only_frozen_digest": "b76de0a5506dc08bfe46a59ee27b767270c1a27e53f63c36e7d0a51973de6106",
+      "input_digest": "4ffa946094ef42277a3237a762462bbfa21b78118f0ff2d086d609a30f23867d",
+      "linear_coefficient": 0.36924183639283714,
+      "sealed_gain_bp": 9994,
+      "sealed_no_refit": true,
+      "selection": "FIT_ONLY_EXACT_RATIONAL_LS_PENALIZED_SSE"
+    },
+    {
+      "chosen_terms": [
+        [],
+        [
+          [
+            "x",
+            1
+          ]
+        ],
+        [
+          [
+            "x",
+            3
+          ]
+        ]
+      ],
+      "constant_coefficient": -0.0002739703626335108,
+      "cubic_coefficient": -0.9576711810570206,
+      "episode_id": "mechanics-6",
+      "epistemic_status": "RESEARCH_CANDIDATE_NOT_PROMOTED",
+      "fit_only_frozen_digest": "0b28a537e9a07e5c9a7ae064d81f07537b3972c0d5258d5bf42acaa33775a65a",
+      "input_digest": "56a7ee05e86eb36357df295f17795238e65a91154a405cd9d7c9cd8b7e45fd07",
+      "linear_coefficient": 0.026640460900263053,
+      "sealed_gain_bp": 9998,
+      "sealed_no_refit": true,
+      "selection": "FIT_ONLY_EXACT_RATIONAL_LS_PENALIZED_SSE"
+    },
+    {
+      "chosen_terms": [
+        [],
+        [
+          [
+            "x",
+            1
+          ]
+        ],
+        [
+          [
+            "x",
+            3
+          ]
+        ]
+      ],
+      "constant_coefficient": 0.0006099907842352699,
+      "cubic_coefficient": -0.9682329836979865,
+      "episode_id": "mechanics-7",
+      "epistemic_status": "RESEARCH_CANDIDATE_NOT_PROMOTED",
+      "fit_only_frozen_digest": "b415313803597f40107b44b49f8106a582eae552dee6850074eecde8b74abc69",
+      "input_digest": "791736a9443e9b62a359b99fe3ec36d4258dd599b553e515d0791cad2f346dfa",
+      "linear_coefficient": 1.155665446381014,
+      "sealed_gain_bp": 9987,
+      "sealed_no_refit": true,
+      "selection": "FIT_ONLY_EXACT_RATIONAL_LS_PENALIZED_SSE"
+    }
+  ]
+}

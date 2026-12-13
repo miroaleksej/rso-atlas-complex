@@ -1,0 +1,321 @@
+[
+  {
+    "assumptions": [
+      "initial-rate regime",
+      "constant enzyme concentration and temperature",
+      "Michaelis-Menten kinetics holds"
+    ],
+    "citation": "IUPAC Gold Book, 5th ed., 2025; DOI:10.1351/goldbook.11546",
+    "coord": {
+      "biological_process": "substrate_turnover",
+      "molecular_function": "enzyme_catalysis",
+      "organization_level": "enzyme_reaction"
+    },
+    "domain_id": "biology",
+    "entity_kind": "ALGEBRAIC",
+    "formula": "v = Vmax * S / (Km + S)",
+    "name_ru": "Кинетика Михаэлиса — Ментен",
+    "observables": [
+      "v",
+      "S"
+    ],
+    "owner_id": "C30-BIO-IUPAC-MM",
+    "source": "https://goldbook.iupac.org/terms/view/11546",
+    "status": "ESTABLISHED_EFFECTIVE_RELATION",
+    "symbols": [
+      [
+        "v",
+        "rate",
+        "mol m^-3 s^-1",
+        [
+          -3,
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      [
+        "Vmax",
+        "limiting_rate",
+        "mol m^-3 s^-1",
+        [
+          -3,
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      [
+        "S",
+        "substrate_concentration",
+        "mol m^-3",
+        [
+          -3,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      [
+        "Km",
+        "Michaelis_concentration",
+        "mol m^-3",
+        [
+          -3,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ]
+    ],
+    "validity": "saturation enzyme kinetic regime; not all allosteric or inhibitory mechanisms"
+  },
+  {
+    "assumptions": [
+      "consistent top-of-atmosphere boundaries",
+      "all fluxes defined as positive magnitudes",
+      "net downward flux sign convention"
+    ],
+    "citation": "NASA Earth Science: The Earth’s Radiation Budget",
+    "coord": {
+      "earth_compartment": "top_of_atmosphere",
+      "forcing": "solar_radiation",
+      "temporal_averaging": "radiative_budget"
+    },
+    "domain_id": "earth_systems",
+    "entity_kind": "ALGEBRAIC",
+    "formula": "Fnet = Fin - Fout",
+    "name_ru": "Радиационный баланс Земли у верхней границы атмосферы",
+    "observables": [
+      "Fnet",
+      "Fin",
+      "Fout"
+    ],
+    "owner_id": "C30-EARTH-NASA-FLUX",
+    "source": "https://science.nasa.gov/ems/13_radiationbudget/",
+    "status": "ESTABLISHED_ACCOUNTING_RELATION",
+    "symbols": [
+      [
+        "Fnet",
+        "net_radiative_flux",
+        "W m^-2",
+        [
+          0,
+          1,
+          -3,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "Fin",
+        "incoming_absorbed_flux",
+        "W m^-2",
+        [
+          0,
+          1,
+          -3,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "Fout",
+        "outgoing_flux",
+        "W m^-2",
+        [
+          0,
+          1,
+          -3,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "validity": "energy budget bookkeeping at top of atmosphere; atmospheric temperatures and feedback not implied"
+  },
+  {
+    "assumptions": [
+      "finite-dimensional state space",
+      "closed noiseless unitary channel",
+      "Udag*U = I"
+    ],
+    "citation": "IBM Quantum Learning: general formulation of quantum information",
+    "coord": {
+      "gate_locality": "global_unitary",
+      "problem_class": "quantum_information",
+      "simulation_object": "quantum_state",
+      "state_type": "density_operator"
+    },
+    "domain_id": "quantum_information_and_computational_methods",
+    "entity_kind": "OPERATOR",
+    "formula": "rho_out = U * rho_in * Udag",
+    "name_ru": "Унитарное преобразование квантовой информации",
+    "observables": [
+      "rho_out"
+    ],
+    "owner_id": "C30-QINFO-IBM-UNITARY",
+    "source": "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/introduction",
+    "status": "ESTABLISHED_THEORETICAL_RELATION",
+    "symbols": [
+      [
+        "rho_out",
+        "density_matrix",
+        "1",
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "rho_in",
+        "density_matrix",
+        "1",
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "U",
+        "unitary_operator",
+        "1",
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "Udag",
+        "unitary_adjoint",
+        "1",
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "validity": "closed-system ideal unitary transformations; not general noisy channels"
+  },
+  {
+    "assumptions": [
+      "single compartment",
+      "no input after initial condition",
+      "constant positive elimination rate",
+      "linear concentration dynamics"
+    ],
+    "citation": "NCBI Bookshelf: Physiology, Zero- and First-Order Kinetics",
+    "coord": {
+      "absorption_model": "none_after_initial_condition",
+      "active_moiety": "drug",
+      "binding_kinetics": "first_order_elimination"
+    },
+    "domain_id": "pharmaceutical",
+    "entity_kind": "ODE",
+    "formula": "C = C0 * exp(-k * t)",
+    "name_ru": "Элиминация первого порядка в фармакокинетике",
+    "observables": [
+      "C"
+    ],
+    "owner_id": "C30-PHARMA-NIH-FIRST-ORDER",
+    "source": "https://www.ncbi.nlm.nih.gov/books/NBK499866/",
+    "status": "ESTABLISHED_EFFECTIVE_MODEL",
+    "symbols": [
+      [
+        "C",
+        "concentration",
+        "mol m^-3",
+        [
+          -3,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      [
+        "C0",
+        "initial_concentration",
+        "mol m^-3",
+        [
+          -3,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      [
+        "k",
+        "elimination_rate",
+        "s^-1",
+        [
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "t",
+        "elapsed_time",
+        "s",
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "validity": "first-order one-compartment elimination model; saturable and multicompartment cases excluded"
+  }
+]

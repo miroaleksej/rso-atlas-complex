@@ -1,0 +1,245 @@
+[
+  {
+    "id": "earth",
+    "path": "web/assets/earth.jpg",
+    "source": "NASA Blue Marble Next Generation via installed Basemap data package",
+    "url": "https://matplotlib.org/basemap/stable/api/basemap_api.html",
+    "scope": "5400×2700; static historical composite; not real-time weather",
+    "bytes": 2311548,
+    "sha256": "10f5389b365d7ece89f68a73ce5653fb5692145fde181fc64596d0d87cb89bb8",
+    "status": "local bytes verified"
+  },
+  {
+    "id": "iss_source",
+    "path": "sources/ISS_NASA_2011_geometry.zip",
+    "source": "NASA ISS Hi-Res 2011 local original geometry files",
+    "url": "https://data.nasa.gov/dataset/nasa-3d-models-iss-hi-res",
+    "scope": "local source copy; byte identity to upstream not reverified; image-map textures omitted",
+    "bytes": 7257235,
+    "sha256": "49855b3ba10b0bd5e577d1c27962ba240a9194d400e792ebe5930dfc8808e4c6",
+    "status": "local bytes verified"
+  },
+  {
+    "id": "planet_textures",
+    "url": "https://trek.jpl.nasa.gov/",
+    "scope": "planet surfaces and DEMs; not bundled",
+    "status": "not acquired"
+  },
+  {
+    "id": "iss",
+    "path": "web/assets/iss.glb",
+    "source": "ISS_stationary.glb, предоставлено пользователем",
+    "scope": "131 узел, 247547 треугольников, 28 материалов, 26 встроенных изображений; конфигурация не квалифицирована",
+    "bytes": 44495916,
+    "sha256": "26dba905b4b7555edbcb0c5f5a61b5c18659f5166076ab27dbb0e64025759fca",
+    "status": "original bytes verified; independent VTK render obtained; WebGL not qualified"
+  },
+  {
+    "id": "download_earth",
+    "path": "data/earth_21600.jpg",
+    "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/december/world.200412.3x21600x10800.jpg",
+    "status": "not acquired: DNS unavailable",
+    "scope": "external scientific resource; no substitution"
+  },
+  {
+    "id": "download_moon",
+    "path": "data/moon_lroc_4k.tif",
+    "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_4k.tif",
+    "status": "not acquired: DNS unavailable",
+    "scope": "external scientific resource; no substitution"
+  },
+  {
+    "id": "download_spk",
+    "path": "data/de440s.bsp",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+    "status": "not acquired: DNS unavailable",
+    "scope": "external scientific resource; no substitution"
+  },
+  {
+    "id": "download_lsk",
+    "path": "data/naif0012.tls",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls",
+    "status": "not acquired: DNS unavailable",
+    "scope": "external scientific resource; no substitution"
+  },
+  {
+    "id": "download_pck",
+    "path": "data/pck00011.tpc",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc",
+    "status": "not acquired: DNS unavailable",
+    "scope": "external scientific resource; no substitution"
+  },
+  {
+    "id": "download_tle",
+    "path": "data/iss.tle",
+    "url": "https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE",
+    "status": "not acquired: DNS unavailable",
+    "scope": "external scientific resource; no substitution"
+  },
+  {
+    "id": "earth_user",
+    "path": "web/assets/earth_user.webp",
+    "source": "Предоставленная оператором карта world.200411.3x21600x10800.webp",
+    "url": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+    "dimensions": [
+      2048,
+      1024
+    ],
+    "scope": "2048×1024, статическая равнопромежуточная развёртка, север сверху, долготы −180…180; не текущая погода",
+    "bytes": 130546,
+    "sha256": "c3b7954773c73718ee84e3659d33a1afb1877072e7c6e424ca6a31239ceb70b0",
+    "status": "local bytes verified; CUP primary base map"
+  },
+  {
+    "id": "moon_user",
+    "path": "web/assets/moon.webp",
+    "source": "Развёртка пользователя; имя соответствует NASA CGI Moon Kit LROC, происхождение байтов не сверено",
+    "url": "https://svs.gsfc.nasa.gov/4720/",
+    "dimensions": [
+      2048,
+      1024
+    ],
+    "scope": "Статическая карта, не DEM; прямоугольная развёртка 2:1, без апскейла",
+    "bytes": 190740,
+    "sha256": "ce3c1ca8c2abaa9d76f5314e4d2ee1ea32f000a6ef703dc5620f495db0626753",
+    "status": "local supplied original bytes verified"
+  },
+  {
+    "id": "download_cloud",
+    "path": "web/assets/cloud.jpg",
+    "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/cloud_combined_2048.jpg",
+    "dimensions": [
+      2048,
+      1024
+    ],
+    "status": "not acquired: DNS / download failure; not integrated",
+    "scope": "NASA Blue Marble historical cloud composite; no live weather; verify digest after download"
+  },
+  {
+    "id": "download_night",
+    "path": "web/assets/night.jpg",
+    "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg",
+    "dimensions": [
+      3600,
+      1800
+    ],
+    "status": "not acquired: DNS / download failure; not integrated",
+    "scope": "NASA Black Marble 2016 static night lights; verify digest after download"
+  },
+  {
+    "id": "docking_craft_teaching",
+    "path": "web/app.js",
+    "scope": "makeDockCraft: two local procedural teaching geometries; not original CAD or flight models",
+    "status": "generated and independently rendered",
+    "method_source": "https://www.gctc.ru/main.php?id=2900"
+  },
+  {
+    "id": "docking_craft_originals",
+    "scope": "Original textured Soyuz MS and Progress MS models required",
+    "status": "not acquired: DNS / download failure; not integrated"
+  },
+  {
+    "id": "candidate_soyuz_public",
+    "url": "https://models.spaceradar.ai/soyuz-ms/",
+    "status": "not acquired: DNS / download failure; not integrated",
+    "scope": "Third-party simplified flat-color meshopt GLB, not original CAD; licensing of exact download must be verified before redistribution"
+  },
+  {
+    "id": "candidate_progress_public",
+    "url": "https://models.spaceradar.ai/progress-ms/",
+    "status": "not acquired: DNS / download failure; not integrated",
+    "scope": "Third-party simplified flat-color meshopt GLB, not original CAD; licensing of exact download must be verified before redistribution"
+  },
+  {
+    "id": "cdra_topology_reference",
+    "url": "https://www.nasa.gov/ochmo-tb-004-carbon-dioxide-2/",
+    "status": "public methodological reference; geometry not acquired",
+    "scope": "4BMS/CDRA concept, not a Russian equipment CAD model"
+  },
+  {
+    "id": "training_equipment_atlas",
+    "path": "web/assets/equipment_atlas.webp",
+    "source": "R37/R39: independent VTK/EGL rasterization of the eight procedural Three.js geometry models and R39 sections in web/app.js",
+    "scope": "2400×1560, 4×4 tiles: rows 0–1 closed, rows 2–3 section; functional schematics, no flight CAD or operational qualification",
+    "dimensions": [
+      2400,
+      1560
+    ],
+    "bytes": 210046,
+    "sha256": "2de9ee4ab26105e6ea543d891c9d2ed7f40984c0976fd4717112bd41e475b111",
+    "status": "local render, not photography"
+  },
+  {
+    "id": "r51_model_previews",
+    "path": "web/assets/r51_models.webp",
+    "source": "Independent VTK rasterization from exact R52 Three.js meshes (web/app.js buildCompletionModel)",
+    "scope": "4 columns × 3 rows, 500×400 each; R51 five assemblies plus seven R52 interiors; educational, not photography or flight CAD",
+    "dimensions": [
+      2000,
+      1200
+    ],
+    "bytes": 95522,
+    "sha256": "e6a2c287c8315a4db3c61cceb10491a69aaad173fd72d5d2d3d62c70d9457190",
+    "status": "local render; static fallback for WebGL2 unavailable"
+  },
+  {
+    "id": "r51_parametric_models",
+    "path": "web/app.js",
+    "source": "Authored metric parametric visual meshes, not downloaded CAD",
+    "urls": [
+      "https://www.nasa.gov/international-partner-rockets-and-spacecraft/",
+      "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/",
+      "https://www.nasa.gov/blogs/spacestation/2021/11/26/russias-new-docking-module-arrives-at-station/",
+      "https://www.nasa.gov/blogs/spacestation/2021/07/21/liftoff-multipurpose-laboratory-module-nauka-launches-to-space-station/"
+    ],
+    "scope": "Public structural references; retained R50 ship length 7.42 m, span 10.70 m; nominal Nauka axial length ~13 m, Prichal six ports. All other details are approximate; no real docking datum, inertia identification or CAD qualification. Representative ISPR rack bay is not a named ISS module. R52: seven named educational interiors; nominal outer dimensions, not measured interior layouts; overview registration to historical Pirs node.",
+    "status": "794608 triangles, 83 selectable groups; Node mesh checks and independent VTK render; hardware acceptance open"
+  },
+  {
+    "id": "r52_panel",
+    "path": "web/assets/iss_panel_r52.webp",
+    "source": "7753b422ca8046b4ae783d44b2bd6cfc(3).glb",
+    "source_sha256": "c4d1d8c20808f67caa84abd5fa5519e5da2b75b568b37a17dfe9844f1cc0260f",
+    "scope": "User GLB image index 2; 8192² packed phototexture; pixel crop (1843, 6610, 2826, 7159); resampled 768×432; generic teaching rack facade; no original UV mapping",
+    "bytes": 25076,
+    "sha256": "daa232cb54343b692c3c0563be4b59ce84e5856c36b917eeff4be2c2aa0917fb",
+    "status": "local bytes verified; physical material properties not calibrated"
+  },
+  {
+    "id": "r52_foil_normal",
+    "path": "web/assets/iss_foil_normal_r52.png",
+    "source": "web/assets/iss.glb",
+    "source_sha256": "26dba905b4b7555edbcb0c5f5a61b5c18659f5166076ab27dbb0e64025759fca",
+    "scope": "Existing iss.glb image index 12 foil_n.jpg; decoded lossless PNG, 512×512; normal map only",
+    "bytes": 310240,
+    "sha256": "ae5006a888659da18b7b83fb37214973d6a7c1441da59279f6fd5b625a12c3ca",
+    "status": "local bytes verified; physical material properties not calibrated"
+  },
+  {
+    "id": "iss_interior_r53_preview",
+    "path": "web/assets/iss_interior_r53.webp",
+    "source": "Independent VTK render of original raw primitives and source-derived textures",
+    "scope": "Static fallback; 8/16 original primitives; not WebGL hardware acceptance",
+    "bytes": 127046,
+    "sha256": "e5977bb66e286b0c55f6670a64532340322a8b4a7757a687aeca608cf7171bce",
+    "status": "local bytes verified"
+  },
+  {
+    "id": "iss_interior_r53_source",
+    "path": "sources/ISS_INTERIOR_SOURCE.glb",
+    "source": "User-provided 7753b422ca8046b4ae783d44b2bd6cfc(3).glb",
+    "scope": "Original user GLB; all 8 Draco and 8 raw primitives; 5 original 8192 textures preserved",
+    "bytes": 42198568,
+    "sha256": "c4d1d8c20808f67caa84abd5fa5519e5da2b75b568b37a17dfe9844f1cc0260f",
+    "status": "local bytes verified"
+  },
+  {
+    "id": "iss_interior_r53_display",
+    "path": "web/assets/iss_interior_r53.glb",
+    "source": "User-provided 7753b422ca8046b4ae783d44b2bd6cfc(3).glb",
+    "scope": "RAW_SUBSET; original raw positions, normals, tangents, UV, indices exact; source-derived textures; candidate registration only",
+    "bytes": 17042444,
+    "sha256": "ad682441656d2d60c8552b18d9786809bc0d5cb62acfc89645941480cc351175",
+    "status": "local bytes verified"
+  }
+]

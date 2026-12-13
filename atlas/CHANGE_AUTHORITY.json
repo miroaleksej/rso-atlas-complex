@@ -1,0 +1,13 @@
+{
+  "kdf": "scrypt",
+  "n": 65536,
+  "p": 1,
+  "password_hash": "0418479d46f90eed2df75999b82d4077ee2896e6e7cd0bc386ceff033c71632e",
+  "public_key_compressed_hex": "03aa4bf4676d88c800f6cc150d9e0ab4b691941dcaa792348418a73d6db8004407",
+  "r": 8,
+  "salt_hex": "683d8fd73e8bf92df29ffbab5f99a44e",
+  "schema": "atlas-release-change-authority/v1",
+  "scientific_working_memory": "EXTERNAL_MUTABLE_NOT_RELEASE_EDIT",
+  "scope": "SEALED_RUNTIME_AND_DOCUMENTATION",
+  "signature_algorithm": "ECDSA-secp256k1-SHA256"
+}

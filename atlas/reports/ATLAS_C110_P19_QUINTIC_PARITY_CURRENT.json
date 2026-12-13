@@ -1,0 +1,269 @@
+{
+  "aggregate": {
+    "cutoff_uniform_time_source_budget_proved": false,
+    "finite_native_initial_states": 8,
+    "max_absolute_homogeneity_residual": 0.0,
+    "quintic_nonzero_in_both_cutoffs": true
+  },
+  "amplitude_ratios": [
+    {
+      "amplitude": 1,
+      "cutoff_squared": 8,
+      "quartic_to_2nuY_instantaneous_ratio": 31.783570459356408
+    },
+    {
+      "amplitude": 2,
+      "cutoff_squared": 8,
+      "quartic_to_2nuY_instantaneous_ratio": 127.13428183742563
+    },
+    {
+      "amplitude": 1,
+      "cutoff_squared": 12,
+      "quartic_to_2nuY_instantaneous_ratio": 31.783570459356408
+    },
+    {
+      "amplitude": 2,
+      "cutoff_squared": 12,
+      "quartic_to_2nuY_instantaneous_ratio": 127.13428183742563
+    }
+  ],
+  "candidate_frontier_additions": [
+    {
+      "candidate_id": "ATLAS-C110-P19-QUINTIC-BIRTH-DYNAMIC-COMPENSATION-OPEN",
+      "digest": "5fcb618eaf7dd13f9eed2a6a4799609292edeaccf03c2f71ca788608229c6040",
+      "independent_world_attested": false,
+      "kind": "PARITY_RESOLVED_QUARTIC_QUINTIC_DYNAMICAL_BUDGET",
+      "mathematical_content": "Even quartic P19 source and odd quintic Lie feedback are distinguishable by exact state parity; pointwise universal quartic/viscous absorption is obstructed by homogeneity",
+      "negative_result": "No amplitude-independent pointwise absorption of a positive quartic source by quadratic dissipation; does not settle signed integrated budget",
+      "next_obligation": "Find a signed cutoff-independent TIME budget for quartic source + quintic birth feedback with retained dissipation, or establish a concrete falsifying trajectory for a proposed sufficient estimate",
+      "provenance": "NATIVE_C103_P19_QUARTIC_AND_QUINTIC_LIE_FOURIER_COORDINATES",
+      "scientific_law_proved": false,
+      "status": "OPEN_SIGNED_QUINTIC_BIRTH_SOURCE_COERCIVE_TIME_BUDGET"
+    }
+  ],
+  "checks": {
+    "amplitude_2_to_1_ratio_is_4": true,
+    "genuine_nonzero_quintic_source_in_control": true,
+    "no_global_NSE_theorem_claim": true,
+    "not_claiming_uniform_time_budget": true,
+    "positive_restricted_quartic_sample_exists": true,
+    "quartic_even_and_quintic_odd_degree_exact_within_numeric_precision": true,
+    "same_native_C103_API_no_parallel_solver": true
+  },
+  "claim_boundary": {
+    "algebraic_parity_degree_identities_proved": true,
+    "exact_positive_source_sign_only_sampled_numerically": true,
+    "global_time_integrated_G17_proved": false,
+    "global_unforced_NSE_regularity_proved": false,
+    "independent_world_attestation": false,
+    "new_physical_law_proved": false,
+    "pointwise_N_independent_absorption_refuted_for_positive_source_states": true
+  },
+  "digest": "dceb81b35d2572e2b3b253271995e759a706c8d1cbacce6b0bac3f48b3323293",
+  "frozen_protocol": {
+    "amplitude_multipliers": [
+      1,
+      -1,
+      2,
+      -2
+    ],
+    "cutoffs_squared": [
+      8,
+      12
+    ],
+    "falsification": "any initial-time C,R,Rdot quartic-viscous or quintic-nonlinear homogeneity residual exceeds 1e-8, or no genuinely nonzero quintic witness",
+    "high_frequency_radius": "1/2",
+    "low_mediator_radius": "11/10",
+    "native_API_kind": "REAL_GALERKIN_SIGNED_SOURCE_TRAJECTORY",
+    "no_fitting_no_parallel_solver": true,
+    "not_blind_posthoc_inference": true,
+    "parent": "ATLAS-C109-P19-HEAT-DUAL-JOINT-SOURCE-OPEN",
+    "purpose": "exact parity/homogeneity separation of quartic and quintic P19 source; test false pointwise absorption",
+    "seed_typed_fourier_modes": [
+      {
+        "cos": [
+          "1",
+          "0",
+          "0"
+        ],
+        "k": [
+          0,
+          0,
+          1
+        ],
+        "sin": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "cos": [
+          "0",
+          "1",
+          "0"
+        ],
+        "k": [
+          1,
+          0,
+          0
+        ],
+        "sin": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "cos": [
+          "0",
+          "0",
+          "1"
+        ],
+        "k": [
+          0,
+          1,
+          0
+        ],
+        "sin": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "cos": [
+          "0",
+          "0",
+          "0"
+        ],
+        "k": [
+          1,
+          1,
+          0
+        ],
+        "sin": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      {
+        "cos": [
+          "0",
+          "2/5",
+          "0"
+        ],
+        "k": [
+          1,
+          0,
+          1
+        ],
+        "sin": [
+          "0",
+          "1/5",
+          "0"
+        ]
+      }
+    ],
+    "stage": "C110",
+    "time_horizon": "1/20",
+    "time_samples": 3,
+    "viscosity": "1/1000"
+  },
+  "frozen_protocol_digest": "23fb16f14b550a1b2d1d25291253c7cb4cdc471438b8d75744dbab5622824c3b",
+  "native_witnesses": [
+    {
+      "amplitude": 1,
+      "cutoff_squared": 8,
+      "high_frequency_dissipation_t0": 3.1970562748477143,
+      "native_schema": "atlas-real-galerkin-source-trajectory/v1",
+      "quartic_source_t0": 0.2032277267482997,
+      "quartic_viscous_derivative_t0": -0.001357403184544476,
+      "quintic_nonlinear_feedback_t0": 0.12500447623669403,
+      "signed_cubic_I_t0": 0.0
+    },
+    {
+      "amplitude": -1,
+      "cutoff_squared": 8,
+      "high_frequency_dissipation_t0": 3.1970562748477143,
+      "native_schema": "atlas-real-galerkin-source-trajectory/v1",
+      "quartic_source_t0": 0.2032277267482997,
+      "quartic_viscous_derivative_t0": -0.001357403184544476,
+      "quintic_nonlinear_feedback_t0": -0.12500447623669403,
+      "signed_cubic_I_t0": 0.0
+    },
+    {
+      "amplitude": 2,
+      "cutoff_squared": 8,
+      "high_frequency_dissipation_t0": 12.788225099390857,
+      "native_schema": "atlas-real-galerkin-source-trajectory/v1",
+      "quartic_source_t0": 3.251643627972795,
+      "quartic_viscous_derivative_t0": -0.021718450952711615,
+      "quintic_nonlinear_feedback_t0": 4.000143239574209,
+      "signed_cubic_I_t0": 0.0
+    },
+    {
+      "amplitude": -2,
+      "cutoff_squared": 8,
+      "high_frequency_dissipation_t0": 12.788225099390857,
+      "native_schema": "atlas-real-galerkin-source-trajectory/v1",
+      "quartic_source_t0": 3.251643627972795,
+      "quartic_viscous_derivative_t0": -0.021718450952711615,
+      "quintic_nonlinear_feedback_t0": -4.000143239574209,
+      "signed_cubic_I_t0": 0.0
+    },
+    {
+      "amplitude": 1,
+      "cutoff_squared": 12,
+      "high_frequency_dissipation_t0": 3.1970562748477143,
+      "native_schema": "atlas-real-galerkin-source-trajectory/v1",
+      "quartic_source_t0": 0.2032277267482997,
+      "quartic_viscous_derivative_t0": -0.001357403184544476,
+      "quintic_nonlinear_feedback_t0": 0.12500447623669403,
+      "signed_cubic_I_t0": 0.0
+    },
+    {
+      "amplitude": -1,
+      "cutoff_squared": 12,
+      "high_frequency_dissipation_t0": 3.1970562748477143,
+      "native_schema": "atlas-real-galerkin-source-trajectory/v1",
+      "quartic_source_t0": 0.2032277267482997,
+      "quartic_viscous_derivative_t0": -0.001357403184544476,
+      "quintic_nonlinear_feedback_t0": -0.12500447623669403,
+      "signed_cubic_I_t0": 0.0
+    },
+    {
+      "amplitude": 2,
+      "cutoff_squared": 12,
+      "high_frequency_dissipation_t0": 12.788225099390857,
+      "native_schema": "atlas-real-galerkin-source-trajectory/v1",
+      "quartic_source_t0": 3.251643627972795,
+      "quartic_viscous_derivative_t0": -0.021718450952711615,
+      "quintic_nonlinear_feedback_t0": 4.000143239574209,
+      "signed_cubic_I_t0": 0.0
+    },
+    {
+      "amplitude": -2,
+      "cutoff_squared": 12,
+      "high_frequency_dissipation_t0": 12.788225099390857,
+      "native_schema": "atlas-real-galerkin-source-trajectory/v1",
+      "quartic_source_t0": 3.251643627972795,
+      "quartic_viscous_derivative_t0": -0.021718450952711615,
+      "quintic_nonlinear_feedback_t0": -4.000143239574209,
+      "signed_cubic_I_t0": 0.0
+    }
+  ],
+  "owner": "LawSpaceAPI -> ORIGINAL FunctionalEstimateCalculus REAL_GALERKIN_SIGNED_SOURCE_TRAJECTORY",
+  "parent_report": "reports/ATLAS_C109_P19_SIGNED_DUAL_CURRENT.json",
+  "schema": "atlas-c110-parity-resolved-p19-quartic-quintic-source/v1",
+  "status": "PASS_EXACT_SOURCE_PARITY_AND_POINTWISE_ABSORPTION_NEGATIVE_CONTROL",
+  "theorems": {
+    "amplitude_degrees": "C_sigma(lambda u)=lambda^3 C_sigma(u); R_sigma(lambda u)=lambda^4 R_sigma(u); Y_high(lambda u)=lambda^2 Y_high(u); Rdot_quintic(lambda u)=lambda^5 Rdot_quintic(u)",
+    "conditional_pointwise_no_go": "If a physically admissible finite Galerkin u has sum R_sigma(u)>0 and Y_high(u)>0, no universal C(nu,K,L), independent of amplitude, can satisfy sum R_sigma(u) <= C(nu,K,L) nu Y_high(u) for all states. Ratio scales lambda^2.",
+    "not_time_integrated_no_go": "This does not preclude initial-data-dependent or time-integrated signed source-viscosity compensation, and does not disprove (G.17).",
+    "proof": "B_N is quadratic, C_sigma is cubic, R_sigma is quartic, DR_sigma is cubic; -nu Lambda^2 u is linear, B_N(u,u) quadratic. Homogeneity and parity follow. Scale fixed u by lambda for pointwise contradiction.",
+    "source_Lie_parity": "D R_sigma(u)[-nu Lambda^2 u] is degree 4 and even; D R_sigma(u)[B_N(u,u)] is degree 5 and odd",
+    "state_parity": "C_sigma(-u)=-C_sigma(u), R_sigma(-u)=R_sigma(u), Y_high(-u)=Y_high(u) for each fixed N, K, L"
+  }
+}

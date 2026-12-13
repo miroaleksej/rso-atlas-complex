@@ -1,0 +1,449 @@
+{
+  "aggregate": {
+    "max_galerkin_Duhamel_replay_error": 2.1041386605836175e-06,
+    "max_signed_dual_residual": 1.8579495919199274e-09,
+    "native_trajectories": 6,
+    "peak_sampled_positive_defect": 0.0014231522387662234,
+    "positive_defect_trajectories": 4,
+    "uniform_N_P19_source_estimate_proved": false,
+    "zero_defect_controls": 2
+  },
+  "candidate_frontier_additions": [
+    {
+      "candidate_id": "ATLAS-C109-P19-HEAT-DUAL-JOINT-SOURCE-OPEN",
+      "digest": "064054a614f024d11581eea1fb558f7d8267cdc7a377c0277c44e22cc8eccaf8",
+      "independent_world_attested": false,
+      "kind": "SIGNED_P19_DUAL_HEAT_QUARTIC_VISCOUS_OBLIGATION",
+      "mathematical_content": "P19 exact sup over test gates of causal heat-weighted quartic source minus retained viscous dissipation, plus uniformly summable smooth initial cubic term",
+      "negative_result": "Uniform 1/2 heat mixing does not by itself bound physical readout; explicit shell-scale abstract graph counterexample",
+      "next_obligation": "Prove a cutoff-independent signed dual quartic-minus-dissipation budget for true NSE trajectories, or identify a counterexample to a specified stronger claim; retain born modes and nonlinear feedback",
+      "provenance": "NATIVE_C103_C107_C108_WITH_EXACT_SIGNED_P19_DUALITY_AND_GRAPH_READOUT_NO_GO",
+      "scientific_law_proved": false,
+      "status": "OPEN_CUTOFF_UNIFORM_SIGNED_DUAL_QUARTIC_MINUS_DISSIPATION_BUDGET"
+    }
+  ],
+  "checks": {
+    "abstract_shell_cycle_pointwise_readout_no_go_proved_algebraically": true,
+    "all_numerical_adjoint_replay_residuals": true,
+    "at_least_four_positive_source_witnesses": true,
+    "at_least_two_no_positive_defect_controls": true,
+    "cutoff_independent_single_triad_thermal_kernel_proved_algebraically": true,
+    "existing_native_C103_C107_C108_reused": true,
+    "global_NSE_regularity_not_claimed": true,
+    "six_original_native_scenarios": true,
+    "uniform_quartic_input_not_claimed": true
+  },
+  "digest": "ed2677845e1339f409eac669630595587a9e603e171f086dcaf60cf33eda1a59",
+  "frozen_protocol": {
+    "cutoffs_squared": [
+      8,
+      12
+    ],
+    "falsification": "signed-reconstruction, time-replay or source/viscosity dual residual fails, or graph-scaling no-go false",
+    "high_frequency_radius": "1/2",
+    "hypothesis": "signed causal dual of [I-2nu Yhigh]_+ and per-triad 1/L heat gain",
+    "kind": "SIGNED_P19_CAUSAL_DUAL_BUDGET",
+    "low_mediator_radius": "11/10",
+    "native_fields": [
+      "C48_PHASE_SIGNED",
+      "C48_PHASE_REVERSED",
+      "SINGLE_SPHERE_MIXED_HELICITY"
+    ],
+    "no_N_uniform_PDE_promotion": true,
+    "no_parallel_Galerkin_solver": true,
+    "parent": "ATLAS-C108-HEAT-CYCLE-QUARTIC-JOINT-BUDGET-OPEN",
+    "posthoc_gate_not_blind": true,
+    "stage": "C109",
+    "time_horizon": "1/5",
+    "time_samples": 21,
+    "viscosity": "1/1000"
+  },
+  "frozen_protocol_digest": "2a0e1bceea15e2384ade2ba9d1f3f5e2651015ebd2d04806ab1e25ddbe22b676",
+  "limitations": {
+    "P19_global_positive_defect_bound_proved": false,
+    "global_NSE_regularization_proved": false,
+    "independent_world_attestation": false,
+    "new_physical_law_proved": false,
+    "not_an_OS_blind_sequestration": true,
+    "numerical_quadrature_not_interval_certified": true,
+    "per_triad_heat_weight_N_independent_proved": true,
+    "signed_dual_equality_finite_N_proved": true,
+    "summed_quartic_source_N_independent_proved": false
+  },
+  "native_witnesses": [
+    {
+      "c107_graph": {
+        "canonical_oriented_mediator_edges": 37,
+        "cycle_space_dimension": 31,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 7,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "thermal_rates_dimension": 8,
+        "undirected_graph_rank": 6
+      },
+      "c109_native_operator_digest": "0368ca4422f073678c7c0971d280fe78fc7759b735fdb624cb3fe6d02c448f92",
+      "checks": {
+        "abstract_readout_scale_counterexample": true,
+        "initial_adjoint_term_bounded_by_thermal_resolvent": true,
+        "no_false_PDE_claim": true,
+        "piecewise_dual_comparison": true,
+        "piecewise_native_source_replay": true,
+        "same_original_C103_and_C108_carrier": true,
+        "signed_recovery": true
+      },
+      "cutoff_squared": 8,
+      "field": "C48_PHASE_SIGNED",
+      "native_C103_digest": "7fa1f65da5e5a3369ca65e2b3cba142d37254b8f6fa33dbf0055f230e1b0ddb6",
+      "native_evidence": {
+        "abstract_three_edge_rescaled_cycle_output": {
+          "1": 0.16547270989689214,
+          "2": 0.3309454197937843,
+          "4": 0.6618908395875686,
+          "8": 1.3237816791751371
+        },
+        "admissible_gate_nonzero_cells": 15,
+        "dual_minus_dissipation": 0.001353072883007062,
+        "dual_native_source_plus_initial": 0.002275527517321812,
+        "gate_joint_signed_quartic_minus_viscosity": 0.001353072883007062,
+        "gate_weighted_high_frequency_dissipation": 0.0009224546343147499,
+        "gate_weighted_native_I": 0.002275525661434735,
+        "initial_signed": 0.0,
+        "initial_thermal_absolute_upper": 0.0,
+        "sampled_positive_P19_defect": 0.0013538781245993517,
+        "sampled_quadrature_not_interval_certified": true,
+        "source_dual_signed": 0.002275527517321812,
+        "test_gate_posthoc_not_blind": true,
+        "time_samples": 21
+      },
+      "operator_residuals": {
+        "native_C103_I_minus_sum_thermal_C": 0.0,
+        "native_C103_to_piecewise_heat_replay": 2.1041386605836175e-06,
+        "native_gate_vs_dual_piecewise_thermal": 1.8558870768306535e-09
+      }
+    },
+    {
+      "c107_graph": {
+        "canonical_oriented_mediator_edges": 37,
+        "cycle_space_dimension": 31,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 7,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "thermal_rates_dimension": 8,
+        "undirected_graph_rank": 6
+      },
+      "c109_native_operator_digest": "c5605d8e64367bc7ca4e6a2300852c2365fbca91131f3951671f10081c6a27ad",
+      "checks": {
+        "abstract_readout_scale_counterexample": true,
+        "initial_adjoint_term_bounded_by_thermal_resolvent": true,
+        "no_false_PDE_claim": true,
+        "piecewise_dual_comparison": true,
+        "piecewise_native_source_replay": true,
+        "same_original_C103_and_C108_carrier": true,
+        "signed_recovery": true
+      },
+      "cutoff_squared": 8,
+      "field": "C48_PHASE_REVERSED",
+      "native_C103_digest": "2e15d53b33a7a97374900f99cb07dafc27f62f1f81b30dbbccbd45cd3ef1be13",
+      "native_evidence": {
+        "abstract_three_edge_rescaled_cycle_output": {
+          "1": 0.16547270989689214,
+          "2": 0.3309454197937843,
+          "4": 0.6618908395875686,
+          "8": 1.3237816791751371
+        },
+        "admissible_gate_nonzero_cells": 15,
+        "dual_minus_dissipation": 0.001411165445087,
+        "dual_native_source_plus_initial": 0.0022652961256733476,
+        "gate_joint_signed_quartic_minus_viscosity": 0.001411165445087,
+        "gate_weighted_high_frequency_dissipation": 0.0008541306805863474,
+        "gate_weighted_native_I": 0.002265294302363674,
+        "initial_signed": 0.0,
+        "initial_thermal_absolute_upper": 0.0,
+        "sampled_positive_P19_defect": 0.001412879289680702,
+        "sampled_quadrature_not_interval_certified": true,
+        "source_dual_signed": 0.0022652961256733476,
+        "test_gate_posthoc_not_blind": true,
+        "time_samples": 21
+      },
+      "operator_residuals": {
+        "native_C103_I_minus_sum_thermal_C": 0.0,
+        "native_C103_to_piecewise_heat_replay": 1.1658708286670094e-06,
+        "native_gate_vs_dual_piecewise_thermal": 1.8233096733821785e-09
+      }
+    },
+    {
+      "c107_graph": {
+        "canonical_oriented_mediator_edges": 37,
+        "cycle_space_dimension": 31,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 7,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "thermal_rates_dimension": 8,
+        "undirected_graph_rank": 6
+      },
+      "c109_native_operator_digest": "7b398a67967ba78772c209c93606ca2a4bbcdf5deaa8d2abcdaa44e6230b3519",
+      "checks": {
+        "abstract_readout_scale_counterexample": true,
+        "initial_adjoint_term_bounded_by_thermal_resolvent": true,
+        "no_false_PDE_claim": true,
+        "piecewise_dual_comparison": true,
+        "piecewise_native_source_replay": true,
+        "same_original_C103_and_C108_carrier": true,
+        "signed_recovery": true
+      },
+      "cutoff_squared": 8,
+      "field": "SINGLE_SPHERE_MIXED_HELICITY",
+      "native_C103_digest": "3c6423600b369687d9d1bda6cd176b88585d84d3fe36dede4d191b345d8b04e8",
+      "native_evidence": {
+        "abstract_three_edge_rescaled_cycle_output": {
+          "1": 0.16547270989689214,
+          "2": 0.3309454197937843,
+          "4": 0.6618908395875686,
+          "8": 1.3237816791751371
+        },
+        "admissible_gate_nonzero_cells": 0,
+        "dual_minus_dissipation": 0.0,
+        "dual_native_source_plus_initial": 0.0,
+        "gate_joint_signed_quartic_minus_viscosity": 0.0,
+        "gate_weighted_high_frequency_dissipation": 0.0,
+        "gate_weighted_native_I": 0.0,
+        "initial_signed": 0.0,
+        "initial_thermal_absolute_upper": 0.0,
+        "sampled_positive_P19_defect": 0.0,
+        "sampled_quadrature_not_interval_certified": true,
+        "source_dual_signed": 0.0,
+        "test_gate_posthoc_not_blind": true,
+        "time_samples": 21
+      },
+      "operator_residuals": {
+        "native_C103_I_minus_sum_thermal_C": 0.0,
+        "native_C103_to_piecewise_heat_replay": 1.3412397504101032e-07,
+        "native_gate_vs_dual_piecewise_thermal": 0.0
+      }
+    },
+    {
+      "c107_graph": {
+        "canonical_oriented_mediator_edges": 143,
+        "cycle_space_dimension": 133,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 11,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "thermal_rates_dimension": 14,
+        "undirected_graph_rank": 10
+      },
+      "c109_native_operator_digest": "19e26804a60be53b39d73956194c5f63094e33f156bbe582bc03f02bcec66545",
+      "checks": {
+        "abstract_readout_scale_counterexample": true,
+        "initial_adjoint_term_bounded_by_thermal_resolvent": true,
+        "no_false_PDE_claim": true,
+        "piecewise_dual_comparison": true,
+        "piecewise_native_source_replay": true,
+        "same_original_C103_and_C108_carrier": true,
+        "signed_recovery": true
+      },
+      "cutoff_squared": 12,
+      "field": "C48_PHASE_SIGNED",
+      "native_C103_digest": "e6f85418e01dae41d01c2a784f06dc546805ccc0963be9ef4313db53d14983f1",
+      "native_evidence": {
+        "abstract_three_edge_rescaled_cycle_output": {
+          "1": 0.16547270989689214,
+          "2": 0.3309454197937843,
+          "4": 0.6618908395875686,
+          "8": 1.3237816791751371
+        },
+        "admissible_gate_nonzero_cells": 15,
+        "dual_minus_dissipation": 0.0013677202664517704,
+        "dual_native_source_plus_initial": 0.0022902196665232763,
+        "gate_joint_signed_quartic_minus_viscosity": 0.0013677202664517704,
+        "gate_weighted_high_frequency_dissipation": 0.0009224994000715059,
+        "gate_weighted_native_I": 0.0022902178085736843,
+        "initial_signed": 0.0,
+        "initial_thermal_absolute_upper": 0.0,
+        "sampled_positive_P19_defect": 0.0013685467758430387,
+        "sampled_quadrature_not_interval_certified": true,
+        "source_dual_signed": 0.0022902196665232763,
+        "test_gate_posthoc_not_blind": true,
+        "time_samples": 21
+      },
+      "operator_residuals": {
+        "native_C103_I_minus_sum_thermal_C": 0.0,
+        "native_C103_to_piecewise_heat_replay": 2.031189065954727e-06,
+        "native_gate_vs_dual_piecewise_thermal": 1.8579495919199274e-09
+      }
+    },
+    {
+      "c107_graph": {
+        "canonical_oriented_mediator_edges": 143,
+        "cycle_space_dimension": 133,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 11,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "thermal_rates_dimension": 14,
+        "undirected_graph_rank": 10
+      },
+      "c109_native_operator_digest": "4fd7e0109bff82ec2e7c67e0031beb48b8cdc1c608b7e7d887e28a14838b3309",
+      "checks": {
+        "abstract_readout_scale_counterexample": true,
+        "initial_adjoint_term_bounded_by_thermal_resolvent": true,
+        "no_false_PDE_claim": true,
+        "piecewise_dual_comparison": true,
+        "piecewise_native_source_replay": true,
+        "same_original_C103_and_C108_carrier": true,
+        "signed_recovery": true
+      },
+      "cutoff_squared": 12,
+      "field": "C48_PHASE_REVERSED",
+      "native_C103_digest": "041d5102e2283337b496cce0c56ba9ac2133d00a0a295167c27d8115ed564516",
+      "native_evidence": {
+        "abstract_three_edge_rescaled_cycle_output": {
+          "1": 0.16547270989689214,
+          "2": 0.3309454197937843,
+          "4": 0.6618908395875686,
+          "8": 1.3237816791751371
+        },
+        "admissible_gate_nonzero_cells": 15,
+        "dual_minus_dissipation": 0.0014214193289733615,
+        "dual_native_source_plus_initial": 0.002275583620180885,
+        "gate_joint_signed_quartic_minus_viscosity": 0.0014214193289733615,
+        "gate_weighted_high_frequency_dissipation": 0.0008541642912075233,
+        "gate_weighted_native_I": 0.002275581808152304,
+        "initial_signed": 0.0,
+        "initial_thermal_absolute_upper": 0.0,
+        "sampled_positive_P19_defect": 0.0014231522387662234,
+        "sampled_quadrature_not_interval_certified": true,
+        "source_dual_signed": 0.002275583620180885,
+        "test_gate_posthoc_not_blind": true,
+        "time_samples": 21
+      },
+      "operator_residuals": {
+        "native_C103_I_minus_sum_thermal_C": 0.0,
+        "native_C103_to_piecewise_heat_replay": 1.2258270868162335e-06,
+        "native_gate_vs_dual_piecewise_thermal": 1.8120285810024894e-09
+      }
+    },
+    {
+      "c107_graph": {
+        "canonical_oriented_mediator_edges": 143,
+        "cycle_space_dimension": 133,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 11,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "thermal_rates_dimension": 14,
+        "undirected_graph_rank": 10
+      },
+      "c109_native_operator_digest": "d58d9cb7e7efe0ef679b5be0f79270e171ff232c4e71f265518479ad25ab8f41",
+      "checks": {
+        "abstract_readout_scale_counterexample": true,
+        "initial_adjoint_term_bounded_by_thermal_resolvent": true,
+        "no_false_PDE_claim": true,
+        "piecewise_dual_comparison": true,
+        "piecewise_native_source_replay": true,
+        "same_original_C103_and_C108_carrier": true,
+        "signed_recovery": true
+      },
+      "cutoff_squared": 12,
+      "field": "SINGLE_SPHERE_MIXED_HELICITY",
+      "native_C103_digest": "941b1a2817812738efd4f8b35a8df4e2c64e4ee704f326b0971066764a606e7b",
+      "native_evidence": {
+        "abstract_three_edge_rescaled_cycle_output": {
+          "1": 0.16547270989689214,
+          "2": 0.3309454197937843,
+          "4": 0.6618908395875686,
+          "8": 1.3237816791751371
+        },
+        "admissible_gate_nonzero_cells": 0,
+        "dual_minus_dissipation": 0.0,
+        "dual_native_source_plus_initial": 0.0,
+        "gate_joint_signed_quartic_minus_viscosity": 0.0,
+        "gate_weighted_high_frequency_dissipation": 0.0,
+        "gate_weighted_native_I": 0.0,
+        "initial_signed": 0.0,
+        "initial_thermal_absolute_upper": 0.0,
+        "sampled_positive_P19_defect": 0.0,
+        "sampled_quadrature_not_interval_certified": true,
+        "source_dual_signed": 0.0,
+        "test_gate_posthoc_not_blind": true,
+        "time_samples": 21
+      },
+      "operator_residuals": {
+        "native_C103_I_minus_sum_thermal_C": 0.0,
+        "native_C103_to_piecewise_heat_replay": 1.3284335788859544e-07,
+        "native_gate_vs_dual_piecewise_thermal": 0.0
+      }
+    }
+  ],
+  "owner": "LawSpaceAPI.analyze_phi_functional_estimate -> original C103/C107/C108 FunctionalEstimateCalculus",
+  "parent_report": "reports/ATLAS_C108_HEAT_CYCLE_JOINT_SOURCE_CURRENT.json",
+  "schema": "atlas-c109-native-signed-P19-causal-dual-proof-obligation/v1",
+  "status": "PASS_FINITE_DUAL_REDUCTION_AND_READOUT_NO_GO",
+  "theorems": {
+    "abstract_readout_failure": "3-node 3-edge shell graph with radii 1,2,3, sigma 10,26,20, unit cycle (1,1,-1)/sqrt(3); scale all wavevectors by n and evaluate t=tau/(nu n^2): physical signed heat readout grows linearly in n",
+    "causal_adjoint": "W_sigma^h(s)=int_s^T h(t)exp(-nu sigma(t-s))dt",
+    "counterexample_scope": "abstract shell-current inputs only, not NSE-realizable trajectories, and not a counterexample to the integrated P19 bound",
+    "finite_P19_signed_dual": "B_N^int(T)=sup_{0<=h<=1}{sum_sigma W_sigma^h(0)C_sigma(0)+int sum_sigma W_sigma^h R_sigma -2nu int h Yhigh}",
+    "proof_status": "elementary exact finite-dimensional semigroup and signed duality; no cutoff-uniform source estimate or PDE theorem",
+    "single_triad_heat_smoothing": "|ell_e| W_sigma^h <= |ell_e|/(nu sigma_e) <= 2/(nu |p_e|) <= 2/(nu L) for mediators |p_e|>L",
+    "source_viscosity_obligation": "prove cutoff-uniform sup_h{int sum_sigma W_sigma^h R_sigma-2nu int h Yhigh} from initial data alone",
+    "uniform_smooth_initial_cubic_budget": "for fixed smooth u0, sum_e |ell_e a_e(0)|/(nu sigma_e) uniformly finite by absolute Fourier convergence"
+  }
+}

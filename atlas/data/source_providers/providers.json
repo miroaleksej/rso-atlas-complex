@@ -1,0 +1,309 @@
+{
+  "schema": "phi-source-provider-capability-registry/v1",
+  "owner_id": "ATLAS-SOURCE-PROVIDER-CAPABILITY-REGISTRY/1.0.0",
+  "release_stage": "FINAL-008_WORLD_EXPANSION_DOMAIN_CONSOLIDATION",
+  "selection_policy": {
+    "atlas_selects_provider": true,
+    "atlas_invents_provider": false,
+    "no_match_status": "NO_CAPABLE_PROVIDER",
+    "endpoint_guessing_allowed": false,
+    "provider_contract_required_before_typed_request": true
+  },
+  "providers": [
+    {
+      "provider_id": "NASA_EXOPLANET_ARCHIVE_PS",
+      "source_class": "OBSERVATIONAL_ARCHIVE",
+      "domains": [
+        "astronomy"
+      ],
+      "observable_types": [
+        "exoplanet_orbital_period",
+        "exoplanet_semimajor_axis",
+        "stellar_mass",
+        "stellar_radius",
+        "stellar_effective_temperature"
+      ],
+      "supported_axes": [
+        "time_system",
+        "observational_selection",
+        "source_morphology",
+        "gravitational_regime"
+      ],
+      "query_schema": {
+        "interface": "TAP/ADQL or archived CSV snapshot",
+        "requires_prefiltered_default_solution_for_world_confirmation": true,
+        "forbidden_shortcut": "PSCompPars composite replay cannot be promoted as fresh independent WORLD evidence"
+      },
+      "spatial_temporal_resolution": {
+        "spatial": "catalog object row",
+        "temporal": "published solution epoch/reference dependent"
+      },
+      "uncertainty_available": true,
+      "authentication_mode": "PUBLIC_ARCHIVE",
+      "cost_rate_limit": "provider policy dependent; offline snapshots are regression only",
+      "artifact_format": [
+        "csv",
+        "votable",
+        "tap-result"
+      ],
+      "world_attestation_mode": "INDEPENDENT_REDOWNLOAD_AND_SHA256_REQUIRED"
+    },
+    {
+      "provider_id": "ESA_GAIA_ARCHIVE_TAP_PLUS_DR3",
+      "source_class": "OBSERVATIONAL_ARCHIVE",
+      "domains": [
+        "astronomy"
+      ],
+      "observable_types": [
+        "stellar_parallax",
+        "proper_motion",
+        "astrometric_solution",
+        "photometric_band_flux",
+        "radial_velocity"
+      ],
+      "supported_axes": [
+        "celestial_coordinate_system",
+        "epoch",
+        "time_system",
+        "angular_resolution",
+        "observational_selection"
+      ],
+      "query_schema": {
+        "interface": "TAP/TAP+ ADQL",
+        "canonical_request_fields": [
+          "adql",
+          "row_limit",
+          "data_release",
+          "selection_predicate"
+        ],
+        "current_declared_release": "DR3"
+      },
+      "spatial_temporal_resolution": {
+        "spatial": "catalog astrometric source",
+        "temporal": "Gaia data-release epoch model"
+      },
+      "uncertainty_available": true,
+      "authentication_mode": "PUBLIC_OR_ACCOUNT_FOR_ASYNC",
+      "cost_rate_limit": "TAP service quota and async-job policy",
+      "artifact_format": [
+        "votable",
+        "fits",
+        "csv"
+      ],
+      "world_attestation_mode": "INDEPENDENT_TAP_REQUERY_AND_SHA256_REQUIRED"
+    },
+    {
+      "provider_id": "MAST_STSCI_TAP",
+      "source_class": "OBSERVATIONAL_ARCHIVE",
+      "domains": [
+        "astronomy"
+      ],
+      "observable_types": [
+        "time_series_photometry",
+        "spectral_observation",
+        "image_cutout",
+        "catalog_crossmatch",
+        "instrument_metadata"
+      ],
+      "supported_axes": [
+        "spectral_band",
+        "angular_resolution",
+        "survey_geometry",
+        "instrumental_response",
+        "observational_selection"
+      ],
+      "query_schema": {
+        "interface": "TAP ADQL sync/async",
+        "canonical_request_fields": [
+          "adql",
+          "service",
+          "row_limit",
+          "observation_collection"
+        ]
+      },
+      "spatial_temporal_resolution": {
+        "spatial": "instrument/catalog dependent",
+        "temporal": "exposure/campaign dependent"
+      },
+      "uncertainty_available": true,
+      "authentication_mode": "PUBLIC_OR_ACCOUNT_FOR_RESTRICTED_PRODUCTS",
+      "cost_rate_limit": "MAST service policy",
+      "artifact_format": [
+        "votable",
+        "fits",
+        "csv",
+        "json"
+      ],
+      "world_attestation_mode": "INDEPENDENT_TAP_REQUERY_AND_SHA256_REQUIRED"
+    },
+    {
+      "provider_id": "JHTDB_LOCAL_REST_CURRENT",
+      "source_class": "OBSERVATIONAL_ARCHIVE",
+      "domains": [
+        "mechanics",
+        "physics"
+      ],
+      "observable_types": [
+        "turbulent_velocity_field",
+        "pressure_field",
+        "velocity_gradient",
+        "dns_cutout",
+        "subgrid_scale_closure_target"
+      ],
+      "supported_axes": [
+        "flow_regime",
+        "turbulence_regime",
+        "dimensionless_regime",
+        "data_regime",
+        "falsification_metric"
+      ],
+      "query_schema": {
+        "interface": "JHTDB local REST cutout API",
+        "legacy_http_soap_redirect_sensitive": true,
+        "canonical_request_fields": [
+          "dataset",
+          "time_index",
+          "x_range",
+          "y_range",
+          "z_range",
+          "fields",
+          "stride"
+        ]
+      },
+      "spatial_temporal_resolution": {
+        "spatial": "dataset grid dependent",
+        "temporal": "dataset snapshot/timepoint dependent"
+      },
+      "uncertainty_available": false,
+      "authentication_mode": "PUBLIC_TEST_TOKEN_OR_USER_TOKEN",
+      "cost_rate_limit": "sequential low-volume requests for public testing token",
+      "artifact_format": [
+        "json",
+        "npz"
+      ],
+      "world_attestation_mode": "INDEPENDENT_REDOWNLOAD_AND_SHA256_REQUIRED"
+    },
+    {
+      "provider_id": "EXPERIMENTAL_ZNO_PHOTONIC_CALIBRATION",
+      "source_class": "OBSERVATIONAL_ARCHIVE",
+      "domains": [
+        "physics",
+        "materials_science",
+        "information_theory"
+      ],
+      "observable_types": [
+        "conductance_proxy_time_series",
+        "photonic_potentiation_relaxation"
+      ],
+      "supported_axes": [
+        "time_s",
+        "electrical_response",
+        "illumination_history_if_separately_available"
+      ],
+      "query_schema": {
+        "interface": "HTTPS/raw TXT files; 2 columns response,time",
+        "repository": "https://github.com/tortolla/photonic-memory-trajectory",
+        "raw_relaxation": "https://raw.githubusercontent.com/tortolla/photonic-memory-trajectory/main/data/raw/zno_relaxation_trace.txt",
+        "raw_potentiation": "https://raw.githubusercontent.com/tortolla/photonic-memory-trajectory/main/data/raw/zno_potentiation_decay_trace.txt",
+        "requires_local_sha256_before_fit": true,
+        "incident_illumination_recorded_in_these_files": false
+      },
+      "spatial_temporal_resolution": {
+        "temporal": "irregular measured timestamps in seconds",
+        "spatial": "device electrical response"
+      },
+      "uncertainty_available": false,
+      "authentication_mode": "PUBLIC_ARCHIVE",
+      "cost_rate_limit": "GitHub public limits / archive access",
+      "artifact_format": [
+        "txt"
+      ],
+      "world_attestation_mode": "PUBLISHED_RETROSPECTIVE_ARCHIVE_NOT_INDEPENDENT_WORLD_ATTESTATION",
+      "acquisition_status": "SOURCE_IDENTIFIED_BYTES_NOT_MATERIALIZED"
+    },
+    {
+      "provider_id": "PHOTOINDUCED_FERROELECTRIC_SHORT_TERM_MEMORY_2026",
+      "source_class": "OBSERVATIONAL_ARCHIVE",
+      "domains": [
+        "physics",
+        "materials_science",
+        "information_theory"
+      ],
+      "observable_types": [
+        "incident_light_pulses",
+        "photocurrent_response",
+        "pulse_history_dependence"
+      ],
+      "supported_axes": [
+        "pulse_amplitude",
+        "pulse_time",
+        "photoinduced_current",
+        "contact_regime"
+      ],
+      "query_schema": {
+        "interface": "Zenodo figure-specific ZIP archives",
+        "url": "https://zenodo.org/records/21453837",
+        "doi": "10.5281/zenodo.21453837",
+        "declared_evidence": "paired measured 400-pulse input and photocurrent output",
+        "extraction_requires_readme_contract": true,
+        "verify_published_md5_before_experiment": true,
+        "verified_member_names": [
+          "fig4/pulse_sequence_input.csv",
+          "fig4/measured_photocurrent_400pulses.csv"
+        ],
+        "source_authorized_timing": "5 s per pulse (arXiv:2607.20810); origin ~50 s selected using train segment, not independently trigger-verified"
+      },
+      "spatial_temporal_resolution": {
+        "temporal": "experimental pulse sequence",
+        "spatial": "ferroelectric semiconductor device"
+      },
+      "uncertainty_available": true,
+      "authentication_mode": "PUBLIC_ARCHIVE",
+      "cost_rate_limit": "Zenodo rate limits / large zip responses",
+      "artifact_format": [
+        "zip",
+        "csv",
+        "txt"
+      ],
+      "world_attestation_mode": "PUBLISHED_RETROSPECTIVE_ARCHIVE_NOT_INDEPENDENT_WORLD_ATTESTATION",
+      "acquisition_status": "F15_AUTHENTIC_FIG4_BYTES_MATERIALIZED_AND_STUDIED_RETROSPECTIVELY",
+      "local_artifact_sha256": "f7a2b8e7cc776760ba71ddf6882dcea2250fd50b98aebd3dd0133ea2989bfa60",
+      "evidence_limitation": "POST_REVEAL_RETROSPECTIVE_DEVELOPMENT_NOT_INDEPENDENT_WORLD_ATTESTATION"
+    },
+    {
+      "provider_id": "PHOTONIC_QUANTUM_MEMRISTOR_RAW_2022",
+      "source_class": "OBSERVATIONAL_ARCHIVE",
+      "domains": [
+        "physics",
+        "information_theory"
+      ],
+      "observable_types": [
+        "photonic_quantum_memristor_experimental_measurements"
+      ],
+      "supported_axes": [
+        "optical_input",
+        "memory_state",
+        "photonic_output"
+      ],
+      "query_schema": {
+        "interface": "Zenodo published raw zip",
+        "url": "https://zenodo.org/records/5833624",
+        "doi": "10.5281/zenodo.5833624",
+        "published_md5": "b51f1810bb7a51867896138ce87107b0",
+        "verify_md5_before_ingestion": true
+      },
+      "spatial_temporal_resolution": {
+        "temporal": "experiment dependent",
+        "spatial": "photonic device"
+      },
+      "uncertainty_available": true,
+      "authentication_mode": "PUBLIC_ARCHIVE",
+      "cost_rate_limit": "86.1 MB file; Zenodo limits",
+      "artifact_format": [
+        "zip"
+      ],
+      "world_attestation_mode": "PUBLISHED_RETROSPECTIVE_ARCHIVE_NOT_INDEPENDENT_WORLD_ATTESTATION",
+      "acquisition_status": "SOURCE_IDENTIFIED_BYTES_NOT_MATERIALIZED"
+    }
+  ]
+}

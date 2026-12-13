@@ -1,0 +1,424 @@
+{
+  "digest": "8b19ad918bea7b7ec364ea701b63641a7169e8303a6f850152866bc292b1691a",
+  "evaluation_design": "freeze source operator before unseen world responses; reveal and record signed evidence",
+  "existing_AST_mode_preserved": true,
+  "experimental_status": "SYNTHETIC_CONTROLLED_EXPERIMENT",
+  "exploratory_budget_matched_neural_ablation": {
+    "budget": 2,
+    "disabled_axes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "disabled_status": "REJECTED_NO_INCREMENTAL_SUPPORT",
+    "independent_blind_validation": false,
+    "neural_axes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "neural_status": "FROZEN_EMPIRICAL_SEMANTICS",
+    "same_candidate_pool": true,
+    "same_number_of_operator_fits": true,
+    "type": "EXPLORATORY_DEVELOPMENT_CONTROL"
+  },
+  "full_arity_not_hardcoded_by_grammar": true,
+  "invented_new_to_mathematics_primitive": false,
+  "linear_control_status": "REJECTED_NO_INCREMENTAL_SUPPORT",
+  "neural_ablation_same_candidate_budget": true,
+  "operator_semantics_is_explicit_not_neural_weights": true,
+  "results": [
+    {
+      "ablation_axes": [
+        0,
+        1,
+        2
+      ],
+      "frozen_digest": "ac6af953661677f2172cc224ad5a404dbcc3c36e21b762ed06f7eb92629cb4c1",
+      "graph_edges": 3,
+      "graph_nodes": 4,
+      "inner_crossfold_gains": [
+        0.998357364846827,
+        0.9826744366193947,
+        0.9959281150611551,
+        0.98109998796682,
+        0.9968087230204273
+      ],
+      "operator_digest": "f217bc73bbd088815c02e2050a39b1bb446554f95311318571a1d238f28e2ed4",
+      "source_arity": 3,
+      "source_axes": [
+        0,
+        1,
+        2
+      ],
+      "source_status": "FROZEN_EMPIRICAL_SEMANTICS",
+      "target_world": "positive-a",
+      "transfer_result": {
+        "digest": "c4cd71795c6ce9cc4e13007d1c3149a4963d6a84b4abdb04468630a6ec6d6e41",
+        "episode_id": "3-positive-a",
+        "freeze_digest": "ac6af953661677f2172cc224ad5a404dbcc3c36e21b762ed06f7eb92629cb4c1",
+        "independent_WORLD_attestation": false,
+        "outcome": "POSITIVE",
+        "relative_gain": 0.989831780807622,
+        "schema": "atlas-genesis-semantic-transfer-observation/v1",
+        "scientific_law_promotion": false,
+        "source_affine_ablation_mse": 0.011146228974389624,
+        "source_digest": "f217bc73bbd088815c02e2050a39b1bb446554f95311318571a1d238f28e2ed4",
+        "source_operator_id": "7de28fdea79815d6b55be82affc131ac5332b6d97342bd9c2db7853d862a8311",
+        "source_semantics_mse": 0.00011333729938002795,
+        "target_sha256": "ad3218f2e64780414aec55a58de2e124777491422124750d834c93d3ee40080c"
+      }
+    },
+    {
+      "ablation_axes": [
+        0,
+        1,
+        2
+      ],
+      "frozen_digest": "71ddd89259959089fef8e38ab0542c6e3d71c77cab32dff74e807f972d028f9e",
+      "graph_edges": 3,
+      "graph_nodes": 4,
+      "inner_crossfold_gains": [
+        0.998357364846827,
+        0.9826744366193947,
+        0.9959281150611551,
+        0.98109998796682,
+        0.9968087230204273
+      ],
+      "operator_digest": "f217bc73bbd088815c02e2050a39b1bb446554f95311318571a1d238f28e2ed4",
+      "source_arity": 3,
+      "source_axes": [
+        0,
+        1,
+        2
+      ],
+      "source_status": "FROZEN_EMPIRICAL_SEMANTICS",
+      "target_world": "positive-b",
+      "transfer_result": {
+        "digest": "57904ab236dc564bba8b470c3ff336d4cf295cd2e94e87a5dd661d8ef5e1de07",
+        "episode_id": "3-positive-b",
+        "freeze_digest": "71ddd89259959089fef8e38ab0542c6e3d71c77cab32dff74e807f972d028f9e",
+        "independent_WORLD_attestation": false,
+        "outcome": "POSITIVE",
+        "relative_gain": 0.986229859714871,
+        "schema": "atlas-genesis-semantic-transfer-observation/v1",
+        "scientific_law_promotion": false,
+        "source_affine_ablation_mse": 0.010364327478361822,
+        "source_digest": "f217bc73bbd088815c02e2050a39b1bb446554f95311318571a1d238f28e2ed4",
+        "source_operator_id": "7de28fdea79815d6b55be82affc131ac5332b6d97342bd9c2db7853d862a8311",
+        "source_semantics_mse": 0.0001427182433380591,
+        "target_sha256": "3ea4fd526256d595fdf6ffec4d2dde1178ac41b6b6ec8289b7dc76f043343fd5"
+      }
+    },
+    {
+      "ablation_axes": [
+        0,
+        1,
+        2
+      ],
+      "frozen_digest": "3965f5fa30408d5da64bc47927041cd2343ee0242f72c639d8fd8a6b05c59168",
+      "graph_edges": 3,
+      "graph_nodes": 4,
+      "inner_crossfold_gains": [
+        0.998357364846827,
+        0.9826744366193947,
+        0.9959281150611551,
+        0.98109998796682,
+        0.9968087230204273
+      ],
+      "operator_digest": "f217bc73bbd088815c02e2050a39b1bb446554f95311318571a1d238f28e2ed4",
+      "source_arity": 3,
+      "source_axes": [
+        0,
+        1,
+        2
+      ],
+      "source_status": "FROZEN_EMPIRICAL_SEMANTICS",
+      "target_world": "negative",
+      "transfer_result": {
+        "digest": "8bfe59947e105e73b24b59742c27716f4d4268e553f1c111a70e0b56ba7ba249",
+        "episode_id": "3-negative",
+        "freeze_digest": "3965f5fa30408d5da64bc47927041cd2343ee0242f72c639d8fd8a6b05c59168",
+        "independent_WORLD_attestation": false,
+        "outcome": "NEGATIVE",
+        "relative_gain": -3.074938689494475,
+        "schema": "atlas-genesis-semantic-transfer-observation/v1",
+        "scientific_law_promotion": false,
+        "source_affine_ablation_mse": 0.014093544168001692,
+        "source_digest": "f217bc73bbd088815c02e2050a39b1bb446554f95311318571a1d238f28e2ed4",
+        "source_operator_id": "7de28fdea79815d6b55be82affc131ac5332b6d97342bd9c2db7853d862a8311",
+        "source_semantics_mse": 0.05743032840228931,
+        "target_sha256": "2c7eb0f76447c6efe746f7c064f467a119dfe042679a75fa99da879b8bb43649"
+      }
+    },
+    {
+      "ablation_axes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frozen_digest": "1a077e12eff657b1ee5430c865d6376f7dfa41903f35fddb6fef0061988712b3",
+      "graph_edges": 16,
+      "graph_nodes": 9,
+      "inner_crossfold_gains": [
+        0.932332273360022,
+        0.9751648412522225,
+        0.9277782565684187,
+        0.9464365272338213,
+        0.9291309865593863
+      ],
+      "operator_digest": "6bb4d083da5d43da2be375d48c96adef94a7d93916ceff319b8551f0ca7d8a3d",
+      "source_arity": 4,
+      "source_axes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_status": "FROZEN_EMPIRICAL_SEMANTICS",
+      "target_world": "positive-a",
+      "transfer_result": {
+        "digest": "1fc8102890984c3c08efc3f4a9eee5b66ae73e2d34325d9417b1ae33a52775dd",
+        "episode_id": "4-positive-a",
+        "freeze_digest": "1a077e12eff657b1ee5430c865d6376f7dfa41903f35fddb6fef0061988712b3",
+        "independent_WORLD_attestation": false,
+        "outcome": "POSITIVE",
+        "relative_gain": 0.8779983769905338,
+        "schema": "atlas-genesis-semantic-transfer-observation/v1",
+        "scientific_law_promotion": false,
+        "source_affine_ablation_mse": 0.008755746075328034,
+        "source_digest": "6bb4d083da5d43da2be375d48c96adef94a7d93916ceff319b8551f0ca7d8a3d",
+        "source_operator_id": "8ade119432e603f717f555015075b47b5e1613c4a80969931d118ba59c549cff",
+        "source_semantics_mse": 0.0010682152318487845,
+        "target_sha256": "80c51eb5e5537fdc0a5854633ab4ba0327cf6c5c18f6f517595e068d82cc562d"
+      }
+    },
+    {
+      "ablation_axes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frozen_digest": "2b8dbd2eb82c0b337c3fc385f01bbd4a47abd661766465f06a25375395338932",
+      "graph_edges": 16,
+      "graph_nodes": 9,
+      "inner_crossfold_gains": [
+        0.932332273360022,
+        0.9751648412522225,
+        0.9277782565684187,
+        0.9464365272338213,
+        0.9291309865593863
+      ],
+      "operator_digest": "6bb4d083da5d43da2be375d48c96adef94a7d93916ceff319b8551f0ca7d8a3d",
+      "source_arity": 4,
+      "source_axes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_status": "FROZEN_EMPIRICAL_SEMANTICS",
+      "target_world": "positive-b",
+      "transfer_result": {
+        "digest": "7d4ea29a7f08e2ca822361080a5e4d6a364d6d738b8918df4314ebab03b79fbc",
+        "episode_id": "4-positive-b",
+        "freeze_digest": "2b8dbd2eb82c0b337c3fc385f01bbd4a47abd661766465f06a25375395338932",
+        "independent_WORLD_attestation": false,
+        "outcome": "POSITIVE",
+        "relative_gain": 0.8824780129450358,
+        "schema": "atlas-genesis-semantic-transfer-observation/v1",
+        "scientific_law_promotion": false,
+        "source_affine_ablation_mse": 0.005691217767609827,
+        "source_digest": "6bb4d083da5d43da2be375d48c96adef94a7d93916ceff319b8551f0ca7d8a3d",
+        "source_operator_id": "8ade119432e603f717f555015075b47b5e1613c4a80969931d118ba59c549cff",
+        "source_semantics_mse": 0.000668843220812025,
+        "target_sha256": "334344c68232055813b2fb2be63ec13b8195981090227d5f3a4f04a834b5d7c6"
+      }
+    },
+    {
+      "ablation_axes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frozen_digest": "177733f2437e2ac547139210080c8f6038601810987325c1660a72185e750d8c",
+      "graph_edges": 16,
+      "graph_nodes": 9,
+      "inner_crossfold_gains": [
+        0.932332273360022,
+        0.9751648412522225,
+        0.9277782565684187,
+        0.9464365272338213,
+        0.9291309865593863
+      ],
+      "operator_digest": "6bb4d083da5d43da2be375d48c96adef94a7d93916ceff319b8551f0ca7d8a3d",
+      "source_arity": 4,
+      "source_axes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_status": "FROZEN_EMPIRICAL_SEMANTICS",
+      "target_world": "negative",
+      "transfer_result": {
+        "digest": "3140a5729027017f73c657f7eb0fe0852c010c9a35d1108f682b002e5074fdfe",
+        "episode_id": "4-negative",
+        "freeze_digest": "177733f2437e2ac547139210080c8f6038601810987325c1660a72185e750d8c",
+        "independent_WORLD_attestation": false,
+        "outcome": "NEGATIVE",
+        "relative_gain": -3.366284431874794,
+        "schema": "atlas-genesis-semantic-transfer-observation/v1",
+        "scientific_law_promotion": false,
+        "source_affine_ablation_mse": 0.0062777078190167385,
+        "source_digest": "6bb4d083da5d43da2be375d48c96adef94a7d93916ceff319b8551f0ca7d8a3d",
+        "source_operator_id": "8ade119432e603f717f555015075b47b5e1613c4a80969931d118ba59c549cff",
+        "source_semantics_mse": 0.02741025791803145,
+        "target_sha256": "449c653e8cb906a6f61bd1daa9577b5cb8820c8ed8451e13da3628c18e4f1631"
+      }
+    },
+    {
+      "ablation_axes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "frozen_digest": "33a4fc5b0c0d58ea9dcbac0e7af6ee8ac8fba2fcb21184d0e8f529f2d644600b",
+      "graph_edges": 55,
+      "graph_nodes": 21,
+      "inner_crossfold_gains": [
+        0.9443802960722504,
+        0.9735369899465892,
+        0.974733972520573,
+        0.9805223246175709,
+        0.9638170072765875
+      ],
+      "operator_digest": "1c0d77159f5cf32abde89c4d118d29d43c0d8952e5c96d00e18e971501c56280",
+      "source_arity": 5,
+      "source_axes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_status": "FROZEN_EMPIRICAL_SEMANTICS",
+      "target_world": "positive-a",
+      "transfer_result": {
+        "digest": "331c51f3238ef19e446e1e9cec85da8bd9cd3d73a9830a475d6ac3a90f7647ef",
+        "episode_id": "5-positive-a",
+        "freeze_digest": "33a4fc5b0c0d58ea9dcbac0e7af6ee8ac8fba2fcb21184d0e8f529f2d644600b",
+        "independent_WORLD_attestation": false,
+        "outcome": "POSITIVE",
+        "relative_gain": 0.9523354458469662,
+        "schema": "atlas-genesis-semantic-transfer-observation/v1",
+        "scientific_law_promotion": false,
+        "source_affine_ablation_mse": 0.007433565271180856,
+        "source_digest": "1c0d77159f5cf32abde89c4d118d29d43c0d8952e5c96d00e18e971501c56280",
+        "source_operator_id": "ebba06f3e45648d5982d3aa565b8ed374e162da9f8e58187c40593787856daf4",
+        "source_semantics_mse": 0.00035431757441831157,
+        "target_sha256": "f95bfe797894a83b8f3b59eb3e8517004bac0e5f0130f9ed1db98c34194ddac5"
+      }
+    },
+    {
+      "ablation_axes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "frozen_digest": "24216218d4fc3b2dcfb271cbb28ed1ba78538f8ed52cef133f1475e4526f2d04",
+      "graph_edges": 55,
+      "graph_nodes": 21,
+      "inner_crossfold_gains": [
+        0.9443802960722504,
+        0.9735369899465892,
+        0.974733972520573,
+        0.9805223246175709,
+        0.9638170072765875
+      ],
+      "operator_digest": "1c0d77159f5cf32abde89c4d118d29d43c0d8952e5c96d00e18e971501c56280",
+      "source_arity": 5,
+      "source_axes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_status": "FROZEN_EMPIRICAL_SEMANTICS",
+      "target_world": "positive-b",
+      "transfer_result": {
+        "digest": "8e58be95f7b25a3a754c48137908954a028f6e69b36a4a92e9148a2bbe845868",
+        "episode_id": "5-positive-b",
+        "freeze_digest": "24216218d4fc3b2dcfb271cbb28ed1ba78538f8ed52cef133f1475e4526f2d04",
+        "independent_WORLD_attestation": false,
+        "outcome": "POSITIVE",
+        "relative_gain": 0.9579478158530405,
+        "schema": "atlas-genesis-semantic-transfer-observation/v1",
+        "scientific_law_promotion": false,
+        "source_affine_ablation_mse": 0.01052969781338053,
+        "source_digest": "1c0d77159f5cf32abde89c4d118d29d43c0d8952e5c96d00e18e971501c56280",
+        "source_operator_id": "ebba06f3e45648d5982d3aa565b8ed374e162da9f8e58187c40593787856daf4",
+        "source_semantics_mse": 0.00044279679146011535,
+        "target_sha256": "de9e57593ce47274bb399c08c14c92fc85f2940a36082faa22fa6d6546cbbc20"
+      }
+    },
+    {
+      "ablation_axes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "frozen_digest": "3cc862f073a2b4d9546a88a45ee719bdb300b3de59c536c01bfb9c0f82b8f7f6",
+      "graph_edges": 55,
+      "graph_nodes": 21,
+      "inner_crossfold_gains": [
+        0.9443802960722504,
+        0.9735369899465892,
+        0.974733972520573,
+        0.9805223246175709,
+        0.9638170072765875
+      ],
+      "operator_digest": "1c0d77159f5cf32abde89c4d118d29d43c0d8952e5c96d00e18e971501c56280",
+      "source_arity": 5,
+      "source_axes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_status": "FROZEN_EMPIRICAL_SEMANTICS",
+      "target_world": "negative",
+      "transfer_result": {
+        "digest": "064d0dfb15a85fd573e803e42016b19fe02a0d51ec2417b3716ad4c56f976da0",
+        "episode_id": "5-negative",
+        "freeze_digest": "3cc862f073a2b4d9546a88a45ee719bdb300b3de59c536c01bfb9c0f82b8f7f6",
+        "independent_WORLD_attestation": false,
+        "outcome": "NEGATIVE",
+        "relative_gain": -3.009674122185113,
+        "schema": "atlas-genesis-semantic-transfer-observation/v1",
+        "scientific_law_promotion": false,
+        "source_affine_ablation_mse": 0.0075998233195635955,
+        "source_digest": "1c0d77159f5cf32abde89c4d118d29d43c0d8952e5c96d00e18e971501c56280",
+        "source_operator_id": "ebba06f3e45648d5982d3aa565b8ed374e162da9f8e58187c40593787856daf4",
+        "source_semantics_mse": 0.030472814897633115,
+        "target_sha256": "d461dc63454263f6d323bf8e1fd6cd0d0cd79c4aef69b27d76cfc348293701c8"
+      }
+    }
+  ],
+  "schema": "atlas-genesis-semantic-interworld-experiment/v1",
+  "world_attestation": false
+}

@@ -1,0 +1,125 @@
+{
+  "active_obligations_preserved": 34,
+  "analytic_result": "for every finite N the high-Z positive-defect integral equals total resolvent endpoint drops minus viscous integral; finite-order Stokes-Lie expression adds exact signed next-order residual",
+  "boundary": {
+    "G17_proved": false,
+    "degree_ceiling_added": false,
+    "full_fourier_order_128_coefficients_computed": false,
+    "global_3D_NSE_regularity_proved": false,
+    "new_parallel_solver": false,
+    "uniform_middle_L1_proved": false
+  },
+  "digest": "aea9c1c91e8a28946afcf6f1eb259628b2236586a04c5685c8879f3f535ac639",
+  "independent_mathematical_audit": {
+    "G17_proved": false,
+    "N_independent_L1_critical_budget_proved": false,
+    "classification": "EXACT_IDENTITY_NOT_NEW_UNIFORM_BOUND",
+    "countermodel_exponentially_damped_analytic": true,
+    "countermodel_not_NSE": true,
+    "critical_energy_ledger_equivalence": "int_A D=sum_i (X(b_i)-X(a_i))+nu int_A Y",
+    "defect_L1_lower_bound": "pi*exp(-2*pi)*(n-2)/6",
+    "formal_orders_symbolically_checked": [
+      3,
+      7,
+      24,
+      128
+    ],
+    "global_unforced_3D_NSE_regularity_proved": false,
+    "physical_fourier_order_128_explicitly_computed": false,
+    "source_book_formulas": [
+      "13.130u",
+      "13.130v",
+      "13.130w"
+    ],
+    "uniform_H_sup": "3/2",
+    "uniform_Y_time_integral": "1"
+  },
+  "orders_checked": [
+    {
+      "G17_open": true,
+      "digest": "42519716f5243b6b22c6e22feb32e7aaf59ec93aed1e31fe73a716d2ddceaed1",
+      "order": 3,
+      "toy_example": {
+        "integrated_positive_defect": "38/3",
+        "resolvent_endpoint_drop": "56/3",
+        "viscous_integral": "6",
+        "x_end": "2",
+        "x_initial": "4"
+      }
+    },
+    {
+      "G17_open": true,
+      "digest": "ad5c68345ce04a26ce112e97b790771029beefe90bd1ca260edac860ac58e4d8",
+      "order": 7,
+      "toy_example": {
+        "integrated_positive_defect": "38/3",
+        "resolvent_endpoint_drop": "56/3",
+        "viscous_integral": "6",
+        "x_end": "2",
+        "x_initial": "4"
+      }
+    },
+    {
+      "G17_open": true,
+      "digest": "4d2bb819b8e15e7d8af1447d62304c6b4e2feb4a022c65c389f71fc95e4b4e01",
+      "order": 24,
+      "toy_example": {
+        "integrated_positive_defect": "38/3",
+        "resolvent_endpoint_drop": "56/3",
+        "viscous_integral": "6",
+        "x_end": "2",
+        "x_initial": "4"
+      }
+    },
+    {
+      "G17_open": true,
+      "digest": "783e6bf87c7a75ea4b48d3de957694a07f558fa577040a77ef05578e9e3d113f",
+      "order": 128,
+      "toy_example": {
+        "integrated_positive_defect": "38/3",
+        "resolvent_endpoint_drop": "56/3",
+        "viscous_integral": "6",
+        "x_end": "2",
+        "x_initial": "4"
+      }
+    }
+  ],
+  "owner": "existing LawSpaceAPI -> FunctionalEstimateCalculus; C119 full signed Q; C122 Z concentration",
+  "previous_C122_digest": "64922a68c2cb13ad5c331fb3ba47b10d87eab5d96e7a84e7a898d3427351b128",
+  "proof_caveats": [
+    "global analytic future resolvent exists for fixed N, constants may depend on N",
+    "finite analytic excursion endpoints exist for fixed N",
+    "full Q not the restricted G.17 current I",
+    "numerical or coefficient identity cannot furnish N-uniform L1 estimate"
+  ],
+  "schema": "atlas-c123-signed-active-excursion-bridge/v1",
+  "status": "EXACT_FINITE_N_SIGNED_EXCURSION_IDENTITY__N_UNIFORM_BUDGET_OPEN",
+  "true_C103_phase_controls": [
+    {
+      "N_squared": 8,
+      "active_high_enstrophy_sample_count": 9,
+      "enstrophy_threshold": "2",
+      "field": "C48_PHASE_SIGNED",
+      "integrator_success": true,
+      "quadrature_active_high_defect": 0.004083778409023531,
+      "quadrature_is_not_interval_certified": true,
+      "quadrature_signed_Q": 0.01140469933157219,
+      "quadrature_viscous_nuY": 0.007320920922548659,
+      "samples": 9,
+      "time_horizon": "1/20"
+    },
+    {
+      "N_squared": 8,
+      "active_high_enstrophy_sample_count": 0,
+      "enstrophy_threshold": "2",
+      "field": "C48_PHASE_REVERSED",
+      "integrator_success": true,
+      "quadrature_active_high_defect": 0.0,
+      "quadrature_is_not_interval_certified": true,
+      "quadrature_signed_Q": -0.009178963817919994,
+      "quadrature_viscous_nuY": 0.007207533673355699,
+      "samples": 9,
+      "time_horizon": "1/20"
+    }
+  ]
+}

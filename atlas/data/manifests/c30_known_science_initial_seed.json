@@ -1,0 +1,43 @@
+{
+  "claim_boundary": {
+    "four_domains_only": "INITIAL_SEED_NOT_WORLD_SCIENCE_COMPLETE",
+    "known_reference_formula_import": "IMPLEMENTED",
+    "new_law": "NOT_CLAIMED",
+    "scientific_truth_by_import": "NOT_CLAIMED"
+  },
+  "declared_records": {
+    "known_laws": 4
+  },
+  "edition": "2026-10-30",
+  "location": "data/source_snapshots/c30_known_science_initial_seed.json",
+  "processed_records": {
+    "known_laws": 4
+  },
+  "record_level_bibliography": "SOURCE_URL_PINNED_PER_RECORD",
+  "sha256": "becb91e7d22b975253460bb913d385aba68415408104f6febc3be22a4d5666fb",
+  "source_families": [
+    {
+      "id": "C30-BIO-IUPAC-MM",
+      "role": "established reference, not experimental proof",
+      "url": "https://goldbook.iupac.org/terms/view/11546"
+    },
+    {
+      "id": "C30-EARTH-NASA-FLUX",
+      "role": "established reference, not experimental proof",
+      "url": "https://science.nasa.gov/ems/13_radiationbudget/"
+    },
+    {
+      "id": "C30-QINFO-IBM-UNITARY",
+      "role": "established reference, not experimental proof",
+      "url": "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/introduction"
+    },
+    {
+      "id": "C30-PHARMA-NIH-FIRST-ORDER",
+      "role": "established reference, not experimental proof",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK499866/"
+    }
+  ],
+  "source_id": "C30_KNOWN_SCIENCE_INITIAL_SEED",
+  "source_type": "CURATED_OFFICIAL_STANDARD_AND_EDUCATIONAL_REFERENCES",
+  "title": "C30 — 4 общеизвестные опорные связи для четырёх ранее пустых предметных областей Atlas"
+}

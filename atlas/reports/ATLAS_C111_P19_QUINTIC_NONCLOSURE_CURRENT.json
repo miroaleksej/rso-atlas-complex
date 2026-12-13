@@ -1,0 +1,581 @@
+{
+  "aggregate": {
+    "exact_symbolic_cutoffs": 2,
+    "fifth_jet_nonclosure_exact": true,
+    "global_G17_apriori_bound_proved": false,
+    "max_first_t_ratio_error": 2.7390838296115216e-06,
+    "native_trajectories": 4
+  },
+  "candidate_frontier_additions": [
+    {
+      "candidate_id": "ATLAS-C111-P19-QUINTIC-MISSING-STATE-NONCLOSURE-OPEN",
+      "digest": "4b69586e7799fd37cbfc04a0ca19f4ac4280dc0bfe5a700e43197d828f66b028",
+      "independent_world_attested": false,
+      "kind": "EXACT_QUINTIC_NONMARKOVIAN_REPRESENTATION_GAP",
+      "mathematical_content": "The initial C_sigma,R_sigma,Y_high cannot determine Rdot_sigma for all states; a fifth-order Lie axis is necessary for the chosen autonomous closure, but a full PDE a-priori bound is not obtained",
+      "negative_result": "Exact sign-reversed finite-Galerkin counterexample to autonomous closure on C_sigma,R_sigma,Y_high; no claim that all phase-dependent methods fail",
+      "next_obligation": "Derive or refute an N-independent signed time budget for the retained fifth-order and higher born-mode feedback, using original two-rate heat normal form and viscous dissipation, without assuming global critical smoothness",
+      "provenance": "EXISTING_C58_C69_EXACT_FOURIER_AND_C103_GALERKIN_SIGN_REVERSAL",
+      "scientific_law_proved": false,
+      "status": "OPEN_SIGNED_QUINTIC_DYNAMICAL_BUDGET_AND_HIGHER_LIE_JETS"
+    }
+  ],
+  "checks": {
+    "C69_preexisting_two_rate_normal_form_preserved_not_recomputed": true,
+    "all_initial_thermal_rate_C_sigma_exact_zero": true,
+    "exact_symbolic_P5_nonzero_in_both_cutoffs": true,
+    "original_C103_native_galerkin_trajectories": true,
+    "original_C58_exact_cubic_quartic_quintic_carrier": true,
+    "same_initial_C_R_Y_but_different_future_I": true,
+    "signed_nonclosure_not_a_PDE_global_proof": true
+  },
+  "claim_boundary": {
+    "finite_Galerkin_nonclosure_theorem_proved": true,
+    "independent_world_attestation": false,
+    "numerical_future_not_certified_interval": true,
+    "signed_future_difference_local_in_time_exact_asymptotic": true,
+    "this_is_not_a_blinded_OS_experiment": true,
+    "unforced_3d_NSE_global_regularity_proved": false,
+    "world_first_mathematical_priority_not_established": true
+  },
+  "digest": "7bbfc37540299c94444e104392f80b618b970e530d7e6770d46d016c9b713983",
+  "existing_two_rate_normal_form": {
+    "no_standalone_new_normal_form_invented": true,
+    "original_exact_operator": "signed_quartet_audit.second_heat_normal_form",
+    "proof_location": "existing unified book heat normal form; its separate T5 is not the present Lie jet P5",
+    "replayed_in_C111_default": false,
+    "source": "SIGNED_PHASE_COHERENCE_EVOLUTION with quartet_audit=True"
+  },
+  "frozen_protocol": {
+    "amplitude_signs": [
+      1,
+      -1
+    ],
+    "cutoffs_squared": [
+      8,
+      12
+    ],
+    "experiment": "same reduced initial C_sigma,R_sigma,Y_high but different future I",
+    "falsification": "R4/P5 symbolic coefficients differ from native Lie values; initial reduced states differ; O(t^2) sign separation absent",
+    "high_frequency_radius": "1/2",
+    "low_mediator_radius": "11/10",
+    "native_exact_kind": "SIGNED_PHASE_COHERENCE_EVOLUTION",
+    "native_time_kind": "REAL_GALERKIN_SIGNED_SOURCE_TRAJECTORY",
+    "no_new_nonlinear_solver": true,
+    "parent": "ATLAS-C110-P19-QUINTIC-BIRTH-DYNAMIC-COMPENSATION-OPEN",
+    "posthoc_numerical_validation_not_blind": true,
+    "preserve_F22_C54_C110_findings": true,
+    "seed_typed_fourier_modes": [
+      {
+        "cos": [
+          "1",
+          "0",
+          "0"
+        ],
+        "k": [
+          0,
+          0,
+          1
+        ],
+        "sin": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "cos": [
+          "0",
+          "1",
+          "0"
+        ],
+        "k": [
+          1,
+          0,
+          0
+        ],
+        "sin": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "cos": [
+          "0",
+          "0",
+          "1"
+        ],
+        "k": [
+          0,
+          1,
+          0
+        ],
+        "sin": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "cos": [
+          "0",
+          "0",
+          "0"
+        ],
+        "k": [
+          1,
+          1,
+          0
+        ],
+        "sin": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      {
+        "cos": [
+          "0",
+          "2/5",
+          "0"
+        ],
+        "k": [
+          1,
+          0,
+          1
+        ],
+        "sin": [
+          "0",
+          "1/5",
+          "0"
+        ]
+      }
+    ],
+    "stage": "C111",
+    "time_horizon": "1/25",
+    "time_samples": 9,
+    "viscosity": "1/1000"
+  },
+  "frozen_protocol_digest": "712e9ffa3c830c081e7f59fb416c401869a84f6c7e4dffb244e62fd8ca8e570e",
+  "mathematics": {
+    "Lie_system": "Cdot_sigma=-nu sigma C_sigma+R_sigma; Rdot_sigma=V4_sigma+P5_sigma",
+    "analytic_G17_uniform_N_budget": "OPEN: nonclosure does not imply or refute an N-uniform signed time-integrated source estimate",
+    "exact_P5": "-41*sqrt(2)/225 - sqrt(3)/20 - sqrt(5)/60 + 16/225 + 8*sqrt(6)/45",
+    "exact_R4": "-11/60 - sqrt(2)/15 + sqrt(6)/15 + 11*sqrt(3)/60",
+    "fifth_jet_sign_certificate": "1",
+    "future_flux_separation": "I(t;u0)-I(t;-u0)=P5(u0)*t^2+O(t^3) for the given witness, because C_sigma(0)=0 and both R_sigma(0) coincide.",
+    "nonclosure_theorem": "There is no deterministic autonomous exact vector field F(Z) giving Zdot for ALL smooth solenoidal finite Galerkin states, since Z(u0)=Z(-u0), but Rdot differs by 2P5 != 0.",
+    "parities": "C(-u)=-C(u), R(-u)=R(u), Y(-u)=Y(u), V4(-u)=V4(u), P5(-u)=-P5(u)",
+    "prior_C69_heat_normal_form_reused": "exact quartic groupings by Fourier quartet and both heat rates (sigma,tau), with original quintic correction T5",
+    "reduced_state": "Z=(C_sigma,R_sigma,Y_high) for all retained thermal rates sigma"
+  },
+  "native_initial_sign_controls": [
+    {
+      "C_sigma_at_zero": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "R_sigma_at_zero": [
+        0.13420931472096084,
+        0.0,
+        0.06901841202733887,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Rdot_quintic_at_zero": [
+        -0.03253559144750563,
+        0.0027614237491539674,
+        0.20309496869448496,
+        -0.04831632475943926,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Rdot_viscous_at_zero": [
+        -0.0008052558883257651,
+        0.0,
+        -0.0005521472962187108,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Y_high_at_zero": 3.1970562748477143,
+      "born_modes": 20,
+      "cutoff_squared": 8,
+      "native_digest": "7a970a2433f22bf21ffc18cf4298a77e60c39c137c5f284ce9705fed47cfc69a",
+      "sign": 1,
+      "signed_flux_time_series": [
+        0.0,
+        0.0010176598161847602,
+        0.0020383394426204443,
+        0.0030620057292260606,
+        0.0040886264577120555,
+        0.005118170368891743,
+        0.006150607188807189,
+        0.007185907653650955,
+        0.008224043533465803
+      ]
+    },
+    {
+      "C_sigma_at_zero": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "R_sigma_at_zero": [
+        0.13420931472096084,
+        0.0,
+        0.06901841202733887,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Rdot_quintic_at_zero": [
+        0.03253559144750563,
+        -0.0027614237491539674,
+        -0.20309496869448496,
+        0.04831632475943926,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Rdot_viscous_at_zero": [
+        -0.0008052558883257651,
+        0.0,
+        -0.0005521472962187108,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Y_high_at_zero": 3.1970562748477143,
+      "born_modes": 20,
+      "cutoff_squared": 8,
+      "native_digest": "2a2250cb48ee6e15cc31df01b83d063d6191b409da58f469023216b79bb8b3f5",
+      "sign": -1,
+      "signed_flux_time_series": [
+        0.0,
+        0.0010145347727559385,
+        0.00202583896597264,
+        0.0030338776784248037,
+        0.004038615214905462,
+        0.005040015119408844,
+        0.006038040209336551,
+        0.007032652610699583,
+        0.008023813794288103
+      ]
+    },
+    {
+      "C_sigma_at_zero": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "R_sigma_at_zero": [
+        0.13420931472096084,
+        0.0,
+        0.06901841202733887,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Rdot_quintic_at_zero": [
+        -0.03253559144750563,
+        0.0027614237491539674,
+        0.20309496869448496,
+        -0.04831632475943926,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Rdot_viscous_at_zero": [
+        -0.0008052558883257651,
+        0.0,
+        -0.0005521472962187108,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Y_high_at_zero": 3.1970562748477143,
+      "born_modes": 20,
+      "cutoff_squared": 12,
+      "native_digest": "6b95e2088789820cc998877b4e81b2f561c7c9e8cbdf3be7ef9459ca5f7a94fe",
+      "sign": 1,
+      "signed_flux_time_series": [
+        0.0,
+        0.0010176648805716568,
+        0.002038380038198314,
+        0.003062142996943355,
+        0.004088952410429089,
+        0.005118808057614935,
+        0.0061517108371160955,
+        0.00718766276006705,
+        0.008226666941535144
+      ]
+    },
+    {
+      "C_sigma_at_zero": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "R_sigma_at_zero": [
+        0.13420931472096084,
+        0.0,
+        0.06901841202733887,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Rdot_quintic_at_zero": [
+        0.03253559144750563,
+        -0.0027614237491539674,
+        -0.20309496869448496,
+        0.04831632475943926,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Rdot_viscous_at_zero": [
+        -0.0008052558883257651,
+        0.0,
+        -0.0005521472962187108,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Y_high_at_zero": 3.1970562748477143,
+      "born_modes": 20,
+      "cutoff_squared": 12,
+      "native_digest": "b90558ddc17862f0086caedb120e83a7b9b5c883f8cd45198665823ca53bf439",
+      "sign": -1,
+      "signed_flux_time_series": [
+        0.0,
+        0.001014539814837933,
+        0.002025879204734985,
+        0.003034013140241367,
+        0.004038935462098168,
+        0.005040638884773989,
+        0.006039115001456892,
+        0.007034354290494891,
+        0.008026346123277727
+      ]
+    }
+  ],
+  "native_trajectory_pairs": [
+    {
+      "P5_exact_positive": 0.12500447623669397,
+      "P5_exact_vs_native_negative_residual": 5.551115123125783e-17,
+      "P5_exact_vs_native_positive_residual": 5.551115123125783e-17,
+      "R4_exact_vs_native_residual": 0.0,
+      "cutoff_squared": 8,
+      "first_nonzero_t_ratio_over_t_squared": 0.12500173715286436,
+      "first_t_ratio_vs_exact_P5_error": 2.7390838296115216e-06,
+      "initial_Rdot_quintic_sign_gap": 0.25000895247338806,
+      "last_t_ratio_over_t_squared": 0.12514358698606226,
+      "nonidentifiability_of_autonomous_reduced_state_supported": true,
+      "reduced_state_initial_C_zero_max": 0.0,
+      "reduced_state_initial_R_difference_max": 0.0,
+      "reduced_state_initial_Y_difference": 0.0,
+      "signed_I_future_difference": [
+        0.0,
+        3.1250434288216094e-06,
+        1.2500476647804484e-05,
+        2.8128050801256958e-05,
+        5.001124280659339e-05,
+        7.815524948289864e-05,
+        0.00011256697947063798,
+        0.00015325504295137134,
+        0.00020022973917769964
+      ],
+      "time_samples": [
+        0.0,
+        0.005,
+        0.01,
+        0.015,
+        0.02,
+        0.025,
+        0.03,
+        0.035,
+        0.04
+      ]
+    },
+    {
+      "P5_exact_positive": 0.12500447623669397,
+      "P5_exact_vs_native_negative_residual": 5.551115123125783e-17,
+      "P5_exact_vs_native_positive_residual": 5.551115123125783e-17,
+      "R4_exact_vs_native_residual": 0.0,
+      "cutoff_squared": 12,
+      "first_nonzero_t_ratio_over_t_squared": 0.12500262934894701,
+      "first_t_ratio_vs_exact_P5_error": 1.8468877469590694e-06,
+      "initial_Rdot_quintic_sign_gap": 0.25000895247338806,
+      "last_t_ratio_over_t_squared": 0.12520051141088565,
+      "nonidentifiability_of_autonomous_reduced_state_supported": true,
+      "reduced_state_initial_C_zero_max": 0.0,
+      "reduced_state_initial_R_difference_max": 0.0,
+      "reduced_state_initial_Y_difference": 0.0,
+      "signed_I_future_difference": [
+        0.0,
+        3.1250657337236754e-06,
+        1.2500833463329093e-05,
+        2.8129856701987997e-05,
+        5.0016948330920685e-05,
+        7.816917284094588e-05,
+        0.00011259583565920335,
+        0.00015330846957215937,
+        0.00020032081825741704
+      ],
+      "time_samples": [
+        0.0,
+        0.005,
+        0.01,
+        0.015,
+        0.02,
+        0.025,
+        0.03,
+        0.035,
+        0.04
+      ]
+    }
+  ],
+  "owner": "LawSpaceAPI -> existing C58/C69 exact Fourier and C103 real Galerkin owner",
+  "parent_report": "reports/ATLAS_C110_P19_QUINTIC_PARITY_CURRENT.json",
+  "schema": "atlas-c111-exact-quintic-hidden-state-nonclosure/v1",
+  "status": "PASS_EXACT_QUINTIC_NONCLOSURE_AND_NATIVE_SIGN_REVERSAL",
+  "symbolic_carriers": [
+    {
+      "P5_exact": "-41*sqrt(2)/225 - sqrt(3)/20 - sqrt(5)/60 + 16/225 + 8*sqrt(6)/45",
+      "P5_positive_symbolic": true,
+      "R4_exact": "-11/60 - sqrt(2)/15 + sqrt(6)/15 + 11*sqrt(3)/60",
+      "carrier_digest": "ebad50326b57937f7690a3bd2611e0a6ef74c55d5ae9b1e4688b2e71c6456840",
+      "cutoff_squared": 8,
+      "first_born_fourier_modes": 20,
+      "initial_all_C_sigma_zero_exact": true,
+      "restricted_C_sigma_initial_from_numerical_carrier": "checked against native array",
+      "restricted_I_initial_exact": "0",
+      "signed_quintic_jet": {
+        "born_modes_included_in_Bprime": true,
+        "claim_scope": "exact at the finite Galerkin initial state, no N-uniform PDE budget",
+        "initial_all_C_sigma_zero_exact": true,
+        "initial_cubic_rate_exact": {},
+        "no_parallel_solver": true,
+        "operator": "L_B R4 with B=P_N P(u cross curl(u))",
+        "quartic_even_quintic_odd_amplitude_parity": true,
+        "quintic_nonlinear_lie_exact": "-41*sqrt(2)/225 - sqrt(3)/20 - sqrt(5)/60 + 16/225 + 8*sqrt(6)/45",
+        "quintic_nonzero_exact": true
+      }
+    },
+    {
+      "P5_exact": "-41*sqrt(2)/225 - sqrt(3)/20 - sqrt(5)/60 + 16/225 + 8*sqrt(6)/45",
+      "P5_positive_symbolic": true,
+      "R4_exact": "-11/60 - sqrt(2)/15 + sqrt(6)/15 + 11*sqrt(3)/60",
+      "carrier_digest": "da0d86de2bc1ba3b00f624c2cd2b63f14c023bcc3d63d87c38187e9c60793cdf",
+      "cutoff_squared": 12,
+      "first_born_fourier_modes": 20,
+      "initial_all_C_sigma_zero_exact": true,
+      "restricted_C_sigma_initial_from_numerical_carrier": "checked against native array",
+      "restricted_I_initial_exact": "0",
+      "signed_quintic_jet": {
+        "born_modes_included_in_Bprime": true,
+        "claim_scope": "exact at the finite Galerkin initial state, no N-uniform PDE budget",
+        "initial_all_C_sigma_zero_exact": true,
+        "initial_cubic_rate_exact": {},
+        "no_parallel_solver": true,
+        "operator": "L_B R4 with B=P_N P(u cross curl(u))",
+        "quartic_even_quintic_odd_amplitude_parity": true,
+        "quintic_nonlinear_lie_exact": "-41*sqrt(2)/225 - sqrt(3)/20 - sqrt(5)/60 + 16/225 + 8*sqrt(6)/45",
+        "quintic_nonzero_exact": true
+      }
+    }
+  ]
+}

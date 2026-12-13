@@ -1,0 +1,87 @@
+{
+  "analysis_version": "F13-RESEARCH-BODY-1",
+  "archived_source_sha256": "0bdc412e36429f3df93afecc99ce0d51bc2266de5a0dc8724387b29c42496ef9",
+  "candidate_theory": {
+    "coupling_count": 1,
+    "formal_semantics_digest": "9337af80ecd1260bd04d09022bd0d8bccdc638c1395ebc86c1aa9d2218c402d9",
+    "name": "observational finite-delay state-response model",
+    "question": "Does measured wing response contain predictive memory beyond instantaneous controls?",
+    "representational_space": "named sensor/control axes and delayed states",
+    "selected_state_order": 4,
+    "semantic_operator_digest": "932384dd99391500ae6e2d5faeb29f9c6a884c690c8e609d47ffeecc036a61fa",
+    "universal_physical_law_claim": false
+  },
+  "chronological_holdout_rows": 300,
+  "chronological_train_rows": 700,
+  "cold_restore": {
+    "evidence_count": 0,
+    "knowledge_snapshot_digest": "ce81fca417fe3d7b5e16488d7c69fb5c793f774fcb74470d882d02b93593768f",
+    "neural_junctions": 0,
+    "neural_nodes": 0,
+    "neural_training_replayed": false,
+    "operator_count": 1,
+    "restored_state_digest": "f162a3a678b60e9811dcface12ff2e58a11dce2f8bcdb66d0d75243dcb344a38",
+    "schema": "atlas-genesis-semantic-restoration/v1"
+  },
+  "data_status": "EXISTING_ARCHIVED_PUBLISHED_FIGURE_DIGITIZATION",
+  "digest": "1a17a49e67336bfc680215e1dd31aaa276d46165b89854526100b280642ca716",
+  "failure_mode": "digitized phase/alignment and regime shift may spoil causal identification",
+  "frozen_transfer_outcome": {
+    "digest": "93f498f5501243b9c9f92ea041452ef6006c9def142f782852f5404286eac686",
+    "episode_id": "DLR-OLAF-9HZ-DIGITIZED-BLIND-FUTURE",
+    "freeze_digest": "4d079eb73ced74202df69a0e86759b50d5fc80b46e5666ec9c052b45b94b950d",
+    "independent_WORLD_attestation": false,
+    "outcome": "POSITIVE",
+    "relative_gain": 0.9239746782303452,
+    "schema": "atlas-genesis-semantic-transfer-observation/v1",
+    "scientific_law_promotion": false,
+    "source_affine_ablation_mse": 150.4502254727413,
+    "source_digest": "932384dd99391500ae6e2d5faeb29f9c6a884c690c8e609d47ffeecc036a61fa",
+    "source_operator_id": "ffb1e1da39ec46d5a3d81fe97c431251f84849a7553304041efadacbc35cec2e",
+    "source_semantics_mse": 11.438026801882286,
+    "target_sha256": "e7d3f37e2b88c5eebeae233b8fdf316392b265b91fdd1f5a2236af1df9d9ae16"
+  },
+  "heldout_mse": {
+    "atlas_state_rule": 11.438026801882286,
+    "memoryless_affine": 150.4502254727413,
+    "one_frequency_9hz_harmonic": 20.16325058787814,
+    "train_mean_constant": 170.7873824827714
+  },
+  "known_periodic_harmonic_control_included": true,
+  "measured_photonics_ingested": false,
+  "new_law_claim": false,
+  "photonics_material_information_cross_domain_equivalence_proven": false,
+  "pre_reveal": {
+    "future_input_sha256": "3a3ba77b42f1c8994ac5d4ec4c4d3e8cca0f34b44f326cbd6e3f9457cbb377b0",
+    "harmonic_baseline_pred_sha256": "50f40302553c05b3ad691f5e369c02348499c082b740b7b02828455d8a654cdf",
+    "measurement_targets_accessed_before_freeze": false,
+    "semantic_snapshot_digest": "ce81fca417fe3d7b5e16488d7c69fb5c793f774fcb74470d882d02b93593768f",
+    "theory_digest": "932384dd99391500ae6e2d5faeb29f9c6a884c690c8e609d47ffeecc036a61fa",
+    "training_observations_sha256": "c81e3dbd58b10bb627627ba15fe48cfcd53ef710abee0bf8807908d4d3b906d7",
+    "transfer_prediction_digest": "4d079eb73ced74202df69a0e86759b50d5fc80b46e5666ec9c052b45b94b950d"
+  },
+  "relative_gain_vs_affine": 0.9239746782303452,
+  "replay_not_new_independent_world_attestation": true,
+  "same_experiment_holdout": true,
+  "schema": "atlas-real-observational-dynamic-theory/v1",
+  "source_dataset_id": "DLR-OLAF-IFASD-2024-107-DIGITIZED",
+  "source_is_author_raw_daq": false,
+  "source_reference": {
+    "authors": "Stalla et al.",
+    "canonical_url": "https://elib.dlr.de/205523/1/IFASD-2024-107_Stalla.pdf",
+    "claim_boundary": "Derived numeric traces/markers from vector figures; not the authors' raw DAQ files.",
+    "digitized_figures": [
+      12,
+      16,
+      22,
+      23
+    ],
+    "extraction_method": "DIRECT_PDF_VECTOR_GEOMETRY_NO_OCR",
+    "source_pdf_sha256": "1b7127c4390fbd7529de3cab35c177ac632f0c52f0ebaed4138bf01865062eed",
+    "title": "Wind Tunnel Testing Active Gust Load Alleviation of a Flexible Wing",
+    "venue": "IFASD 2024"
+  },
+  "time_s_per_step": 0.001,
+  "unseen_independent_device": false,
+  "world_attested": false
+}

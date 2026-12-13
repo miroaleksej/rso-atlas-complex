@@ -1,0 +1,1111 @@
+{
+  "cross_discipline_analogy_not_external_validation": true,
+  "digest": "84c0102528f4db05257491e310f1551b44325337f01a7be9b649a9be4aaafd52",
+  "full_neural_reset_and_independent_process": true,
+  "negative_transfers": 2,
+  "new_math_primitive_discovered": false,
+  "new_physical_law_discovered": false,
+  "positive_transfers": 4,
+  "real_photonic_measurements_ingested": false,
+  "rows": [
+    {
+      "domain_label": "linear-photonics-analogue",
+      "dynamic_mse": 2.2635840434305837e-16,
+      "family": "linear",
+      "freeze_digest": "dfd02594da966c478fc4ebb23f55fe231ece46305f3b6392c09f6b0bc9cae97a",
+      "kind": "positive",
+      "memoryless_mse": 0.02991078870238855,
+      "neural_junctions_after_reset": 0,
+      "neural_nodes_after_reset": 0,
+      "observations_visible_before_freeze": false,
+      "outcome": "POSITIVE",
+      "relative_gain": 0.9999999999999925
+    },
+    {
+      "domain_label": "linear-materials-analogue",
+      "dynamic_mse": 2.482333487094124e-16,
+      "family": "linear",
+      "freeze_digest": "1bd9beadd3207b8427504b799f2b1cf246bbe9f6fac99fbe2416ae0045244eaf",
+      "kind": "positive",
+      "memoryless_mse": 0.031121228801340283,
+      "neural_junctions_after_reset": 0,
+      "neural_nodes_after_reset": 0,
+      "observations_visible_before_freeze": false,
+      "outcome": "POSITIVE",
+      "relative_gain": 0.999999999999992
+    },
+    {
+      "domain_label": "linear-information-analogue",
+      "dynamic_mse": 0.12476300520663255,
+      "family": "linear",
+      "freeze_digest": "01d6e595122455dfa7aa687d26363a2a592be373f785913e414d20e638090d08",
+      "kind": "negative",
+      "memoryless_mse": 0.082712741141168,
+      "neural_junctions_after_reset": 0,
+      "neural_nodes_after_reset": 0,
+      "observations_visible_before_freeze": false,
+      "outcome": "NEGATIVE",
+      "relative_gain": -0.5083891971818014
+    },
+    {
+      "domain_label": "coupled-photonics-analogue",
+      "dynamic_mse": 1.528888116277133e-16,
+      "family": "coupled",
+      "freeze_digest": "8e736c4566100fb35bcfc8e66f5a42e795cb4d2c77e3185ad5da298cc98912fb",
+      "kind": "positive",
+      "memoryless_mse": 0.022800822165449063,
+      "neural_junctions_after_reset": 0,
+      "neural_nodes_after_reset": 0,
+      "observations_visible_before_freeze": false,
+      "outcome": "POSITIVE",
+      "relative_gain": 0.9999999999999933
+    },
+    {
+      "domain_label": "coupled-materials-analogue",
+      "dynamic_mse": 1.3808549165999275e-16,
+      "family": "coupled",
+      "freeze_digest": "76d4ef00721ebe447f19f20b18d378f1b363e60296f4a6fadbd4bdfa87ce9832",
+      "kind": "positive",
+      "memoryless_mse": 0.022216896118024146,
+      "neural_junctions_after_reset": 0,
+      "neural_nodes_after_reset": 0,
+      "observations_visible_before_freeze": false,
+      "outcome": "POSITIVE",
+      "relative_gain": 0.9999999999999938
+    },
+    {
+      "domain_label": "coupled-information-analogue",
+      "dynamic_mse": 0.09888478222119974,
+      "family": "coupled",
+      "freeze_digest": "9f72af6ddd45d647e78118223ecc6a4555117c741a7932443d8f66440cc15d0a",
+      "kind": "negative",
+      "memoryless_mse": 0.0852192007694035,
+      "neural_junctions_after_reset": 0,
+      "neural_nodes_after_reset": 0,
+      "observations_visible_before_freeze": false,
+      "outcome": "NEGATIVE",
+      "relative_gain": -0.16035801003079395
+    }
+  ],
+  "schema": "atlas-universal-dynamic-law-birth-experiment/v1",
+  "sources": [
+    {
+      "born_state_input_couplings": [],
+      "development_forward_scores": [
+        {
+          "coupling_budget": 0,
+          "folds": [
+            {
+              "gain": 0.99999999999996,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 1.214420678917049e-15,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999769,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 7.012347981164137e-16,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999862,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 5.294429894673738e-16,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 1,
+          "score": 0.9979999999999744
+        },
+        {
+          "coupling_budget": 1,
+          "folds": [
+            {
+              "gain": 0.9999999999999601,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 1.2124928758354303e-15,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.999999999999977,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 6.982989873859968e-16,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999865,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 5.229668118906381e-16,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 1,
+          "score": 0.9909999999999746
+        },
+        {
+          "coupling_budget": 2,
+          "folds": [
+            {
+              "gain": 0.9999999999999611,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 1.1784708217495016e-15,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999768,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 7.05995258085768e-16,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999865,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 5.196296680767026e-16,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 1,
+          "score": 0.9839999999999748
+        },
+        {
+          "coupling_budget": 0,
+          "folds": [
+            {
+              "gain": 0.9999999999999949,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 1.5486904585160987e-16,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999973,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 7.911394214242153e-17,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999983,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 6.19471031229893e-17,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 5,
+          "score": 0.9899999999999969
+        },
+        {
+          "coupling_budget": 1,
+          "folds": [
+            {
+              "gain": 0.9999999999999949,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 1.5731391107112574e-16,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999973,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 7.879968909394614e-17,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999983,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 6.222818393074659e-17,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 5,
+          "score": 0.9829999999999969
+        },
+        {
+          "coupling_budget": 2,
+          "folds": [
+            {
+              "gain": 0.9999999999999949,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 1.5713366758346462e-16,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999973,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 7.881134092524527e-17,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999983,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 6.463971553498164e-17,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 5,
+          "score": 0.9759999999999969
+        },
+        {
+          "coupling_budget": 0,
+          "folds": [
+            {
+              "gain": 0.999999999999991,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 2.7512166304269505e-16,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999952,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 1.474194112708151e-16,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999974,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 1.0012801002680736e-16,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 2,
+          "score": 0.9959999999999946
+        },
+        {
+          "coupling_budget": 1,
+          "folds": [
+            {
+              "gain": 0.9999999999999913,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 2.638821926947442e-16,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999952,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 1.4701498879531723e-16,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999974,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 1.0032943520105754e-16,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 2,
+          "score": 0.9889999999999947
+        },
+        {
+          "coupling_budget": 2,
+          "folds": [
+            {
+              "gain": 0.9999999999999913,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 2.6352232331464686e-16,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999952,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 1.46882846014898e-16,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999974,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 1.0058079699350667e-16,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 2,
+          "score": 0.9819999999999947
+        },
+        {
+          "coupling_budget": 0,
+          "folds": [
+            {
+              "gain": 0.999999999999995,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 1.5260790930354815e-16,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999973,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 8.089047435374287e-17,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999983,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 5.981730630000883e-17,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 4,
+          "score": 0.9919999999999969
+        },
+        {
+          "coupling_budget": 1,
+          "folds": [
+            {
+              "gain": 0.9999999999999951,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 1.475043824483368e-16,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999973,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 8.07870756544881e-17,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999983,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 5.950531341999971e-17,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 4,
+          "score": 0.9849999999999969
+        },
+        {
+          "coupling_budget": 2,
+          "folds": [
+            {
+              "gain": 0.9999999999999951,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 1.4760314174520344e-16,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999972,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 8.244026040671816e-17,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999983,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 5.997359343756223e-17,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 4,
+          "score": 0.9779999999999969
+        },
+        {
+          "coupling_budget": 0,
+          "folds": [
+            {
+              "gain": 0.9999999999999944,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 1.692118937242863e-16,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.999999999999997,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 8.958572062681207e-17,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999983,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 6.365630184646182e-17,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 3,
+          "score": 0.9939999999999966
+        },
+        {
+          "coupling_budget": 1,
+          "folds": [
+            {
+              "gain": 0.9999999999999947,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 1.6465549438763215e-16,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.999999999999997,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 8.949086446451279e-17,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999983,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 6.323681781735504e-17,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 3,
+          "score": 0.9869999999999965
+        },
+        {
+          "coupling_budget": 2,
+          "folds": [
+            {
+              "gain": 0.9999999999999947,
+              "memoryless_mse": 0.030396765541788093,
+              "recursive_mse": 1.6455667075205834e-16,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.999999999999997,
+              "memoryless_mse": 0.030314908883818284,
+              "recursive_mse": 8.943072923859853e-17,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999983,
+              "memoryless_mse": 0.03831188396826496,
+              "recursive_mse": 6.416675881742999e-17,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 3,
+          "score": 0.9799999999999965
+        }
+      ],
+      "family": "linear",
+      "inferred_state_order": 1,
+      "scientific_claim": "SYNTHETIC_MECHANISM_ONLY",
+      "snapshot_digest": "0b3711d245fd4c71accd42f4909157ba3c3a1e285ca05da42710f45a39e7a7f5",
+      "source_digest": "57b5a77288fb716886e7c7b375eb7690fc66c57f826f91a34e8460e9b8e57fe1",
+      "typed_transition": {
+        "authority": "PHI-MATHEMATICAL-INVENTION-KERNEL/1.6.0",
+        "axis_ids": [
+          "drive",
+          "environment",
+          "field"
+        ],
+        "axis_units": [
+          "1",
+          "1",
+          "1"
+        ],
+        "carrier": "FINITE_DELAY_STATE_OVER_REAL_COORDINATES",
+        "causal_no_future_target": true,
+        "coupling_edges": [],
+        "digest": "863d1cb700a8bdcf48d4805ad28d33ef5af149d91c99f88990da179551eb1318",
+        "formal_semantics": "r[t]=c[0]+sum_i c[i+1]*z[t,i]+sum_{j=1}^p phi[j]*r[t-j]+sum_{j=1}^p sum_i theta[j,i]*z[t-j,i]+sum_{(j,i) in C} gamma[j,i]*r[t-j]*z[t,i]; z=(u-center_u)/scale_u; y=center_y+scale_y*r; state_shift=(r_history,u_history)",
+        "global_mathematical_novelty_claim": false,
+        "independent_world_attestation": false,
+        "input_arity": 3,
+        "known_finite_delay_mathematics": true,
+        "output_unit": "1",
+        "schema": "phi-mathematical-invention-observed-dynamic-transition/v1",
+        "state_dimension": 4,
+        "state_order": 1,
+        "time_step": 1.0,
+        "transition_digest": "aa2dc981a67b28a7f31523d2adfbd6548cbdce74e281d4e5033008eca731b97a"
+      }
+    },
+    {
+      "born_state_input_couplings": [
+        [
+          1,
+          0
+        ]
+      ],
+      "development_forward_scores": [
+        {
+          "coupling_budget": 0,
+          "folds": [
+            {
+              "gain": 0.9659999926540995,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 0.0003829929768015619,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.8960114306805854,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 0.0031216949861057703,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9205108590552177,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 0.0026018646986199216,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 1,
+          "score": 0.925507427463301
+        },
+        {
+          "coupling_budget": 1,
+          "folds": [
+            {
+              "gain": 0.9999999999999866,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 1.5153464906479117e-16,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999815,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 5.560482933780436e-16,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999869,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 4.28071073269561e-16,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 1,
+          "score": 0.9909999999999849
+        },
+        {
+          "coupling_budget": 2,
+          "folds": [
+            {
+              "gain": 0.9999999999999858,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 1.5969004481784586e-16,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999754,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 7.399967797103006e-16,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999999871,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 4.259558483781287e-16,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 1,
+          "score": 0.9839999999999828
+        },
+        {
+          "coupling_budget": 0,
+          "folds": [
+            {
+              "gain": 0.9636268326363855,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 0.0004097254304261734,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.8931850448712659,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 0.0032065419502240295,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9176706345529813,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 0.002694831860935306,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 5,
+          "score": 0.914827504020211
+        },
+        {
+          "coupling_budget": 1,
+          "folds": [
+            {
+              "gain": 0.9999999999998396,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 1.808289872029414e-15,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999995971,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 1.209366281843422e-14,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999998718,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 4.197089401300247e-15,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 5,
+          "score": 0.9829999999997695
+        },
+        {
+          "coupling_budget": 2,
+          "folds": [
+            {
+              "gain": 0.9999999999998432,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 1.765620761295217e-15,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.999999999999595,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 1.2156612089220307e-14,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999998707,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 4.232503354989589e-15,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 5,
+          "score": 0.9759999999997696
+        },
+        {
+          "coupling_budget": 0,
+          "folds": [
+            {
+              "gain": 0.9669724787450593,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 0.00037203841026027784,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.8947559486182988,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 0.0031593840521698248,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9200482407638276,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 0.0026170072726494934,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 2,
+          "score": 0.9232588893757286
+        },
+        {
+          "coupling_budget": 1,
+          "folds": [
+            {
+              "gain": 0.9999999999998408,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 1.793309732871498e-15,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999996244,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 1.1275969144127423e-14,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999998711,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 4.216974593942748e-15,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 2,
+          "score": 0.9889999999997788
+        },
+        {
+          "coupling_budget": 2,
+          "folds": [
+            {
+              "gain": 0.9999999999998421,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 1.77883202191193e-15,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999996241,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 1.1286766596595849e-14,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999998702,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 4.246413912221943e-15,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 2,
+          "score": 0.9819999999997788
+        },
+        {
+          "coupling_budget": 0,
+          "folds": [
+            {
+              "gain": 0.9634674491242248,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 0.0004115208055022574,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.894843520510501,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 0.003156755179221574,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.916424479222685,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 0.0027356214269610257,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 4,
+          "score": 0.9169118162858035
+        },
+        {
+          "coupling_budget": 1,
+          "folds": [
+            {
+              "gain": 0.9999999999998389,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 1.8146778919623946e-15,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999996113,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 1.166880303146249e-14,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999998821,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 3.855842466206705e-15,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 4,
+          "score": 0.9849999999997774
+        },
+        {
+          "coupling_budget": 2,
+          "folds": [
+            {
+              "gain": 0.999999999999839,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 1.812211395259413e-15,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999996108,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 1.1685265603185262e-14,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999998818,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 3.874534377142397e-15,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 4,
+          "score": 0.9779999999997772
+        },
+        {
+          "coupling_budget": 0,
+          "folds": [
+            {
+              "gain": 0.9652453275849532,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 0.00039149389912137206,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.8941943070467931,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 0.003176244306034579,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9211563923438197,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 0.0025807348907564255,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 3,
+          "score": 0.9208653423251886
+        },
+        {
+          "coupling_budget": 1,
+          "folds": [
+            {
+              "gain": 0.999999999999839,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 1.812134955612599e-15,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999996064,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 1.1812572126158648e-14,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999998753,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 4.0802749454694734e-15,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 3,
+          "score": 0.9869999999997735
+        },
+        {
+          "coupling_budget": 2,
+          "folds": [
+            {
+              "gain": 0.9999999999998398,
+              "memoryless_mse": 0.01126449688393201,
+              "recursive_mse": 1.803480168598939e-15,
+              "train_end": 218,
+              "validation_end": 268,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999996053,
+              "memoryless_mse": 0.030019597408990926,
+              "recursive_mse": 1.1847416874784513e-14,
+              "train_end": 277,
+              "validation_end": 327,
+              "validation_target_used_for_fit": false
+            },
+            {
+              "gain": 0.9999999999998745,
+              "memoryless_mse": 0.0327323288149173,
+              "recursive_mse": 4.107012517695556e-15,
+              "train_end": 336,
+              "validation_end": 386,
+              "validation_target_used_for_fit": false
+            }
+          ],
+          "order": 3,
+          "score": 0.9799999999997732
+        }
+      ],
+      "family": "coupled",
+      "inferred_state_order": 1,
+      "scientific_claim": "SYNTHETIC_MECHANISM_ONLY",
+      "snapshot_digest": "4394d57738f2cdd4959c00727c662999671143f220b54dfdc0f79afd42787f14",
+      "source_digest": "ff22cc8f0c01a5f9ab233382d7dd4dc102b2bf71b9529d3ef3266bd554aa5adc",
+      "typed_transition": {
+        "authority": "PHI-MATHEMATICAL-INVENTION-KERNEL/1.6.0",
+        "axis_ids": [
+          "drive",
+          "environment",
+          "field"
+        ],
+        "axis_units": [
+          "1",
+          "1",
+          "1"
+        ],
+        "carrier": "FINITE_DELAY_STATE_OVER_REAL_COORDINATES",
+        "causal_no_future_target": true,
+        "coupling_edges": [
+          [
+            1,
+            0
+          ]
+        ],
+        "digest": "53ce1de7ebd64507903cb4b134137c71785c769e16b14c67a9d48a595c4a48fe",
+        "formal_semantics": "r[t]=c[0]+sum_i c[i+1]*z[t,i]+sum_{j=1}^p phi[j]*r[t-j]+sum_{j=1}^p sum_i theta[j,i]*z[t-j,i]+sum_{(j,i) in C} gamma[j,i]*r[t-j]*z[t,i]; z=(u-center_u)/scale_u; y=center_y+scale_y*r; state_shift=(r_history,u_history)",
+        "global_mathematical_novelty_claim": false,
+        "independent_world_attestation": false,
+        "input_arity": 3,
+        "known_finite_delay_mathematics": true,
+        "output_unit": "1",
+        "schema": "phi-mathematical-invention-observed-dynamic-transition/v1",
+        "state_dimension": 4,
+        "state_order": 1,
+        "time_step": 1.0,
+        "transition_digest": "bb99eb483071b97fc56383418b12309f05bedb6acc6afd19f984dc7d4a1801c0"
+      }
+    }
+  ],
+  "status": "SYNTHETIC_COLD_TRANSFER_RESEARCH_LOCAL",
+  "world_evidence": "NONE"
+}

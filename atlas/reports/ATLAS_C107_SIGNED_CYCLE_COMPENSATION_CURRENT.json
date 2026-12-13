@@ -1,0 +1,424 @@
+{
+  "aggregate": {
+    "cutoff_squared": [
+      8,
+      12
+    ],
+    "finite_native_fields": 6,
+    "max_cycle_leakage_sampled": 0.0008346564260220997,
+    "max_residual": 2.1510571102112408e-16,
+    "positive_cycle_leakage_witness_count": 4,
+    "unexplained_quartic_source_budget": true
+  },
+  "candidate_frontier_additions": [
+    {
+      "candidate_id": "ATLAS-C107-SIGNED-CYCLE-VISCOUS-LEAKAGE-OPEN",
+      "digest": "12b048bc6f78d718af8c12da66da8d50c111b72c4892ee09137b65ef515f8bbd",
+      "independent_world_attested": false,
+      "kind": "SIGNED_GRAPH_STRUCTURAL_OPERATOR_OBLIGATION",
+      "mathematical_content": "I=2 w^T B P a, P=B^T(BB^T)^+B; fixed-graph viscosity mixes cycle and gradient when B Sigma(Id-P) not zero",
+      "next_obligation": "Find cutoff-independent temporal signed bounds for both -nu P Sigma(Id-P)a and P R; test time births and spectral limit before PDE claim",
+      "provenance": "NATIVE_C103_FINITE_FOURIER_GALERKIN_WITH_ALGEBRAIC_GRAPH_PROOF",
+      "scientific_law_proved": false,
+      "status": "OPEN_N_UNIFORM_CYCLE_TO_GRADIENT_AND_QUARTIC_SOURCE_BUDGET"
+    }
+  ],
+  "checks": {
+    "all_six_native_api_trajectories_validated": true,
+    "gradient_projection_sharp_uniform_l2_constant_one": true,
+    "no_spurious_PDE_regularity_promotion": true,
+    "nontrivial_native_viscous_cycle_leakage_detected": true,
+    "projected_cycle_exactly_divergence_free": true,
+    "radial_current_exactly_preserved": true,
+    "source_signs_and_antiparallel_shell_pairs_retained": true,
+    "viscous_source_matches_original_native_C103": true
+  },
+  "digest": "a916f6932e485d34a28fc1f8c37e1a85874e00d9a8e1d31b6dbea8f2eeb304b1",
+  "exact_mathematical_theorem": {
+    "cutoff_independent_operator_contraction": true,
+    "finite_graph_state": "shell currents a with a_dot=-nu*Sigma*a+r",
+    "full_uniform_bound_from_projection_alone": false,
+    "instantaneous_finite_shell_transfer": "I=2 radius^T B P a",
+    "projection": "P=B^T(BB^T)^+B",
+    "proof": "B(Id-P)=0, P^2=P=P^T; time derivative of P*a uses fixed finite graph; thermal factor per triad is p2+q2+k2",
+    "refuted_heuristic": "The signed cyclic sector can always be dropped for forecasting future radial flux",
+    "scope": "exact algebra for finite Galerkin graphs; no PDE limit",
+    "viscous_circulation_feedback": "I_dot|visc,cycle=-2nu radius^T B Sigma (Id-P)a"
+  },
+  "hypothesis_freeze": {
+    "candidate_hypotheses": {
+      "N_uniform_viscous_cycle_budget": "UNPROVED_NOT_ASSUMED",
+      "cycle_invariant_under_viscosity": "B diag(Omega) (Id-P) = 0",
+      "gradient_only_instantaneous": "all signed restricted radial moments depend only on incidence divergence",
+      "uniform_projection": "||P||_2=1 independent of finite Fourier cutoff"
+    },
+    "cutoffs_squared": [
+      8,
+      12
+    ],
+    "falsification": "nonzero native cycle-to-divergence viscous term refutes cycle-invariant hypothesis",
+    "fields": [
+      "C48_PHASE_SIGNED",
+      "C48_PHASE_REVERSED",
+      "SINGLE_SPHERE_MIXED_HELICITY"
+    ],
+    "high_frequency_radius": "1/2",
+    "low_mediator_radius": "11/10",
+    "new_solver": false,
+    "no_external_training": true,
+    "operator_kind": "SIGNED_SHELL_CYCLE_COMPENSATION",
+    "parent_candidate": "ATLAS-C106-NSE-OBSERVABILITY-GAP-OPEN",
+    "stage": "C107",
+    "time_horizon": "1/10",
+    "time_samples": 11,
+    "viscosity": "1/100"
+  },
+  "hypothesis_freeze_digest": "b66724f894ce248b55ad752e8f027797abcbf92cada74b4efac8211245d61790",
+  "limitations": {
+    "NSE_regularization_proved": false,
+    "N_uniform_cycles_leakage_budget_proved": false,
+    "N_uniform_full_positive_critical_defect_bound_proved": false,
+    "N_uniform_gradient_projector_operator_bound_proved": true,
+    "N_uniform_quartic_source_budget_proved": false,
+    "independent_world_attestation": false,
+    "new_universal_physical_law_proved": false,
+    "numerical_ODE_trajectories_not_interval_certificates": true,
+    "predeclared_protocol_not_OS_sequestered": true
+  },
+  "native_witnesses": [
+    {
+      "claim_boundary": {
+        "global_nse_regularity_proved": false,
+        "independent_world_attested": false,
+        "not_new_physical_law": true,
+        "numeric_trapezoid_certificate": false,
+        "operator_constant_independent_of_cutoff_proved": true,
+        "quartic_source_budget_independent_of_cutoff_proved": false,
+        "viscous_leakage_bound_independent_of_cutoff_proved": false
+      },
+      "cutoff_squared": 8,
+      "field": "C48_PHASE_SIGNED",
+      "graph": {
+        "canonical_oriented_mediator_edges": 37,
+        "cycle_space_dimension": 31,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 7,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "thermal_rates_dimension": 8,
+        "undirected_graph_rank": 6
+      },
+      "native_C103_digest": "83d811684713052a63cabcf6baeb1a57c49fd2302fab2322652552157145219b",
+      "operator_result_digest": "01fa5dad3b104eb91b6df9cb6df9a3a8fff24e72798698749763b0006ef96fdf",
+      "residuals": {
+        "cycle_divergence_zero": 5.5294310796760726e-18,
+        "gradient_carries_all_divergence": 5.6276869015575715e-18,
+        "gradient_cycle_orthogonal": 1.6119730654741144e-21,
+        "paired_signed_channels": 8.673617379884035e-19,
+        "projector_idempotent": 1.6653345369377348e-16,
+        "projector_symmetric": 0.0,
+        "shell_I_vs_native_C103": 1.3877787807814457e-17,
+        "viscous_gradient_cycle_split": 3.5236570605778894e-19,
+        "viscous_source_against_original_C103_sigma": 6.505213034913027e-19
+      },
+      "sampled_diagnostics": {
+        "max_abs_cycle_to_gradient_rate_l2": 0.00014669424860198365,
+        "max_abs_direct_quartic_source_rate": 0.12200846792814621,
+        "max_abs_restricted_I": 0.01209626832519678,
+        "max_abs_viscous_cycle_to_I_rate": 0.00039748315940551593,
+        "max_abs_viscous_gradient_to_I_rate": 0.001125554180400937,
+        "max_cycle_norm_l2": 0.007438086208954391,
+        "max_gradient_norm_l2": 0.0034161368587834143,
+        "points": 11
+      }
+    },
+    {
+      "claim_boundary": {
+        "global_nse_regularity_proved": false,
+        "independent_world_attested": false,
+        "not_new_physical_law": true,
+        "numeric_trapezoid_certificate": false,
+        "operator_constant_independent_of_cutoff_proved": true,
+        "quartic_source_budget_independent_of_cutoff_proved": false,
+        "viscous_leakage_bound_independent_of_cutoff_proved": false
+      },
+      "cutoff_squared": 8,
+      "field": "C48_PHASE_REVERSED",
+      "graph": {
+        "canonical_oriented_mediator_edges": 37,
+        "cycle_space_dimension": 31,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 7,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "thermal_rates_dimension": 8,
+        "undirected_graph_rank": 6
+      },
+      "native_C103_digest": "b6e0262fe189f8806bb45cc9919938f2cb13ed62578d8c9704e45801b31050f5",
+      "operator_result_digest": "98f874e5a6adbcbddc77a0a9547b777fb7c7ff2f4e9a4c2147dafb3c81722cd6",
+      "residuals": {
+        "cycle_divergence_zero": 6.2341624917916505e-18,
+        "gradient_carries_all_divergence": 6.024098320872584e-18,
+        "gradient_cycle_orthogonal": 5.0032213220725946e-21,
+        "paired_signed_channels": 8.673617379884035e-19,
+        "projector_idempotent": 1.6653345369377348e-16,
+        "projector_symmetric": 0.0,
+        "shell_I_vs_native_C103": 8.673617379884035e-18,
+        "viscous_gradient_cycle_split": 2.981555974335137e-19,
+        "viscous_source_against_original_C103_sigma": 9.75781955236954e-19
+      },
+      "sampled_diagnostics": {
+        "max_abs_cycle_to_gradient_rate_l2": 0.00014672852237004337,
+        "max_abs_direct_quartic_source_rate": 0.12200846792814621,
+        "max_abs_restricted_I": 0.012080130192666124,
+        "max_abs_viscous_cycle_to_I_rate": 0.0003969391473856252,
+        "max_abs_viscous_gradient_to_I_rate": 0.0011234877483793794,
+        "max_cycle_norm_l2": 0.007440719803497866,
+        "max_gradient_norm_l2": 0.0034162764443385982,
+        "points": 11
+      }
+    },
+    {
+      "claim_boundary": {
+        "global_nse_regularity_proved": false,
+        "independent_world_attested": false,
+        "not_new_physical_law": true,
+        "numeric_trapezoid_certificate": false,
+        "operator_constant_independent_of_cutoff_proved": true,
+        "quartic_source_budget_independent_of_cutoff_proved": false,
+        "viscous_leakage_bound_independent_of_cutoff_proved": false
+      },
+      "cutoff_squared": 8,
+      "field": "SINGLE_SPHERE_MIXED_HELICITY",
+      "graph": {
+        "canonical_oriented_mediator_edges": 37,
+        "cycle_space_dimension": 31,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 7,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "thermal_rates_dimension": 8,
+        "undirected_graph_rank": 6
+      },
+      "native_C103_digest": "c6028641eb82e3f4039233c5600c005ceee5df084280fcb80b3df7c812415f20",
+      "operator_result_digest": "01a2a8531c0ab02bf97ceee5319e8e9590375dbfb543ecd8d1149808cc42f6e8",
+      "residuals": {
+        "cycle_divergence_zero": 3.1763735522036263e-22,
+        "gradient_carries_all_divergence": 2.117582368135751e-22,
+        "gradient_cycle_orthogonal": 9.860761315262648e-30,
+        "paired_signed_channels": 2.117582368135751e-22,
+        "projector_idempotent": 1.6653345369377348e-16,
+        "projector_symmetric": 0.0,
+        "shell_I_vs_native_C103": 1.2705494208814505e-21,
+        "viscous_gradient_cycle_split": 1.6543612251060553e-23,
+        "viscous_source_against_original_C103_sigma": 1.3234889800848443e-22
+      },
+      "sampled_diagnostics": {
+        "max_abs_cycle_to_gradient_rate_l2": 4.8884700330553886e-09,
+        "max_abs_direct_quartic_source_rate": 3.9134655773244255e-05,
+        "max_abs_restricted_I": 7.845148321870864e-07,
+        "max_abs_viscous_cycle_to_I_rate": 3.012738689237216e-08,
+        "max_abs_viscous_gradient_to_I_rate": 9.935993281761748e-08,
+        "max_cycle_norm_l2": 5.2280579124171e-07,
+        "max_gradient_norm_l2": 1.3469056710115515e-07,
+        "points": 11
+      }
+    },
+    {
+      "claim_boundary": {
+        "global_nse_regularity_proved": false,
+        "independent_world_attested": false,
+        "not_new_physical_law": true,
+        "numeric_trapezoid_certificate": false,
+        "operator_constant_independent_of_cutoff_proved": true,
+        "quartic_source_budget_independent_of_cutoff_proved": false,
+        "viscous_leakage_bound_independent_of_cutoff_proved": false
+      },
+      "cutoff_squared": 12,
+      "field": "C48_PHASE_SIGNED",
+      "graph": {
+        "canonical_oriented_mediator_edges": 143,
+        "cycle_space_dimension": 133,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 11,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "thermal_rates_dimension": 14,
+        "undirected_graph_rank": 10
+      },
+      "native_C103_digest": "b235c73436dc80cc0b63f1ca63f6da693107d9b4a42778325a1eb6c17e5f366f",
+      "operator_result_digest": "2069dea27aab347a901b3fc64020a9c6d048839a4f7b38414dcfbc2a0f0bbb03",
+      "residuals": {
+        "cycle_divergence_zero": 1.0055975149803054e-17,
+        "gradient_carries_all_divergence": 9.852687242462022e-18,
+        "gradient_cycle_orthogonal": 2.541098841762901e-21,
+        "paired_signed_channels": 8.673617379884035e-19,
+        "projector_idempotent": 2.1510571102112408e-16,
+        "projector_symmetric": 0.0,
+        "shell_I_vs_native_C103": 1.5612511283791264e-17,
+        "viscous_gradient_cycle_split": 1.5178830414797062e-18,
+        "viscous_source_against_original_C103_sigma": 1.1926223897340549e-18
+      },
+      "sampled_diagnostics": {
+        "max_abs_cycle_to_gradient_rate_l2": 0.00020571236048600732,
+        "max_abs_direct_quartic_source_rate": 0.12200846792814621,
+        "max_abs_restricted_I": 0.012131379174146945,
+        "max_abs_viscous_cycle_to_I_rate": 0.0008346564260220997,
+        "max_abs_viscous_gradient_to_I_rate": 0.0015681728027215807,
+        "max_cycle_norm_l2": 0.007873624193045214,
+        "max_gradient_norm_l2": 0.002219118200041859,
+        "points": 11
+      }
+    },
+    {
+      "claim_boundary": {
+        "global_nse_regularity_proved": false,
+        "independent_world_attested": false,
+        "not_new_physical_law": true,
+        "numeric_trapezoid_certificate": false,
+        "operator_constant_independent_of_cutoff_proved": true,
+        "quartic_source_budget_independent_of_cutoff_proved": false,
+        "viscous_leakage_bound_independent_of_cutoff_proved": false
+      },
+      "cutoff_squared": 12,
+      "field": "C48_PHASE_REVERSED",
+      "graph": {
+        "canonical_oriented_mediator_edges": 143,
+        "cycle_space_dimension": 133,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 11,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "thermal_rates_dimension": 14,
+        "undirected_graph_rank": 10
+      },
+      "native_C103_digest": "784e77e9646822fb9a599aac4e328a3068dce0320fa28b880b369c58b6436ebc",
+      "operator_result_digest": "880016faf2a93e00bcbcd69e7428a38ad6bc7beedb66fcccafd46c3c0111cd0e",
+      "residuals": {
+        "cycle_divergence_zero": 1.0923336887791457e-17,
+        "gradient_carries_all_divergence": 1.088267930632325e-17,
+        "gradient_cycle_orthogonal": 5.929230630780102e-21,
+        "paired_signed_channels": 8.673617379884035e-19,
+        "projector_idempotent": 2.1510571102112408e-16,
+        "projector_symmetric": 0.0,
+        "shell_I_vs_native_C103": 8.673617379884035e-18,
+        "viscous_gradient_cycle_split": 1.1926223897340549e-18,
+        "viscous_source_against_original_C103_sigma": 3.2526065174565133e-19
+      },
+      "sampled_diagnostics": {
+        "max_abs_cycle_to_gradient_rate_l2": 0.00020575270209112777,
+        "max_abs_direct_quartic_source_rate": 0.12200846792814621,
+        "max_abs_restricted_I": 0.012108285001505374,
+        "max_abs_viscous_cycle_to_I_rate": 0.0008328487919910649,
+        "max_abs_viscous_gradient_to_I_rate": 0.001563922616505073,
+        "max_cycle_norm_l2": 0.007875826365339912,
+        "max_gradient_norm_l2": 0.0022206808036695355,
+        "points": 11
+      }
+    },
+    {
+      "claim_boundary": {
+        "global_nse_regularity_proved": false,
+        "independent_world_attested": false,
+        "not_new_physical_law": true,
+        "numeric_trapezoid_certificate": false,
+        "operator_constant_independent_of_cutoff_proved": true,
+        "quartic_source_budget_independent_of_cutoff_proved": false,
+        "viscous_leakage_bound_independent_of_cutoff_proved": false
+      },
+      "cutoff_squared": 12,
+      "field": "SINGLE_SPHERE_MIXED_HELICITY",
+      "graph": {
+        "canonical_oriented_mediator_edges": 143,
+        "cycle_space_dimension": 133,
+        "edge_orientation": "one canonical (p^2,q^2,k^2) for q^2<k^2; partner recovered by exact skew symmetry",
+        "nodes": 11,
+        "radial_nodes_squared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "thermal_rates_dimension": 14,
+        "undirected_graph_rank": 10
+      },
+      "native_C103_digest": "a25d30031165080abfd29b45ef49437bce8fef06e3cd990d5c6d6dbc16b270f2",
+      "operator_result_digest": "eefc015694f55e67e6d8cf85876c28c4a3123a125b29d79aaef1973ea7c07410",
+      "residuals": {
+        "cycle_divergence_zero": 5.790264287871194e-22,
+        "gradient_carries_all_divergence": 5.810943803185019e-22,
+        "gradient_cycle_orthogonal": 8.67746995743113e-30,
+        "paired_signed_channels": 7.940933880509066e-23,
+        "projector_idempotent": 2.1510571102112408e-16,
+        "projector_symmetric": 0.0,
+        "shell_I_vs_native_C103": 5.293955920339377e-22,
+        "viscous_gradient_cycle_split": 7.940933880509066e-23,
+        "viscous_source_against_original_C103_sigma": 8.602678370551488e-23
+      },
+      "sampled_diagnostics": {
+        "max_abs_cycle_to_gradient_rate_l2": 6.284638664312186e-09,
+        "max_abs_direct_quartic_source_rate": 3.912815076493671e-05,
+        "max_abs_restricted_I": 7.844211783589555e-07,
+        "max_abs_viscous_cycle_to_I_rate": 5.048980360982734e-08,
+        "max_abs_viscous_gradient_to_I_rate": 1.1975085912034458e-07,
+        "max_cycle_norm_l2": 5.316924706608189e-07,
+        "max_gradient_norm_l2": 9.031996333655228e-08,
+        "points": 11
+      }
+    }
+  ],
+  "owner": "LawSpaceAPI.analyze_phi_functional_estimate -> FunctionalEstimateCalculus",
+  "parent_C106_report": "reports/ATLAS_C106_SIGNED_FLUX_OBSERVABILITY_CURRENT.json",
+  "schema": "atlas-c107-native-signed-cycle-operator-research/v1",
+  "status": "PASS_FINITE_GRAPH_THEOREM_AND_NATIVE_COUNTERWITNESS"
+}

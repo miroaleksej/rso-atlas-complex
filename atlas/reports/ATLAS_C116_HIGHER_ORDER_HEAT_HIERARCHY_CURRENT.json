@@ -1,0 +1,193 @@
+{
+  "aggregate": {
+    "all_higher_order_Fourier_symbols_computed": false,
+    "certified_corrector_order_prefix": [
+      3,
+      4,
+      5
+    ],
+    "current_active_frontier_objects_preserved": 34,
+    "exact_fifth_order_sign_reversal": true,
+    "exact_fifth_order_single_rate": 6,
+    "native_C69_evaluations": 5,
+    "nonzero_quintic_odd_witness": true
+  },
+  "claim_boundary": {
+    "all_order_coefficients_explicitly_computed": false,
+    "coercive_multilevel_corrected_energy_proved": false,
+    "cutoff_independent_G17_proved": false,
+    "existing_34_proof_obligations_modified": false,
+    "global_NSE_regularity_proved": false,
+    "independent_world_priority_established": false,
+    "new_neural_or_parallel_Fourier_engine_created": false
+  },
+  "digest": "3b9ad8f0555887c2079585b9f57536345c01a8b49bdd82e53e593994849f59be",
+  "formal_homological_theorem": {
+    "actual_exact_native_orders_certified": [
+      3,
+      4,
+      5
+    ],
+    "any_preassigned_finite_degree_formally_constructible": true,
+    "coefficient_l1_inverse_bound": "||H_m||_{monomial_l1} <= ||T_m||_{monomial_l1}/(nu*m)",
+    "coercivity_obstruction": "If highest retained correction H_M has nonzero odd degree M, then any finite polynomial with this leading term is unbounded below under a->lambda*a as lambda ranges over real values.",
+    "domain": "EACH_FIXED_MEAN_ZERO_REAL_SOLENOIDAL_FOURIER_GALERKIN_MODEL",
+    "even_degree_truncation_coercivity_concluded": false,
+    "exact_sextic_T6_computed": false,
+    "first_source": "T_3=I_{N,K,L}, the restricted cubic signed transfer, NOT full Q_N",
+    "generator": "F_N(a)=-nu*A_N*a+B_N(a,a), A_N diagonal |k|^2>0",
+    "homological_identity": "Lie_{-nu*A_N} H_m=-T_m",
+    "independent_of_N_full_source_budget_proved": false,
+    "infinite_normal_form_series_convergence_proved": false,
+    "monomial_Stokes_rate": "nu*sum_{j=1}^m |k_j|^2 >= nu*m, for each mean-zero monomial",
+    "nonlinear_remainder": "T_(m+1)=Lie_{B_N} H_m",
+    "odd_degree_finite_truncation_global_coercivity_impossible_on_nonzero_witness": true,
+    "proof": "Each monomial is a Stokes eigenfunction with strictly negative rate; integrate its heat exponential to invert the linear Lie operator. B_N is quadratic, so Lie_B raises homogeneous degree by one. Telescoping cancels all intermediate homogeneous sources. No convergence or N-uniform bound on Lie_B is assumed or proved.",
+    "recursive_Stokes_inverse": "H_m(a)=integral_0^infinity T_m(exp(-nu*A_N*t)*a) dt",
+    "telescoping_identity": "Lie_{F_N}(sum_{m=3}^M H_m)=-I_{N,K,L}+T_(M+1)"
+  },
+  "frozen_protocol": {
+    "all_higher_degrees_only_formal_existential_theorem": true,
+    "base_modes": [
+      {
+        "cos": [
+          1,
+          0,
+          0
+        ],
+        "k": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "cos": [
+          0,
+          1,
+          0
+        ],
+        "k": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "cos": [
+          0,
+          0,
+          1
+        ],
+        "k": [
+          0,
+          1,
+          0
+        ]
+      }
+    ],
+    "computed_corrector_degrees": [
+      3,
+      4,
+      5
+    ],
+    "cutoff_squared": 8,
+    "existing_verified_frontier_candidate_id": "ATLAS-C113-COMPOSITE-MEDIATOR-QUINTIC-MULTIPLIER-OPEN",
+    "fieldset": "C69_SOLENOIDAL_TRIGONOMETRIC_FOURIER_FIELD",
+    "high_frequency_radius": "1/2",
+    "low_mediator_radius": "1/2",
+    "native_owner": "LawSpaceAPI.analyze_phi_functional_estimate",
+    "variable_amplitudes": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "variable_mode": {
+      "k": [
+        1,
+        1,
+        0
+      ],
+      "sin_direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    "viscosity": "1/10"
+  },
+  "frozen_protocol_digest": "0c81100f1daed48c5046d4c8144f14d5d3cd588d8e3c14d50bd8406ff2dc8a00",
+  "native_exact_fourier_receipts": [
+    {
+      "born_mode_amplitude": -2,
+      "exact_H4": "-1525/216 + 275*sqrt(2)/216 + 25*sqrt(5)/12 + 100*sqrt(3)/27",
+      "exact_J5": "-10375/288 - 1375*sqrt(5)/576 + 7375*sqrt(2)/192",
+      "exact_T5": "-2075/96 - 275*sqrt(5)/192 + 1475*sqrt(2)/64",
+      "fifth_order_stokes_residual_exact_zero": true,
+      "fourth_order_stokes_residual_exact_zero": true,
+      "native_receipt_digest": "6db6c47919e2f57afb7a0a5c1df6fc1f54a47824b6a365d1f5ba2a3f13ae74d4",
+      "quintic_Stokes_rates": {
+        "6": "-2075/96 - 275*sqrt(5)/192 + 1475*sqrt(2)/64"
+      },
+      "source_order_six_computed": false
+    },
+    {
+      "born_mode_amplitude": -1,
+      "exact_H4": "-475/54 + 25*sqrt(5)/48 + 25*sqrt(3)/27 + 3175*sqrt(2)/432",
+      "exact_J5": "-10375/576 - 1375*sqrt(5)/1152 + 7375*sqrt(2)/384",
+      "exact_T5": "-2075/192 - 275*sqrt(5)/384 + 1475*sqrt(2)/128",
+      "fifth_order_stokes_residual_exact_zero": true,
+      "fourth_order_stokes_residual_exact_zero": true,
+      "native_receipt_digest": "76df4e9353a726c50beeda564aca6f54a0444cc4b89740f0b506b50481978ae6",
+      "quintic_Stokes_rates": {
+        "6": "-2075/192 - 275*sqrt(5)/384 + 1475*sqrt(2)/128"
+      },
+      "source_order_six_computed": false
+    },
+    {
+      "born_mode_amplitude": 0,
+      "exact_H4": "-75/8 + 75*sqrt(2)/8",
+      "exact_J5": "0",
+      "exact_T5": "0",
+      "fifth_order_stokes_residual_exact_zero": true,
+      "fourth_order_stokes_residual_exact_zero": true,
+      "native_receipt_digest": "ef46e3c85094666ba8bc724eb8e97999bf20c7f4cd8b1ee545136977a50f707a",
+      "quintic_Stokes_rates": {},
+      "source_order_six_computed": false
+    },
+    {
+      "born_mode_amplitude": 1,
+      "exact_H4": "-475/54 + 25*sqrt(5)/48 + 25*sqrt(3)/27 + 3175*sqrt(2)/432",
+      "exact_J5": "-7375*sqrt(2)/384 + 1375*sqrt(5)/1152 + 10375/576",
+      "exact_T5": "-1475*sqrt(2)/128 + 275*sqrt(5)/384 + 2075/192",
+      "fifth_order_stokes_residual_exact_zero": true,
+      "fourth_order_stokes_residual_exact_zero": true,
+      "native_receipt_digest": "f953c32cf9c8c8ee2040a5051f060f50cad5057fe3eba8c3de7fc278fddee4e0",
+      "quintic_Stokes_rates": {
+        "6": "-1475*sqrt(2)/128 + 275*sqrt(5)/384 + 2075/192"
+      },
+      "source_order_six_computed": false
+    },
+    {
+      "born_mode_amplitude": 2,
+      "exact_H4": "-1525/216 + 275*sqrt(2)/216 + 25*sqrt(5)/12 + 100*sqrt(3)/27",
+      "exact_J5": "-7375*sqrt(2)/192 + 1375*sqrt(5)/576 + 10375/288",
+      "exact_T5": "-1475*sqrt(2)/64 + 275*sqrt(5)/192 + 2075/96",
+      "fifth_order_stokes_residual_exact_zero": true,
+      "fourth_order_stokes_residual_exact_zero": true,
+      "native_receipt_digest": "e5794690f2a1f6528069e6dd545b040958bfc364109f74f87c0d4766f09b32ae",
+      "quintic_Stokes_rates": {
+        "6": "-1475*sqrt(2)/64 + 275*sqrt(5)/192 + 2075/96"
+      },
+      "source_order_six_computed": false
+    }
+  ],
+  "next_obligation": "Compute the signed sixth-order source T6 and examine a uniform-in-N bound for the full formal tail and viscosity, not an individual Stokes inverse or a truncated odd-degree polynomial.",
+  "schema": "atlas-c116-unrestricted-finite-order-heat-normal-form-research/v1",
+  "source_release": "C115_MATH_ONLY",
+  "status": "PASS_EXACT_C69_THREE_CORRECTORS_AND_ALL_FINITE_ORDER_FORMAL_THEOREM_G17_OPEN",
+  "verified_existing_frontier_method": "analyze_phi_functional_estimate",
+  "verified_existing_frontier_route_digest": "6d6c3bd3f317f5b870172e06972dfc837545562d367ccde96c5cd01b31ca3538"
+}

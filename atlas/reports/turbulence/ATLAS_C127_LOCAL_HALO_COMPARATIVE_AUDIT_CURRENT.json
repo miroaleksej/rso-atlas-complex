@@ -1,0 +1,221 @@
+{
+  "schema": "atlas-c127-local-halo-retrospective-comparison/v1",
+  "status": "NO_NEW_LAW_VALIDATED",
+  "measurement_chart": "LOCAL_HALO_BINOMIAL_STRESS_DIVERGENCE_V1",
+  "source": "JHTDB isotropic8192 snapshot0, C126 same three real cutouts",
+  "manifest_sha256": "27d1aea9828726c7719dc0a62cfb3b967e289033183e6921bd48a72ef7488665",
+  "original_input_sha256": [
+    {
+      "id": "JHTDB-8192-S0-R1",
+      "sha256": "cc12015124753e215db1a47aacf4a61b9d2bcb8182adde7b6341bb8afbfcd515"
+    },
+    {
+      "id": "JHTDB-8192-S0-R2",
+      "sha256": "35526a5a882e3800d6a8508fef38d96d974d8362fe62c2c35ca2e9bc152873fa"
+    },
+    {
+      "id": "JHTDB-8192-S0-R3",
+      "sha256": "8de091c478696f22f16d752e5423f69c09f179f4dda886bac226a23f9fc07dd6"
+    }
+  ],
+  "physical_target": "-D_j(F_h[u_i u_j] - F_h[u_i] F_h[u_j]), valid interior only",
+  "filter": "3 point binomial per axis, coefficients 1/4,1/2,1/4",
+  "derivative": "centered 2nd order, strict valid domain, 4 raw cells halo on each face",
+  "observation_validation": [
+    {
+      "id": "JHTDB-8192-S0-R1",
+      "core_shape": [
+        24,
+        24,
+        24
+      ],
+      "points": 729,
+      "target_rms": 0.9014979449858106,
+      "local_divergence_ratio": 0.007643346545384844
+    },
+    {
+      "id": "JHTDB-8192-S0-R2",
+      "core_shape": [
+        24,
+        24,
+        24
+      ],
+      "points": 729,
+      "target_rms": 1.0764200752545745,
+      "local_divergence_ratio": 0.010273030427088865
+    },
+    {
+      "id": "JHTDB-8192-S0-R3",
+      "core_shape": [
+        24,
+        24,
+        24
+      ],
+      "points": 729,
+      "target_rms": 0.06784556836557865,
+      "local_divergence_ratio": 0.00747519611852552
+    }
+  ],
+  "models": [
+    {
+      "model": "ZERO",
+      "train_only_coefficients": [],
+      "heldout": [
+        {
+          "id": "JHTDB-8192-S0-R2",
+          "rmse": 1.0764200752545745,
+          "nrmse_zero_rms": 1.0,
+          "points": 729
+        },
+        {
+          "id": "JHTDB-8192-S0-R3",
+          "rmse": 0.06784556836557865,
+          "nrmse_zero_rms": 1.0,
+          "points": 729
+        }
+      ],
+      "pooled_rmse": 0.7626543121093304,
+      "pooled_nrmse_zero_rms": 1.0
+    },
+    {
+      "model": "TRAIN_MEAN",
+      "train_only_coefficients": [
+        0.05832896893197226
+      ],
+      "heldout": [
+        {
+          "id": "JHTDB-8192-S0-R2",
+          "rmse": 1.0762619046864996,
+          "nrmse_zero_rms": 0.999853058697333,
+          "points": 729
+        },
+        {
+          "id": "JHTDB-8192-S0-R3",
+          "rmse": 0.09695525686092302,
+          "nrmse_zero_rms": 1.4290580681480904,
+          "points": 729
+        }
+      ],
+      "pooled_rmse": 0.7641138689071084,
+      "pooled_nrmse_zero_rms": 1.0019137855442541
+    },
+    {
+      "model": "SMAGORINSKY_FORCE_ONE_COEFF",
+      "train_only_coefficients": [
+        0.020264421203853324
+      ],
+      "heldout": [
+        {
+          "id": "JHTDB-8192-S0-R2",
+          "rmse": 0.9263074861880058,
+          "nrmse_zero_rms": 0.8605446028762824,
+          "points": 729
+        },
+        {
+          "id": "JHTDB-8192-S0-R3",
+          "rmse": 0.06648712007038028,
+          "nrmse_zero_rms": 0.9799773466723941,
+          "points": 729
+        }
+      ],
+      "pooled_rmse": 0.6566833697084142,
+      "pooled_nrmse_zero_rms": 0.8610498351372008
+    },
+    {
+      "model": "CLARK_GRADIENT_FORCE_ONE_COEFF",
+      "train_only_coefficients": [
+        1.1479566723820365
+      ],
+      "heldout": [
+        {
+          "id": "JHTDB-8192-S0-R2",
+          "rmse": 0.15301900937173057,
+          "nrmse_zero_rms": 0.1421554771129119,
+          "points": 729
+        },
+        {
+          "id": "JHTDB-8192-S0-R3",
+          "rmse": 0.0075864517903804305,
+          "nrmse_zero_rms": 0.11181941537436373,
+          "points": 729
+        }
+      ],
+      "pooled_rmse": 0.10833367777351956,
+      "pooled_nrmse_zero_rms": 0.1420482072328326
+    },
+    {
+      "model": "SMAG_PLUS_CLARK_TWO_COEFF",
+      "train_only_coefficients": [
+        -0.0004926553098537268,
+        1.1557854931416673
+      ],
+      "heldout": [
+        {
+          "id": "JHTDB-8192-S0-R2",
+          "rmse": 0.15207440583759702,
+          "nrmse_zero_rms": 0.1412779353837592,
+          "points": 729
+        },
+        {
+          "id": "JHTDB-8192-S0-R3",
+          "rmse": 0.007819697667557322,
+          "nrmse_zero_rms": 0.11525730944461562,
+          "points": 729
+        }
+      ],
+      "pooled_rmse": 0.10767491022162534,
+      "pooled_nrmse_zero_rms": 0.14118442459706382
+    }
+  ],
+  "best_reference_model": "SMAG_PLUS_CLARK_TWO_COEFF",
+  "atlas_native": {
+    "model": "ATLAS_NATIVE_OPERATOR_BIRTH",
+    "status": "REPRESENTATION_GAP_OPERATOR_PROBE_PROTOCOL_FROZEN_AWAITING_ATTESTED_RESPONSES",
+    "sealed_rmse": 1.3911370489202346,
+    "sealed_nrmse": 1.7951815824257522,
+    "null_sealed_nrmse": null,
+    "null_control_executed": false,
+    "selected_axes": [
+      {
+        "axis_id": "pf_4a4f85acecb2d336",
+        "signature": {
+          "kind": "POINTWISE_MONOMIAL_X_LOCAL_TRANSLATION_MOMENT_RESPONSE",
+          "response_field": "g2",
+          "coordinate": "r2",
+          "moment_rank": 1,
+          "carrier_field": "g2",
+          "carrier_power": 1,
+          "dimension": [
+            1.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "postfreeze_generic_decode": "g2^1*D[r2]^1(g2)"
+      }
+    ],
+    "parameters": [
+      -0.9453867651331659,
+      -0.010867090284777566
+    ],
+    "protocol_status": "PASS_PROTOCOL_INTEGRITY"
+  },
+  "claim_boundary": {
+    "fresh_external_data_acquired": false,
+    "new_temporal_samples_acquired": false,
+    "genuinely_blind_holdout": false,
+    "prior_c126_exposure_of_R2_R3": true,
+    "forced_dns_not_unforced_3d_nse": true,
+    "new_measurement_target_not_numerically_comparable_to_c126": true,
+    "nonperiodic_patch_does_not_define_full_periodic_Fourier_NSE": true,
+    "physical_law_discovered": false,
+    "n_independent_positive_defect_bound_proved": false,
+    "regularity_3d_nse_proved": false,
+    "valid_interior_sgs_stress_divergence_is_discrete_operator_not_PDE_solution": true
+  },
+  "digest": "ddf94a72cfaca2939916bdca17d35910bf2819ebd2ee7b64b600066cfa3477e7"
+}

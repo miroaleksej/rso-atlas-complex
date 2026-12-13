@@ -1,0 +1,182 @@
+{
+  "aggregate": {
+    "certified_s4_upper_at_L": 13.0,
+    "dynamic_two_factor_uniform_bound_proved": true,
+    "max_native_energy_numerical_residual": 1.8507071430917676e-09,
+    "native_unforced_trajectories": 4,
+    "quintic_global_signed_G17_proved": false,
+    "static_envelope_lower_grows": true,
+    "witness_cubes": 4
+  },
+  "candidate_frontier_additions": [
+    {
+      "candidate_id": "ATLAS-C113-COMPOSITE-MEDIATOR-QUINTIC-MULTIPLIER-OPEN",
+      "digest": "9963ff02af861ac04314b1494a622ebe926133b44685f37db142603c2bc8f07b",
+      "independent_world_attested": false,
+      "kind": "COMPOSITE_MEDIATOR_ABSOLUTE_CONVOLUTION_VERSUS_FULL_SIGNED_QUINTIC_MULTIPLIER",
+      "mathematical_content": "An exact cutoff-independent time-integrated absolute two-amplitude composite-mediator envelope follows from E and Z; static energy-only envelope has logarithmic high-high crowding. Five-factor signed T5 remains uncontrolled.",
+      "negative_result": "No N-uniform pointwise bound F_L<=C(L)E for arbitrary Fourier fields; this says nothing against the true time-integrated signed PDE budget.",
+      "next_obligation": "Using original C69 signed multiplier and C103/C111 born-mode structure, derive or refute a bound for the remaining three factors and derivatives with viscous absorption. Do not assert the two-factor envelope controls T5.",
+      "provenance": "EXISTING_C69_C112_QUARTET_MEDIATOR_SPLIT_AND_C103_ENERGY_DISSIPATION",
+      "scientific_law_proved": false,
+      "status": "OPEN_FIFTH_ORDER_MULTIPLIER_AND_SIGNED_VISCOSITY_COUPLING"
+    }
+  ],
+  "checks": {
+    "C112_single_quartet_weight_not_falsely_summed_as_T5": true,
+    "C69_nonpositive_T5_false_sign_preserved": true,
+    "all_energy_balance_numeric_checks": true,
+    "cube_pair_count_exact_formula_and_log_lower_bound": true,
+    "dynamic_energy_and_enstrophy_bound_scalar_composite_envelope": true,
+    "global_G17_not_claimed": true,
+    "no_separate_solver_or_fitted_model": true,
+    "original_C69_C112_source_digest_verified": true,
+    "static_energy_alone_does_not_bound_scalar_composite_envelope": true,
+    "true_C103_unforced_Galerkin_energy_budget_reused": true
+  },
+  "claim_boundary": {
+    "analytical_two_factor_time_integral_N_uniform": true,
+    "fifth_order_multilinear_multiplier_control_proved": false,
+    "global_unforced_3d_NSE_regularity_proved": false,
+    "independent_world_attestation": false,
+    "new_physical_law_proved": false,
+    "no_amplitude_independent_pointwise_energy_only_bound_for_scalar_envelope": true,
+    "signed_global_quintic_time_budget_proved": false,
+    "world_first_mathematical_priority_established": false
+  },
+  "cube_scalar_convolution_witnesses": [
+    {
+      "all_witness_modes_can_be_real_and_divergence_free": true,
+      "certified_harmonic_lower_bound": 0.18317124611789912,
+      "coefficient_pair_count_formula": "prod_j(2M+1-|p_j|)-2 for p!=0 and |p|_infty<=M/2",
+      "cube_halfwidth": 16,
+      "retained_cube_subsum": 8.69395739978615,
+      "spectral_energy_exact": "1",
+      "state_is_a_test_field_not_a_common_initial_datum": true
+    },
+    {
+      "all_witness_modes_can_be_real_and_divergence_free": true,
+      "certified_harmonic_lower_bound": 0.37452586674310573,
+      "coefficient_pair_count_formula": "prod_j(2M+1-|p_j|)-2 for p!=0 and |p|_infty<=M/2",
+      "cube_halfwidth": 32,
+      "retained_cube_subsum": 16.025034594556605,
+      "spectral_energy_exact": "1",
+      "state_is_a_test_field_not_a_common_initial_datum": true
+    },
+    {
+      "all_witness_modes_can_be_real_and_divergence_free": true,
+      "certified_harmonic_lower_bound": 0.5701801163891788,
+      "coefficient_pair_count_formula": "prod_j(2M+1-|p_j|)-2 for p!=0 and |p|_infty<=M/2",
+      "cube_halfwidth": 64,
+      "retained_cube_subsum": 24.019233408199334,
+      "spectral_energy_exact": "1",
+      "state_is_a_test_field_not_a_common_initial_datum": true
+    },
+    {
+      "all_witness_modes_can_be_real_and_divergence_free": true,
+      "certified_harmonic_lower_bound": 0.6857373442367458,
+      "coefficient_pair_count_formula": "prod_j(2M+1-|p_j|)-2 for p!=0 and |p|_infty<=M/2",
+      "cube_halfwidth": 96,
+      "retained_cube_subsum": 28.871606084862833,
+      "spectral_energy_exact": "1",
+      "state_is_a_test_field_not_a_common_initial_datum": true
+    }
+  ],
+  "digest": "3e03f0e6f2954ab43e0d9624787da0d96310ffb0168b4a3fe9f4920b8552e1e3",
+  "frozen_protocol": {
+    "cutoffs_squared": [
+      8,
+      12
+    ],
+    "falsification": "nonmonotone or failed cube convolution count, false energy/viscosity balance, or incorrect proof constants",
+    "fields": [
+      "C48_PHASE_SIGNED",
+      "C48_PHASE_REVERSED"
+    ],
+    "mediator_threshold_L": 4,
+    "native_C103_API_kind": "REAL_GALERKIN_SIGNED_SOURCE_TRAJECTORY",
+    "native_C69_parent": "reports/ATLAS_C112_TWO_RATE_SIGNED_QUINTIC_CURRENT.json",
+    "no_fitted_exponents": true,
+    "no_parallel_NSE_solver": true,
+    "parent": "ATLAS-C112-TWO-RATE-QUINTIC-SIGNED-TIME-BUDGET-OPEN",
+    "research_question": "Does |p|^-3 admit cutoff-uniform summation over actual and composite mediator amplitudes using energy and enstrophy, and does this prove the fifth-order signed budget?",
+    "scalar_energy_normalized_cubes_M": [
+      16,
+      32,
+      64,
+      96
+    ],
+    "scope": "analytical envelope and exact finite C69 provenance; NOT a bound on the full fifth-order source",
+    "stage": "C113",
+    "time_horizon": "1/40",
+    "time_samples": 7,
+    "viscosity": "1/100"
+  },
+  "frozen_protocol_digest": "b0fa773b81b86d9b1bec7369b96e00d44491697b923bbde9650f7c26e6a3dd0c",
+  "native_Galerkin_energy_witnesses": [
+    {
+      "actual_full_quintic_time_budget_measured": false,
+      "analytical_uniform_F_time_bound": 58.13776741499454,
+      "cutoff_squared": 8,
+      "energy_balance_trapezoid_residual": 1.7602355129042735e-09,
+      "field": "C48_PHASE_SIGNED",
+      "kinetic_E0": 2.0,
+      "native_energy_enstrophy_digest": "cd77ec2d27517f56f67a17737f98ea5aae04b8651b40f48f2c3b928cc4298ecd",
+      "sampled_upper_envelope_integral": 1.4548525567389055,
+      "time_samples": 7,
+      "total_Z_trapezoid": 0.06264082458491192
+    },
+    {
+      "actual_full_quintic_time_budget_measured": false,
+      "analytical_uniform_F_time_bound": 58.13776741499454,
+      "cutoff_squared": 8,
+      "energy_balance_trapezoid_residual": 1.8505792453993308e-09,
+      "field": "C48_PHASE_REVERSED",
+      "kinetic_E0": 2.0,
+      "native_energy_enstrophy_digest": "c5a4006d0c79debd613e27eb46b20ecdf5c05ee41d2a6c08285783fd784b3d3b",
+      "sampled_upper_envelope_integral": 1.451223364256789,
+      "time_samples": 7,
+      "total_Z_trapezoid": 0.06232862194446734
+    },
+    {
+      "actual_full_quintic_time_budget_measured": false,
+      "analytical_uniform_F_time_bound": 58.13776741499454,
+      "cutoff_squared": 12,
+      "energy_balance_trapezoid_residual": 1.760370071934858e-09,
+      "field": "C48_PHASE_SIGNED",
+      "kinetic_E0": 2.0,
+      "native_energy_enstrophy_digest": "787bae7337a068aa8f75f3e2add8fdd4b250644611a587d64957c769182ffcb9",
+      "sampled_upper_envelope_integral": 1.45485255849209,
+      "time_samples": 7,
+      "total_Z_trapezoid": 0.0626408247360399
+    },
+    {
+      "actual_full_quintic_time_budget_measured": false,
+      "analytical_uniform_F_time_bound": 58.13776741499454,
+      "cutoff_squared": 12,
+      "energy_balance_trapezoid_residual": 1.8507071430917676e-09,
+      "field": "C48_PHASE_REVERSED",
+      "kinetic_E0": 2.0,
+      "native_energy_enstrophy_digest": "eeda3f4d71c0a6b4f9329faf39689e23a74c77f9a03c5e7f57b0339f57d6bf32",
+      "sampled_upper_envelope_integral": 1.4512233659572935,
+      "time_samples": 7,
+      "total_Z_trapezoid": 0.06232862209043174
+    }
+  ],
+  "owner": "LawSpaceAPI existing C69 exact report + C103 true Galerkin energy law; mathematical proof via Fourier Cauchy--Schwarz",
+  "parent_C112_digest": "c9769e8961a1d3b8d83a11abdf5f2eed744c57a06de8d15e61aa99448eaf3fcf",
+  "parent_report": "reports/ATLAS_C112_TWO_RATE_SIGNED_QUINTIC_CURRENT.json",
+  "schema": "atlas-c113-composite-mediator-energy-enstrophy-summability/v1",
+  "status": "PASS_UNIFORM_TWO_FACTOR_TIME_BUDGET_AND_LOG_ENERGY_ONLY_NO_GO",
+  "theorems": {
+    "composite_mediator_not_an_original_amplitude": "The C69 mediator channel has p=r+s and no coefficient a_p. It is invalid to infer the factor |a_p| in its source.",
+    "critical_limit": "This is an absolute TWO-amplitude envelope, not the actual five-amplitude T5 tensor: missing three amplitude factors, derivative/projection geometry, birth and signed time correlation. It does not bound G.17.",
+    "definition": "F_L(a)=sum_{p in Z^3,|p|>L}|p|^-3 sum_{r+s=p}|a_r| |a_s|; E=sum |a_k|^2; Z=sum |k|^2|a_k|^2",
+    "frequency_tail": "S4(L)=O(L^-1), valid for fixed L>=sqrt(3), no dependence on Galerkin cutoff.",
+    "instantaneous_two_factor_bound": "F_L(a)<=2 S4(L) sqrt(E Z), S4(L)=sum_{|p|>L}|p|^-4 <=26/floor(L/sqrt(3)) for L>=sqrt(3).",
+    "proof_pair_count": "Cube Q_M minus {0} has (2M+1)^3-1 nonzero modes, and for nonzero |p|_infty<=M/2 the convolution overlap is prod_j(2M+1-|p_j|)-2 >= ((2M+1)^3-1)/16.",
+    "proof_two_factor": "|p|<=|r|+|s| gives (|a|*|a|)_p <= 2 sqrt(E Z)/|p| by Cauchy; sum p with |p|^-3, then integrate sqrt(E Z) using E<=E0 and int Z<=E0/(2nu).",
+    "static_energy_only_failure": "There exist real divergence-free mean-zero Fourier fields with E=1 and F_L->infinity; on normalized cube coefficients a^M, F_L >= 1/(2sqrt(3)) sum_{n=L+1}^{floor(M/2)} 1/n, for fixed integer L>=2.",
+    "time_integrated_cutoff_uniform_bound": "For TRUE unforced Galerkin: int_0^T F_L(a_N(t))dt <= sqrt(2)*S4(L)*E0*sqrt(T/nu), uniformly in N."
+  }
+}

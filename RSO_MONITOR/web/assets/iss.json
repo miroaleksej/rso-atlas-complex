@@ -1,0 +1,2090 @@
+{
+  "source": "ISS_stationary.glb — предоставлено пользователем",
+  "sha256": "26dba905b4b7555edbcb0c5f5a61b5c18659f5166076ab27dbb0e64025759fca",
+  "bounds_m": [
+    111.98842907,
+    68.78416089,
+    58.62668312
+  ],
+  "units": "Предполагаемые метры; габариты сопоставимы с МКС; инженерная метрология не выполнена",
+  "configuration": "Историческая/смешанная конфигурация: присутствует Pirs, актуальность состава не подтверждена",
+  "parts": [
+    {
+      "id": "iss-n000",
+      "node": 0,
+      "name": "13 Pirs Docking Compartment (DC) and Airlock",
+      "layer": "Стыковочные интерфейсы",
+      "triangles": 4467,
+      "materials": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "iss-n001",
+      "node": 1,
+      "name": "34 Poisk (MRM-2) Mini Research Module",
+      "layer": "Модули",
+      "triangles": 4467,
+      "materials": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "iss-n002",
+      "node": 2,
+      "name": "panel_01_p.001",
+      "layer": "Энергоснабжение",
+      "triangles": 112,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n003",
+      "node": 3,
+      "name": "panel_01_s.001",
+      "layer": "Энергоснабжение",
+      "triangles": 112,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n004",
+      "node": 4,
+      "name": "panel_02_p.001",
+      "layer": "Энергоснабжение",
+      "triangles": 112,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n005",
+      "node": 5,
+      "name": "panel_02_s.001",
+      "layer": "Энергоснабжение",
+      "triangles": 112,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n006",
+      "node": 6,
+      "name": "panel_03_p.001",
+      "layer": "Энергоснабжение",
+      "triangles": 124,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n007",
+      "node": 7,
+      "name": "panel_03_s.001",
+      "layer": "Энергоснабжение",
+      "triangles": 124,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n008",
+      "node": 8,
+      "name": "panel_04_p.001",
+      "layer": "Энергоснабжение",
+      "triangles": 124,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n009",
+      "node": 9,
+      "name": "panel_04_s.001",
+      "layer": "Энергоснабжение",
+      "triangles": 124,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n010",
+      "node": 10,
+      "name": "panel_05_p",
+      "layer": "Энергоснабжение",
+      "triangles": 124,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n011",
+      "node": 11,
+      "name": "panel_05_s",
+      "layer": "Энергоснабжение",
+      "triangles": 124,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n012",
+      "node": 12,
+      "name": "panel_06_p",
+      "layer": "Энергоснабжение",
+      "triangles": 124,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n013",
+      "node": 13,
+      "name": "panel_06_s",
+      "layer": "Энергоснабжение",
+      "triangles": 124,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n014",
+      "node": 14,
+      "name": "panel_07_p",
+      "layer": "Энергоснабжение",
+      "triangles": 124,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n015",
+      "node": 15,
+      "name": "panel_07_s",
+      "layer": "Энергоснабжение",
+      "triangles": 124,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n016",
+      "node": 16,
+      "name": "panel_08_p",
+      "layer": "Энергоснабжение",
+      "triangles": 124,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n017",
+      "node": 17,
+      "name": "panel_08_s",
+      "layer": "Энергоснабжение",
+      "triangles": 124,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n018",
+      "node": 18,
+      "name": "panel_09_p",
+      "layer": "Энергоснабжение",
+      "triangles": 512,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n019",
+      "node": 19,
+      "name": "panel_09_s",
+      "layer": "Энергоснабжение",
+      "triangles": 512,
+      "materials": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "iss-n020",
+      "node": 20,
+      "name": "panel_bracket_p",
+      "layer": "Энергоснабжение",
+      "triangles": 136,
+      "materials": [
+        5
+      ]
+    },
+    {
+      "id": "iss-n021",
+      "node": 21,
+      "name": "panel_bracket_s",
+      "layer": "Энергоснабжение",
+      "triangles": 136,
+      "materials": [
+        5
+      ]
+    },
+    {
+      "id": "iss-n022",
+      "node": 22,
+      "name": "05 Zvezda (SM) Service Module",
+      "layer": "Модули",
+      "triangles": 22009,
+      "materials": [
+        0,
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "iss-n023",
+      "node": 23,
+      "name": "39 Rassvet (MRM-1) Mini Research Module",
+      "layer": "Модули",
+      "triangles": 9760,
+      "materials": [
+        0,
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "id": "iss-n024",
+      "node": 24,
+      "name": "01 Zarya - (FGB) Funtional Cargo Block",
+      "layer": "Внешняя конструкция / уточняется",
+      "triangles": 18415,
+      "materials": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "iss-n025",
+      "node": 25,
+      "name": "03 (PMA) Pressurized Mating Adapter 1",
+      "layer": "Стыковочные интерфейсы",
+      "triangles": 2556,
+      "materials": [
+        2,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "iss-n026",
+      "node": 26,
+      "name": "06 Z1 Truss",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 7412,
+      "materials": [
+        2,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "iss-n027",
+      "node": 27,
+      "name": "10 (ESP) External Stowage Platform 1",
+      "layer": "Внешняя конструкция / уточняется",
+      "triangles": 544,
+      "materials": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "iss-n028",
+      "node": 28,
+      "name": "29 DEXTRE.003",
+      "layer": "Робототехника",
+      "triangles": 320,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n029",
+      "node": 29,
+      "name": "29 DEXTRE.002",
+      "layer": "Робототехника",
+      "triangles": 1563,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n030",
+      "node": 30,
+      "name": "29 DEXTRE.009",
+      "layer": "Робототехника",
+      "triangles": 174,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n031",
+      "node": 31,
+      "name": "29 DEXTRE.008",
+      "layer": "Робототехника",
+      "triangles": 108,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n032",
+      "node": 32,
+      "name": "29 DEXTRE.007",
+      "layer": "Робототехника",
+      "triangles": 175,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n033",
+      "node": 33,
+      "name": "29 DEXTRE.006",
+      "layer": "Робототехника",
+      "triangles": 295,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n034",
+      "node": 34,
+      "name": "29 DEXTRE.005",
+      "layer": "Робототехника",
+      "triangles": 172,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n035",
+      "node": 35,
+      "name": "29 DEXTRE.004",
+      "layer": "Робототехника",
+      "triangles": 144,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n036",
+      "node": 36,
+      "name": "29 DEXTRE.015",
+      "layer": "Робототехника",
+      "triangles": 174,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n037",
+      "node": 37,
+      "name": "29 DEXTRE.014",
+      "layer": "Робототехника",
+      "triangles": 108,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n038",
+      "node": 38,
+      "name": "29 DEXTRE.013",
+      "layer": "Робототехника",
+      "triangles": 175,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n039",
+      "node": 39,
+      "name": "29 DEXTRE.012",
+      "layer": "Робототехника",
+      "triangles": 295,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n040",
+      "node": 40,
+      "name": "29 DEXTRE.011",
+      "layer": "Робототехника",
+      "triangles": 172,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n041",
+      "node": 41,
+      "name": "29 DEXTRE.010",
+      "layer": "Робототехника",
+      "triangles": 144,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n042",
+      "node": 42,
+      "name": "29 DEXTRE.001",
+      "layer": "Робототехника",
+      "triangles": 430,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n043",
+      "node": 43,
+      "name": "29 DEXTRE",
+      "layer": "Робототехника",
+      "triangles": 376,
+      "materials": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "iss-n044",
+      "node": 44,
+      "name": "11 Canadarm2_08",
+      "layer": "Робототехника",
+      "triangles": 320,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n045",
+      "node": 45,
+      "name": "11 Canadarm2_07",
+      "layer": "Робототехника",
+      "triangles": 107,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n046",
+      "node": 46,
+      "name": "11 Canadarm2_06",
+      "layer": "Робототехника",
+      "triangles": 107,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n047",
+      "node": 47,
+      "name": "11 Canadarm2_05",
+      "layer": "Робототехника",
+      "triangles": 408,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n048",
+      "node": 48,
+      "name": "11 Canadarm2_04",
+      "layer": "Робототехника",
+      "triangles": 360,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n049",
+      "node": 49,
+      "name": "11 Canadarm2_03",
+      "layer": "Робототехника",
+      "triangles": 107,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n050",
+      "node": 50,
+      "name": "11 Canadarm2_02",
+      "layer": "Робототехника",
+      "triangles": 107,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n051",
+      "node": 51,
+      "name": "11 Canadarm2",
+      "layer": "Робототехника",
+      "triangles": 320,
+      "materials": [
+        0
+      ]
+    },
+    {
+      "id": "iss-n052",
+      "node": 52,
+      "name": "15 (MBS) Mobile Base System",
+      "layer": "Робототехника",
+      "triangles": 6342,
+      "materials": [
+        0,
+        2,
+        3,
+        13
+      ]
+    },
+    {
+      "id": "iss-n053",
+      "node": 53,
+      "name": "16 S1 Truss_02",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 1988,
+      "materials": [
+        2,
+        3,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "iss-n054",
+      "node": 54,
+      "name": "23 S4 Truss_01",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 1664,
+      "materials": [
+        3,
+        4,
+        15
+      ]
+    },
+    {
+      "id": "iss-n055",
+      "node": 55,
+      "name": "23 S4 Truss_02",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 1664,
+      "materials": [
+        3,
+        4,
+        15
+      ]
+    },
+    {
+      "id": "iss-n056",
+      "node": 56,
+      "name": "32 S6 Truss_01",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 1664,
+      "materials": [
+        3,
+        4,
+        15
+      ]
+    },
+    {
+      "id": "iss-n057",
+      "node": 57,
+      "name": "32 S6 Truss_02",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 1664,
+      "materials": [
+        3,
+        4,
+        15
+      ]
+    },
+    {
+      "id": "iss-n058",
+      "node": 58,
+      "name": "32 S6 Truss",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 5518,
+      "materials": [
+        2,
+        3,
+        9,
+        15
+      ]
+    },
+    {
+      "id": "iss-n059",
+      "node": 59,
+      "name": "24 S5 Truss",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 4673,
+      "materials": [
+        1,
+        2,
+        3,
+        15
+      ]
+    },
+    {
+      "id": "iss-n060",
+      "node": 60,
+      "name": "23 S4 Truss",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 4422,
+      "materials": [
+        2,
+        3,
+        9,
+        13,
+        15
+      ]
+    },
+    {
+      "id": "iss-n061",
+      "node": 61,
+      "name": "25 (ESP) External Stowage Platform 3",
+      "layer": "Внешняя конструкция / уточняется",
+      "triangles": 4006,
+      "materials": [
+        0,
+        2,
+        10,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "iss-n062",
+      "node": 62,
+      "name": "36 Express Logistics Carrier (ELC) 2",
+      "layer": "Внешняя конструкция / уточняется",
+      "triangles": 3195,
+      "materials": [
+        0,
+        2,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "iss-n063",
+      "node": 63,
+      "name": "41 Express Logistics Carrier (ELC) 4",
+      "layer": "Внешняя конструкция / уточняется",
+      "triangles": 2734,
+      "materials": [
+        2,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "iss-n064",
+      "node": 64,
+      "name": "42 Alpha Magnetic Spectrometer (AMS 2)",
+      "layer": "Научное оборудование",
+      "triangles": 4654,
+      "materials": [
+        2,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "iss-n065",
+      "node": 65,
+      "name": "22 S3 Truss",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 1468,
+      "materials": [
+        2,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "iss-n066",
+      "node": 66,
+      "name": "44 Enhanced ISS Boom Assembly (EIBA)",
+      "layer": "Внешняя конструкция / уточняется",
+      "triangles": 1049,
+      "materials": [
+        0,
+        2,
+        16
+      ]
+    },
+    {
+      "id": "iss-n067",
+      "node": 67,
+      "name": "16 S1 Truss",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 2908,
+      "materials": [
+        2,
+        3,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "iss-n068",
+      "node": 68,
+      "name": "17 P1 Truss_02",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 1988,
+      "materials": [
+        2,
+        3,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "iss-n069",
+      "node": 69,
+      "name": "08 P6 Truss_01",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 1664,
+      "materials": [
+        3,
+        4,
+        15
+      ]
+    },
+    {
+      "id": "iss-n070",
+      "node": 70,
+      "name": "08 P6 Truss_02",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 1664,
+      "materials": [
+        3,
+        4,
+        15
+      ]
+    },
+    {
+      "id": "iss-n071",
+      "node": 71,
+      "name": "08 P6 Truss",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 5518,
+      "materials": [
+        2,
+        3,
+        9,
+        15
+      ]
+    },
+    {
+      "id": "iss-n072",
+      "node": 72,
+      "name": "20 P4 Truss_01",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 1664,
+      "materials": [
+        3,
+        4,
+        15
+      ]
+    },
+    {
+      "id": "iss-n073",
+      "node": 73,
+      "name": "20 P4 Truss_02",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 1664,
+      "materials": [
+        3,
+        4,
+        15
+      ]
+    },
+    {
+      "id": "iss-n074",
+      "node": 74,
+      "name": "21 P5 Truss",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 4673,
+      "materials": [
+        1,
+        2,
+        3,
+        15
+      ]
+    },
+    {
+      "id": "iss-n075",
+      "node": 75,
+      "name": "20 P4 Truss",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 4422,
+      "materials": [
+        2,
+        3,
+        9,
+        13,
+        15
+      ]
+    },
+    {
+      "id": "iss-n076",
+      "node": 76,
+      "name": "35 Express Logistics Carrier (ELC) 1",
+      "layer": "Внешняя конструкция / уточняется",
+      "triangles": 3297,
+      "materials": [
+        0,
+        2,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "iss-n077",
+      "node": 77,
+      "name": "43 Express Logistics Carrier (ELC) 3",
+      "layer": "Внешняя конструкция / уточняется",
+      "triangles": 4534,
+      "materials": [
+        0,
+        2,
+        14,
+        17
+      ]
+    },
+    {
+      "id": "iss-n078",
+      "node": 78,
+      "name": "19 P3 Truss",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 1468,
+      "materials": [
+        2,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "iss-n079",
+      "node": 79,
+      "name": "17 P1 Truss",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 2908,
+      "materials": [
+        2,
+        3,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "iss-n080",
+      "node": 80,
+      "name": "14 S0 Truss",
+      "layer": "Ферма / внешнее оборудование",
+      "triangles": 4912,
+      "materials": [
+        2,
+        3,
+        7,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "iss-n081",
+      "node": 81,
+      "name": "04 (PMA) Pressurized Mating Adapter 2",
+      "layer": "Стыковочные интерфейсы",
+      "triangles": 3440,
+      "materials": [
+        2,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "iss-n082",
+      "node": 82,
+      "name": "RapidScat_dish",
+      "layer": "Научное оборудование",
+      "triangles": 708,
+      "materials": [
+        14
+      ]
+    },
+    {
+      "id": "iss-n083",
+      "node": 83,
+      "name": "45 RapidScat",
+      "layer": "Научное оборудование",
+      "triangles": 1970,
+      "materials": [
+        0,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "iss-n084",
+      "node": 84,
+      "name": "27 Columbus Space Laboratory",
+      "layer": "Модули",
+      "triangles": 4884,
+      "materials": [
+        1,
+        2,
+        3,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "iss-n085",
+      "node": 85,
+      "name": "28 Kibo Space Laboratory (PSM) Pressurized Stowage Module",
+      "layer": "Модули",
+      "triangles": 3364,
+      "materials": [
+        0,
+        2,
+        7,
+        8,
+        18
+      ]
+    },
+    {
+      "id": "iss-n086",
+      "node": 86,
+      "name": "31 Robotic Arm.005",
+      "layer": "Робототехника",
+      "triangles": 164,
+      "materials": [
+        14
+      ]
+    },
+    {
+      "id": "iss-n087",
+      "node": 87,
+      "name": "31 Robotic Arm.004",
+      "layer": "Робототехника",
+      "triangles": 418,
+      "materials": [
+        14
+      ]
+    },
+    {
+      "id": "iss-n088",
+      "node": 88,
+      "name": "31 Robotic Arm.003",
+      "layer": "Робототехника",
+      "triangles": 332,
+      "materials": [
+        14
+      ]
+    },
+    {
+      "id": "iss-n089",
+      "node": 89,
+      "name": "31 Robotic Arm.002",
+      "layer": "Робототехника",
+      "triangles": 332,
+      "materials": [
+        14
+      ]
+    },
+    {
+      "id": "iss-n090",
+      "node": 90,
+      "name": "31 Robotic Arm.001",
+      "layer": "Робототехника",
+      "triangles": 350,
+      "materials": [
+        14
+      ]
+    },
+    {
+      "id": "iss-n091",
+      "node": 91,
+      "name": "31 Robotic Arm",
+      "layer": "Робототехника",
+      "triangles": 10,
+      "materials": [
+        14
+      ]
+    },
+    {
+      "id": "iss-n092",
+      "node": 92,
+      "name": "33 Kibo Space Laboratory Exposed Platform",
+      "layer": "Модули",
+      "triangles": 3478,
+      "materials": [
+        0,
+        2,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "iss-n093",
+      "node": 93,
+      "name": "CATS",
+      "layer": "Научное оборудование",
+      "triangles": 400,
+      "materials": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "iss-n094",
+      "node": 94,
+      "name": "30 Kibo Space Laboratory (PSM) Pressurized Module",
+      "layer": "Модули",
+      "triangles": 5510,
+      "materials": [
+        0,
+        2,
+        7,
+        8,
+        18
+      ]
+    },
+    {
+      "id": "iss-n095",
+      "node": 95,
+      "name": "26 Harmony Node 2",
+      "layer": "Модули",
+      "triangles": 7212,
+      "materials": [
+        2,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "iss-n096",
+      "node": 96,
+      "name": "Destiny_Window_Cover",
+      "layer": "Внешняя конструкция / уточняется",
+      "triangles": 128,
+      "materials": [
+        2
+      ]
+    },
+    {
+      "id": "iss-n097",
+      "node": 97,
+      "name": "09 Destiny Space Laboratory",
+      "layer": "Модули",
+      "triangles": 7220,
+      "materials": [
+        2,
+        8,
+        9,
+        10,
+        18
+      ]
+    },
+    {
+      "id": "iss-n098",
+      "node": 98,
+      "name": "18 ESP External Stowage Platform 2",
+      "layer": "Внешняя конструкция / уточняется",
+      "triangles": 1020,
+      "materials": [
+        2,
+        10,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "iss-n099",
+      "node": 99,
+      "name": "12 Quest Airlock",
+      "layer": "Модули",
+      "triangles": 6422,
+      "materials": [
+        0,
+        2,
+        7,
+        8,
+        10,
+        18
+      ]
+    },
+    {
+      "id": "iss-n100",
+      "node": 100,
+      "name": "07 (PMA) Pressurized Mating Adapter 3",
+      "layer": "Стыковочные интерфейсы",
+      "triangles": 3440,
+      "materials": [
+        2,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "iss-n101",
+      "node": 101,
+      "name": "38 Cupola.001",
+      "layer": "Модули",
+      "triangles": 172,
+      "materials": [
+        14
+      ]
+    },
+    {
+      "id": "iss-n102",
+      "node": 102,
+      "name": "38 Cupola.002",
+      "layer": "Модули",
+      "triangles": 156,
+      "materials": [
+        14
+      ]
+    },
+    {
+      "id": "iss-n103",
+      "node": 103,
+      "name": "38 Cupola.003",
+      "layer": "Модули",
+      "triangles": 156,
+      "materials": [
+        14
+      ]
+    },
+    {
+      "id": "iss-n104",
+      "node": 104,
+      "name": "38 Cupola.004",
+      "layer": "Модули",
+      "triangles": 172,
+      "materials": [
+        14
+      ]
+    },
+    {
+      "id": "iss-n105",
+      "node": 105,
+      "name": "38 Cupola.005",
+      "layer": "Модули",
+      "triangles": 156,
+      "materials": [
+        14
+      ]
+    },
+    {
+      "id": "iss-n106",
+      "node": 106,
+      "name": "38 Cupola.006",
+      "layer": "Модули",
+      "triangles": 156,
+      "materials": [
+        14
+      ]
+    },
+    {
+      "id": "iss-n107",
+      "node": 107,
+      "name": "38 Cupola.007",
+      "layer": "Модули",
+      "triangles": 182,
+      "materials": [
+        14
+      ]
+    },
+    {
+      "id": "iss-n108",
+      "node": 108,
+      "name": "ISS",
+      "layer": "Внешняя конструкция / уточняется",
+      "triangles": 2,
+      "materials": []
+    },
+    {
+      "id": "iss-n109",
+      "node": 109,
+      "name": "38 Cupola",
+      "layer": "Модули",
+      "triangles": 3298,
+      "materials": [
+        2,
+        8,
+        14
+      ]
+    },
+    {
+      "id": "iss-n110",
+      "node": 110,
+      "name": "37 Tranquility Node 3",
+      "layer": "Модули",
+      "triangles": 7212,
+      "materials": [
+        2,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "iss-n111",
+      "node": 111,
+      "name": "40 Leonardo_Raffaello Perm Multi-Purpose Logistics Module (PMM)",
+      "layer": "Модули",
+      "triangles": 3606,
+      "materials": [
+        1,
+        2,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "iss-n112",
+      "node": 112,
+      "name": "02 Unity Node 1",
+      "layer": "Модули",
+      "triangles": 7516,
+      "materials": [
+        2,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "iss-n114",
+      "node": 114,
+      "name": "panel_01_p",
+      "layer": "Энергоснабжение",
+      "triangles": 48,
+      "materials": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "iss-n115",
+      "node": 115,
+      "name": "hinge_02_p",
+      "layer": "Энергоснабжение",
+      "triangles": 36,
+      "materials": [
+        3
+      ]
+    },
+    {
+      "id": "iss-n116",
+      "node": 116,
+      "name": "panel_03_p",
+      "layer": "Энергоснабжение",
+      "triangles": 48,
+      "materials": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "iss-n117",
+      "node": 117,
+      "name": "hinge_04_p",
+      "layer": "Энергоснабжение",
+      "triangles": 36,
+      "materials": [
+        3
+      ]
+    },
+    {
+      "id": "iss-n118",
+      "node": 118,
+      "name": "hinge_01_p",
+      "layer": "Энергоснабжение",
+      "triangles": 36,
+      "materials": [
+        3
+      ]
+    },
+    {
+      "id": "iss-n119",
+      "node": 119,
+      "name": "panel_02_p",
+      "layer": "Энергоснабжение",
+      "triangles": 48,
+      "materials": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "iss-n120",
+      "node": 120,
+      "name": "hinge_03_p",
+      "layer": "Энергоснабжение",
+      "triangles": 36,
+      "materials": [
+        3
+      ]
+    },
+    {
+      "id": "iss-n121",
+      "node": 121,
+      "name": "panel_04_p",
+      "layer": "Энергоснабжение",
+      "triangles": 48,
+      "materials": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "iss-n122",
+      "node": 122,
+      "name": "panel_01_s",
+      "layer": "Энергоснабжение",
+      "triangles": 48,
+      "materials": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "iss-n123",
+      "node": 123,
+      "name": "hinge_02_s",
+      "layer": "Энергоснабжение",
+      "triangles": 36,
+      "materials": [
+        3
+      ]
+    },
+    {
+      "id": "iss-n124",
+      "node": 124,
+      "name": "panel_03_s",
+      "layer": "Энергоснабжение",
+      "triangles": 48,
+      "materials": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "iss-n125",
+      "node": 125,
+      "name": "hinge_04_s",
+      "layer": "Энергоснабжение",
+      "triangles": 36,
+      "materials": [
+        3
+      ]
+    },
+    {
+      "id": "iss-n126",
+      "node": 126,
+      "name": "hinge_03_s",
+      "layer": "Энергоснабжение",
+      "triangles": 36,
+      "materials": [
+        3
+      ]
+    },
+    {
+      "id": "iss-n127",
+      "node": 127,
+      "name": "panel_04_s",
+      "layer": "Энергоснабжение",
+      "triangles": 48,
+      "materials": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "iss-n128",
+      "node": 128,
+      "name": "panel_02_s",
+      "layer": "Энергоснабжение",
+      "triangles": 48,
+      "materials": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "iss-n129",
+      "node": 129,
+      "name": "hinge_01_s",
+      "layer": "Энергоснабжение",
+      "triangles": 36,
+      "materials": [
+        3
+      ]
+    },
+    {
+      "id": "iss-n130",
+      "node": 130,
+      "name": "OCO3",
+      "layer": "Научное оборудование",
+      "triangles": 3148,
+      "materials": [
+        2,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "id": "iss-n131",
+      "node": 131,
+      "name": "ECOStress",
+      "layer": "Научное оборудование",
+      "triangles": 629,
+      "materials": [
+        2,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    }
+  ],
+  "images": [
+    {
+      "index": 0,
+      "name": "ISS_03.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "349bf71d93bba9477c6e9aa9974c1bbc4f7d5cd254c4ee68b0a7d2ea6aa90178"
+    },
+    {
+      "index": 1,
+      "name": "ISS_AO_06.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "c657f7b9f7230844fa4114e35729d62fc5a8a525c2fb9bf1f2d62d7a3901a741"
+    },
+    {
+      "index": 2,
+      "name": "ISS_01.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "a98aa7666a402871dcb740d1e534b7ad07a16da79536cfbfdd8ceae979f0ba2d"
+    },
+    {
+      "index": 3,
+      "name": "ISS_02.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "3a17ff2fcabbab8f3637626d92e29def6146ddc4539dc99d15ba706e16acd8d7"
+    },
+    {
+      "index": 4,
+      "name": "ISS_02.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "3a17ff2fcabbab8f3637626d92e29def6146ddc4539dc99d15ba706e16acd8d7"
+    },
+    {
+      "index": 5,
+      "name": "ISS_AO_02.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "afa9fac345b6398c8fb94a7e9307256b8a1b676986e1709a3cfca3ad78d96053"
+    },
+    {
+      "index": 6,
+      "name": "ISS_AO_04.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "d314f3505f7e255ffb57f8751a574979a3c439f2d433c32f01bd09d3f5705f8d"
+    },
+    {
+      "index": 7,
+      "name": "ISS_AO_01.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "401134fd5b24055f679f96dccf76fd4e2ed6b55472a82cef38ee878923f6cfc3"
+    },
+    {
+      "index": 8,
+      "name": "ISS_AO_03.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "7061110835955d3e6663750c9f796a546d236ed557c820b1f27024c5d3a68960"
+    },
+    {
+      "index": 9,
+      "name": "ISS_01_n.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "a830ad9e168a005c71365fe3c906031df85069ff4ce13a4d2b5cf7097a5dcb3d"
+    },
+    {
+      "index": 10,
+      "name": "ISS_01.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "a98aa7666a402871dcb740d1e534b7ad07a16da79536cfbfdd8ceae979f0ba2d"
+    },
+    {
+      "index": 11,
+      "name": "ISS_01.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "a98aa7666a402871dcb740d1e534b7ad07a16da79536cfbfdd8ceae979f0ba2d"
+    },
+    {
+      "index": 12,
+      "name": "foil_n.jpg",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "ad69bc4f84d43e87f87ccbed30ad53bb8bece7ce41fc9a758655685b64464074"
+    },
+    {
+      "index": 13,
+      "name": "ISS_AO_05.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "918a78fa7b7a7ebf6c97a6468935368d41ff800206dbe16b6de3bdd4f1f37010"
+    },
+    {
+      "index": 14,
+      "name": "ISS_04.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "9b672527c11f015e0b2758c3c914e80808319d94dd0a6a27a59152afd9ffef57"
+    },
+    {
+      "index": 15,
+      "name": "ISS_02.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "3a17ff2fcabbab8f3637626d92e29def6146ddc4539dc99d15ba706e16acd8d7"
+    },
+    {
+      "index": 16,
+      "name": "ISS_AO_07.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "1b83703764d644622014a9e8f90b127d7e3dff9bf2fa369d6b1773a022e0f5ca"
+    },
+    {
+      "index": 17,
+      "name": "ISS_AO_08.jpg",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "b7fa9346030d4b1aeaedcad3e8d9e6a441030ad88a924410d84591e35e5e3b06"
+    },
+    {
+      "index": 18,
+      "name": "ISS_03_n.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "3a4fabd2c0b2bfffff505175a0f5b678628562b6e1f60ffe6932e72c3ed47348"
+    },
+    {
+      "index": 19,
+      "name": "ISS_03.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "349bf71d93bba9477c6e9aa9974c1bbc4f7d5cd254c4ee68b0a7d2ea6aa90178"
+    },
+    {
+      "index": 20,
+      "name": "foil_n.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "d5fa103d61e50cdb817522dcbb93ee7709f3d916a7fb9738506bf9040c731375"
+    },
+    {
+      "index": 21,
+      "name": "ISS_03.png.002",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "3b1f8754e0dc962ba3644acc4f15d6a7b831bdc91960addabe71de009522eb3f"
+    },
+    {
+      "index": 22,
+      "name": "ecostress.jpg",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "dbb8b676019b5c82a3657f1c37ff060f42f5254001edcc51d9e8938bd952f3d7"
+    },
+    {
+      "index": 23,
+      "name": "ISS_03.jpg.001",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "65e64b008b4502113963bbd2a450fc266f26dd8509f80cf78c28f54b56aa895d"
+    },
+    {
+      "index": 24,
+      "name": "ecostress.jpg",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "dbb8b676019b5c82a3657f1c37ff060f42f5254001edcc51d9e8938bd952f3d7"
+    },
+    {
+      "index": 25,
+      "name": "ISS_01.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "a98aa7666a402871dcb740d1e534b7ad07a16da79536cfbfdd8ceae979f0ba2d"
+    }
+  ],
+  "materials": 28,
+  "triangles": 247547,
+  "primitives": 343,
+  "interiorScan": {
+    "source_sha256": "c4d1d8c20808f67caa84abd5fa5519e5da2b75b568b37a17dfe9844f1cc0260f",
+    "mode": "RAW_SUBSET",
+    "source_primitives": 16,
+    "display_primitives": 8,
+    "groups": 8,
+    "raw_triangles": 225068,
+    "draco_declared_triangles": 35004,
+    "decoded_triangles": 0,
+    "raw_vertices": 233330,
+    "decoded_vertices": 0,
+    "groups_stats": [
+      {
+        "mesh": 0,
+        "raw_triangles": 163,
+        "draco_declared_triangles": 18,
+        "decoded_triangles": 0,
+        "raw_vertices": 225,
+        "decoded_vertices": 0
+      },
+      {
+        "mesh": 1,
+        "raw_triangles": 28148,
+        "draco_declared_triangles": 4368,
+        "decoded_triangles": 0,
+        "raw_vertices": 28813,
+        "decoded_vertices": 0
+      },
+      {
+        "mesh": 2,
+        "raw_triangles": 24093,
+        "draco_declared_triangles": 5786,
+        "decoded_triangles": 0,
+        "raw_vertices": 28079,
+        "decoded_vertices": 0
+      },
+      {
+        "mesh": 3,
+        "raw_triangles": 53272,
+        "draco_declared_triangles": 7198,
+        "decoded_triangles": 0,
+        "raw_vertices": 52711,
+        "decoded_vertices": 0
+      },
+      {
+        "mesh": 4,
+        "raw_triangles": 1997,
+        "draco_declared_triangles": 70,
+        "decoded_triangles": 0,
+        "raw_vertices": 1796,
+        "decoded_vertices": 0
+      },
+      {
+        "mesh": 5,
+        "raw_triangles": 35151,
+        "draco_declared_triangles": 4936,
+        "decoded_triangles": 0,
+        "raw_vertices": 35593,
+        "decoded_vertices": 0
+      },
+      {
+        "mesh": 6,
+        "raw_triangles": 63441,
+        "draco_declared_triangles": 5411,
+        "decoded_triangles": 0,
+        "raw_vertices": 59641,
+        "decoded_vertices": 0
+      },
+      {
+        "mesh": 7,
+        "raw_triangles": 18803,
+        "draco_declared_triangles": 7217,
+        "decoded_triangles": 0,
+        "raw_vertices": 26472,
+        "decoded_vertices": 0
+      }
+    ],
+    "images": [
+      {
+        "source_sha256": "0161c1e72a9860e58f48b96e9262a12a6178e204b6c7b83c3a5fe40045a58b4c",
+        "display_sha256": "781633e5fd45851e12b180be9fdc80f67e9c9247d9076df35ef4d95d92d6c296",
+        "source_px": [
+          8192,
+          8192
+        ],
+        "display_px": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "source_sha256": "11cf13246222e54983b38b8a06dbdc93a067bf31c644add24a9b4e39b9a4f6c6",
+        "display_sha256": "fa1943bd30f268ef9a181cd40bf3bec7ef36629fc6d27267e1f405cee8ec804d",
+        "source_px": [
+          8192,
+          8192
+        ],
+        "display_px": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "source_sha256": "5466b6fe15dc3c7838d2be52719617f3f4eb6fef2ea4d0c35283c39fc113ff1f",
+        "display_sha256": "dca75d4f0266299163aa4a897950c03653040553e37285f00de2d21d00c2e78d",
+        "source_px": [
+          8192,
+          8192
+        ],
+        "display_px": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "source_sha256": "63d7c99435961d7e1a3ed5eed811d1641a2af52052083f4c99c1a7641d552d0d",
+        "display_sha256": "3a97d02b022c18858442e14e5d4c24177d3e28c8de05a9d719d5f15eb6bd293e",
+        "source_px": [
+          8192,
+          8192
+        ],
+        "display_px": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "source_sha256": "0d69abfdccf114837919069aae5f1ea5515e9cbf2ae70d804a0453250eb68ecb",
+        "display_sha256": "0ebb71eb455e01fe22a85d9fec2bf6afad888e94f067f1a60965c4e8bf7896ca",
+        "source_px": [
+          8192,
+          8192
+        ],
+        "display_px": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "registration": {
+      "status": "HYPOTHESIS_ONLY_NOT_METROLOGY",
+      "basis": "anonymous source groups; candidate matches by topology; bounding-box centers, not hatch landmarks",
+      "scale_m_per_source_unit": 0.35609172619673113,
+      "rotation_row_major": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "translation_m": [
+        -0.7689172541065703,
+        -3.0468186282043375,
+        6.766231962461913
+      ],
+      "rms_m": 0.9894997621676238,
+      "max_m": 1.3226274551864756,
+      "fit_pairs": [
+        {
+          "label": "Quest?",
+          "source_mesh": 1,
+          "exterior_node": 99,
+          "source": [
+            11.421867370605469,
+            -21.35294818878174,
+            8.841143012046809
+          ],
+          "target": [
+            -5.0691221952438354,
+            -0.18240764737129211,
+            -0.13447105884552002
+          ],
+          "residual_m": 0.7930453299657252
+        },
+        {
+          "label": "Kibo?",
+          "source_mesh": 3,
+          "exterior_node": 94,
+          "source": [
+            -23.709537744522095,
+            27.799187660217285,
+            9.531125545501716
+          ],
+          "target": [
+            7.828366994857788,
+            0.031346301198937,
+            16.214524388313293
+          ],
+          "residual_m": 0.5716554695972924
+        },
+        {
+          "label": "Tranquility?",
+          "source_mesh": 5,
+          "exterior_node": 110,
+          "source": [
+            -15.449205875396729,
+            -19.12452602386475,
+            6.655768653377886
+          ],
+          "target": [
+            5.8681677874653815,
+            -0.0003759077226277441,
+            3.118274617008865e-05
+          ],
+          "residual_m": 1.3226274551864756
+        },
+        {
+          "label": "Columbus?",
+          "source_mesh": 2,
+          "exterior_node": 84,
+          "source": [
+            13.612663269042969,
+            27.36462116241455,
+            9.981764316558843
+          ],
+          "target": [
+            -6.673566222190857,
+            0.4308634008048102,
+            16.21452558040619
+          ],
+          "residual_m": 1.1006293021745044
+        }
+      ],
+      "heldout_pairs": [
+        {
+          "label": "Harmony?",
+          "source": [
+            -0.0065590739250183105,
+            26.508313179016113,
+            9.481056928634649
+          ],
+          "target": [
+            1.1920928955078125e-07,
+            9.5367431640625e-06,
+            15.019095115125651
+          ],
+          "residual_m": 1.4504940233447745
+        },
+        {
+          "label": "Unity?",
+          "source": [
+            0.004263103008270264,
+            -20.990262985229492,
+            7.963424801826473
+          ],
+          "target": [
+            0.0,
+            3.5762786865234375e-07,
+            -0.6210874319076538
+          ],
+          "residual_m": 0.8035738990395476
+        }
+      ],
+      "heldout_max_m": 1.4504940233447745,
+      "source_bounds": {
+        "min": [
+          -40.010398864746094,
+          -37.41210174560547,
+          -0.046262223273520135
+        ],
+        "max": [
+          19.221118927001953,
+          32.45067596435547,
+          14.049099922180181
+        ]
+      }
+    },
+    "units": "Native source units; only candidate similarity to exterior GLB metres; not physical metrology",
+    "display_sha256": "ad682441656d2d60c8552b18d9786809bc0d5cb62acfc89645941480cc351175"
+  },
+  "equipmentBindings": {
+    "status": "MODEL_PART_ANCHOR_ONLY",
+    "frame": "original exterior GLB world coordinates, not ISSACS",
+    "source_sha256": "26dba905b4b7555edbcb0c5f5a61b5c18659f5166076ab27dbb0e64025759fca",
+    "bindings": {
+      "zvezda_interior": {
+        "part_id": "iss-n022",
+        "node": 22,
+        "name": "05 Zvezda (SM) Service Module",
+        "bounds_min": [
+          -2.5942718982696533,
+          -1.7579889297485352,
+          -33.167805194854736
+        ],
+        "bounds_max": [
+          2.317850351333618,
+          5.688206911087036,
+          -18.497155129909515
+        ],
+        "center": [
+          -0.13821077346801758,
+          1.9651089906692505,
+          -25.832480162382126
+        ],
+        "resource_prefix": "module_zvezda"
+      },
+      "destiny_interior": {
+        "part_id": "iss-n097",
+        "node": 97,
+        "name": "09 Destiny Space Laboratory",
+        "bounds_min": [
+          -3.4937117099761963,
+          -3.105724334716797,
+          2.2210360465530243
+        ],
+        "bounds_max": [
+          2.623699188232422,
+          3.161818504333496,
+          11.633690595626831
+        ],
+        "center": [
+          -0.4350062608718872,
+          0.02804708480834961,
+          6.927363321089928
+        ],
+        "resource_prefix": "module_destiny"
+      }
+    }
+  }
+}

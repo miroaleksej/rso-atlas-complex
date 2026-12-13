@@ -1,0 +1,1155 @@
+{
+  "generator_seed": 709,
+  "high_dimensional_control": {
+    "best_candidate_id": null,
+    "deferred_axis_count": 88,
+    "evaluated_axis_count": 12,
+    "localized_axis_090": true,
+    "measured_candidate_axes": 100,
+    "next_action": "REQUEST_EXISTING_OPERATOR_LANGUAGE_BIRTH_IN_LOCAL_REGION",
+    "no_new_law_claimed": true,
+    "nonlinear_operator_birth_required": true,
+    "receipt_digest": "abb4fb6eda23b5637520f6b7bed0ab61860be93f55b306fe9231670ffecd5155",
+    "seed": 713,
+    "source_type": "SYNTHETIC_SOFTWARE_CONTROL"
+  },
+  "independent_world_evidence": false,
+  "law_network_semantic_reconciliation_and_blind_recovery_2026_10_15": {
+    "already_scalar_executable_from_this_corpus": 0,
+    "blind_cases": [
+      {
+        "blind_candidate_polynomials": [
+          "W - a*m*s"
+        ],
+        "case_id": "mechanics_energy",
+        "exact_structural_recovery_after_reveal": true,
+        "frozen_receipt_sha256": "d5f0a9789bc6b1f6f6d9cf1f86c05e8ecdc668ecdea7115d80331351b9cac579",
+        "mathematical_discovery_digest": "493d57da8b1997ff0954167af0e308114498effb922d05473861454b6494e3fc",
+        "new_physical_law_established": false,
+        "precommitted_heldout_sha256": "e194e9675734fc19e4a4ad66202a10d298b72007311d8803aaff192ac848a0dd",
+        "reveal_receipt_sha256": "6606b0675d108c071c52e2b29166be336255d4bdb29cb947378309c648b130a5",
+        "source_dimension_contract": {
+          "F": [
+            1,
+            1,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "W": [
+            2,
+            1,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "a": [
+            1,
+            0,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "m": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "s": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "source_domains": [
+          "energetics",
+          "mechanics"
+        ],
+        "source_law_ids": [
+          "ME0",
+          "ME1"
+        ],
+        "source_laws": [
+          {
+            "chart_id": "inertial_constant_force",
+            "domain_ids": [
+              "mechanics"
+            ],
+            "equation": "F=m*a",
+            "law_id": "ME0"
+          },
+          {
+            "chart_id": "inertial_constant_force",
+            "domain_ids": [
+              "energetics"
+            ],
+            "equation": "W=F*s",
+            "law_id": "ME1"
+          }
+        ],
+        "target_formula_access_during_search": false
+      },
+      {
+        "blind_candidate_polynomials": [
+          "M*P*V - R*T*m",
+          "P*m - R*T*n*rho",
+          "M*n - V*rho",
+          "M*P - R*T*rho",
+          "P*m - R*T*n*rho",
+          "M*P - R*T*rho",
+          "M*n - V*rho",
+          "M*P - R*T*rho",
+          "M*P - R*T*rho"
+        ],
+        "case_id": "gas_chemistry_density",
+        "exact_structural_recovery_after_reveal": true,
+        "frozen_receipt_sha256": "c25e5de150125d1523034342a543b8989d8e7069969878080eed08b296af282c",
+        "mathematical_discovery_digest": "2c119860e1b60e9e5fca717465475335576db24815be182503f419c15c3bd6fb",
+        "new_physical_law_established": false,
+        "precommitted_heldout_sha256": "633d4bc48e6d13183667ad9dfe223ee1bcde8ca49a16328fefd800cb213aa731",
+        "reveal_receipt_sha256": "9d43515229be755c4e378b4704c1ad945a316fd5f58bb193a480d1299c64b913",
+        "source_dimension_contract": {
+          "M": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            -1,
+            0
+          ],
+          "P": [
+            -1,
+            1,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "R": [
+            2,
+            1,
+            -2,
+            0,
+            -1,
+            -1,
+            0
+          ],
+          "T": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "V": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "m": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "rho": [
+            -3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "source_domains": [
+          "chemistry",
+          "mechanics",
+          "thermodynamics"
+        ],
+        "source_law_ids": [
+          "GD0",
+          "GD1",
+          "GD2"
+        ],
+        "source_laws": [
+          {
+            "chart_id": "ideal_gas_same_sample",
+            "domain_ids": [
+              "thermodynamics"
+            ],
+            "equation": "P*V=n*R*T",
+            "law_id": "GD0"
+          },
+          {
+            "chart_id": "ideal_gas_same_sample",
+            "domain_ids": [
+              "chemistry"
+            ],
+            "equation": "n=m/M",
+            "law_id": "GD1"
+          },
+          {
+            "chart_id": "ideal_gas_same_sample",
+            "domain_ids": [
+              "mechanics"
+            ],
+            "equation": "rho=m/V",
+            "law_id": "GD2"
+          }
+        ],
+        "target_formula_access_during_search": false
+      },
+      {
+        "blind_candidate_polynomials": [
+          "P*R - V**2",
+          "I**2*R - P"
+        ],
+        "case_id": "circuit_power",
+        "exact_structural_recovery_after_reveal": true,
+        "frozen_receipt_sha256": "a89bf81c2b4a8566807d439b089093b88c13183c520105668a05f086ace86166",
+        "mathematical_discovery_digest": "b871bf8b396518217c1b5874f94d23421536d2356b720f65e872c79eeff3bfad",
+        "new_physical_law_established": false,
+        "precommitted_heldout_sha256": "b015366f1c3141ff8ae6dedd9ccb296eba0121e93a54d196b280a996848032ba",
+        "reveal_receipt_sha256": "a5c5a7d2bace315e748dcdcf3d8d5a832a463a77d3e64e36fbdf5d1a4fc9e2b5",
+        "source_dimension_contract": {
+          "I": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "P": [
+            2,
+            1,
+            -3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "R": [
+            2,
+            1,
+            -3,
+            -2,
+            0,
+            0,
+            0
+          ],
+          "V": [
+            2,
+            1,
+            -3,
+            -1,
+            0,
+            0,
+            0
+          ]
+        },
+        "source_domains": [
+          "electrical_circuits",
+          "energetics"
+        ],
+        "source_law_ids": [
+          "CP0",
+          "CP1"
+        ],
+        "source_laws": [
+          {
+            "chart_id": "resistive_dc_same_device",
+            "domain_ids": [
+              "electrical_circuits"
+            ],
+            "equation": "V=I*R",
+            "law_id": "CP0"
+          },
+          {
+            "chart_id": "resistive_dc_same_device",
+            "domain_ids": [
+              "energetics"
+            ],
+            "equation": "P=V*I",
+            "law_id": "CP1"
+          }
+        ],
+        "target_formula_access_during_search": false
+      },
+      {
+        "blind_candidate_polynomials": [
+          "E*lambda_ - c*h"
+        ],
+        "case_id": "optical_energy",
+        "exact_structural_recovery_after_reveal": true,
+        "frozen_receipt_sha256": "b57bd30cbb2ef2e3d4ab9e4dd002195dc762d87d072e0748e6e88419e0e0daf0",
+        "mathematical_discovery_digest": "d731f731d9e8770c26775dcbf03744454848392d87abcea81fecb30476ca5606",
+        "new_physical_law_established": false,
+        "precommitted_heldout_sha256": "9d082e54890d0e44565489a6204c131c499113940e52ae5881ae7a920e5b6705",
+        "reveal_receipt_sha256": "6a92abf279b580c0e306e27d53172a5d89480d284bbf882d96a3b8df6fae580a",
+        "source_dimension_contract": {
+          "E": [
+            2,
+            1,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "c": [
+            1,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "f": [
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "h": [
+            2,
+            1,
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "lambda_": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "source_domains": [
+          "quantum_optics",
+          "wave_physics"
+        ],
+        "source_law_ids": [
+          "OE0",
+          "OE1"
+        ],
+        "source_laws": [
+          {
+            "chart_id": "vacuum_monochromatic",
+            "domain_ids": [
+              "quantum_optics"
+            ],
+            "equation": "E=h*f",
+            "law_id": "OE0"
+          },
+          {
+            "chart_id": "vacuum_monochromatic",
+            "domain_ids": [
+              "wave_physics"
+            ],
+            "equation": "c=lambda_*f",
+            "law_id": "OE1"
+          }
+        ],
+        "target_formula_access_during_search": false
+      },
+      {
+        "blind_candidate_polynomials": [
+          "A*g*h*rho - F"
+        ],
+        "case_id": "fluid_force",
+        "exact_structural_recovery_after_reveal": true,
+        "frozen_receipt_sha256": "ce9e8ff403183a075d8029d2426222a0e3c126fee751fad9b6f3803c6e963bf0",
+        "mathematical_discovery_digest": "41e1e3ee19d51be24d61ca6a5e816d8752d5a00b833a0b151ae6d2d3fb7857ec",
+        "new_physical_law_established": false,
+        "precommitted_heldout_sha256": "9b51bdc1dee5c823e99e56e1e4d2d2111f7546f08b72fe10092fa1efca06182d",
+        "reveal_receipt_sha256": "81b511d31582c7e4ba512f53c3ec5c64fd3547cd1fde080538a0ccff71ae6695",
+        "source_dimension_contract": {
+          "A": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "F": [
+            1,
+            1,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "g": [
+            1,
+            0,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "h": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p": [
+            -1,
+            1,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rho": [
+            -3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "source_domains": [
+          "fluid_mechanics",
+          "mechanics"
+        ],
+        "source_law_ids": [
+          "FF0",
+          "FF1"
+        ],
+        "source_laws": [
+          {
+            "chart_id": "static_incompressible_fluid",
+            "domain_ids": [
+              "fluid_mechanics"
+            ],
+            "equation": "p=rho*g*h",
+            "law_id": "FF0"
+          },
+          {
+            "chart_id": "static_incompressible_fluid",
+            "domain_ids": [
+              "mechanics"
+            ],
+            "equation": "F=p*A",
+            "law_id": "FF1"
+          }
+        ],
+        "target_formula_access_during_search": false
+      },
+      {
+        "blind_candidate_polynomials": [],
+        "case_id": "chart_mismatch",
+        "exact_structural_recovery_after_reveal": false,
+        "frozen_receipt_sha256": "878db06fc69c0ad82c2e74d95a385bc0da7d15b0cfdc34323157fa2b00ac02db",
+        "mathematical_discovery_digest": "b416154f861992761f97932cf40cb8ac887c06e88f92f1ef3b96ad0030ca311a",
+        "new_physical_law_established": false,
+        "precommitted_heldout_sha256": "d8b1aa24b53fd5ec4fef6844f148db85256ffb1bfa65b24c1233b08316ef25a3",
+        "reveal_receipt_sha256": "506c6bd04ce99b6c8b26fbb1a6a543380ab2cf87d58d537a96e2c18528991e4b",
+        "source_dimension_contract": {
+          "F": [
+            1,
+            1,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "W": [
+            2,
+            1,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "a": [
+            1,
+            0,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "m": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "s": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "source_domains": [
+          "energetics",
+          "mechanics"
+        ],
+        "source_law_ids": [
+          "B1",
+          "B2"
+        ],
+        "source_laws": [
+          {
+            "chart_id": "inertial",
+            "domain_ids": [
+              "mechanics"
+            ],
+            "equation": "F=m*a",
+            "law_id": "B1"
+          },
+          {
+            "chart_id": "accelerating",
+            "domain_ids": [
+              "energetics"
+            ],
+            "equation": "W=F*s",
+            "law_id": "B2"
+          }
+        ],
+        "target_formula_access_during_search": false
+      },
+      {
+        "blind_candidate_polynomials": [
+          "W - a*m*s"
+        ],
+        "case_id": "wrong_target",
+        "exact_structural_recovery_after_reveal": false,
+        "frozen_receipt_sha256": "282dbf85230fef585b5ea9954284301e639993a60a4a79299e12045ffd830f1f",
+        "mathematical_discovery_digest": "85bcfd44d3170b2f599bdc5f0732e9ef09dd40fbd1c6ac507c8b77122bcc9665",
+        "new_physical_law_established": false,
+        "precommitted_heldout_sha256": "6718e552b2bcdb93385dd02563cc21785f1a1dba24f58d05ca0c7511f4ec3c43",
+        "reveal_receipt_sha256": "ffe198c2bbb5a5190fda35a5dc2101ad36d34e80d61b10a0de366c68551314bc",
+        "source_dimension_contract": {
+          "F": [
+            1,
+            1,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "W": [
+            2,
+            1,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "a": [
+            1,
+            0,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "m": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "s": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "source_domains": [
+          "energetics",
+          "mechanics"
+        ],
+        "source_law_ids": [
+          "WT0",
+          "WT1"
+        ],
+        "source_laws": [
+          {
+            "chart_id": "inertial_constant_force",
+            "domain_ids": [
+              "mechanics"
+            ],
+            "equation": "F=m*a",
+            "law_id": "WT0"
+          },
+          {
+            "chart_id": "inertial_constant_force",
+            "domain_ids": [
+              "energetics"
+            ],
+            "equation": "W=F*s",
+            "law_id": "WT1"
+          }
+        ],
+        "target_formula_access_during_search": false
+      }
+    ],
+    "blind_historical_cases_recovered": 5,
+    "blind_historical_cases_tested": 5,
+    "core_reused": [
+      "ConstraintAtlasOwner",
+      "LawSpaceAPI",
+      "KnowledgeEvolutionKernel",
+      "ScientificResearchCycleOwner"
+    ],
+    "corpus_source_total": 407,
+    "corpus_structural_parse_pass": 407,
+    "digest": "69d42574596e3cbcb503cc10f72cd9593a27500266d93cd51fa3d0f98466a268",
+    "native_cross_domain_junctions": 5,
+    "native_frontier_next_rank": 76,
+    "native_frontier_previous_rank": 64,
+    "native_junctions_reviewed": 12,
+    "negative_controls_correctly_rejected": 2,
+    "negative_controls_tested": 2,
+    "newly_considered_junctions": [
+      {
+        "junction_id": "THEORY-JUNCTION-90FA8B321EB40F75CD54",
+        "primary_gap": "CROSS_DOMAIN_THEORY_INTERFACE_GAP",
+        "source_candidate_ids": [
+          "SUBSPACE-0DAAC6B0EE4092AEDC77",
+          "SUBSPACE-0F7BCAA86B7AFED82840"
+        ],
+        "union_domain_ids": [
+          "mathematics",
+          "metrology",
+          "physics"
+        ]
+      },
+      {
+        "junction_id": "THEORY-JUNCTION-92720BA679A1197551E0",
+        "primary_gap": "SHARED_COORDINATE_COMPOSITION_OR_REGIME_GAP",
+        "source_candidate_ids": [
+          "SUBSPACE-0E0DDC8004B1A1E327D5",
+          "SUBSPACE-0F7BCAA86B7AFED82840"
+        ],
+        "union_domain_ids": [
+          "metrology",
+          "physics"
+        ]
+      },
+      {
+        "junction_id": "THEORY-JUNCTION-147680387B9E39A4EEBD",
+        "primary_gap": "INTRADOMAIN_THEORY_INTERFACE_GAP",
+        "source_candidate_ids": [
+          "SUBSPACE-00BE16B5890A3309672D",
+          "SUBSPACE-0F9D85342970EEDD21A9"
+        ],
+        "union_domain_ids": [
+          "aeronautics_and_aerostation"
+        ]
+      },
+      {
+        "junction_id": "THEORY-JUNCTION-ED5D1825F75844E2D59D",
+        "primary_gap": "INTRADOMAIN_THEORY_INTERFACE_GAP",
+        "source_candidate_ids": [
+          "SUBSPACE-00C8CB34C3AAB6AE5FC4",
+          "SUBSPACE-0F9D85342970EEDD21A9"
+        ],
+        "union_domain_ids": [
+          "aeronautics_and_aerostation"
+        ]
+      },
+      {
+        "junction_id": "THEORY-JUNCTION-B0D587B57E0612AB4DC8",
+        "primary_gap": "INTRADOMAIN_THEORY_INTERFACE_GAP",
+        "source_candidate_ids": [
+          "SUBSPACE-0357F0293662A634F43B",
+          "SUBSPACE-0F9D85342970EEDD21A9"
+        ],
+        "union_domain_ids": [
+          "aeronautics_and_aerostation"
+        ]
+      },
+      {
+        "junction_id": "THEORY-JUNCTION-A4E778A0DF6DB2124670",
+        "primary_gap": "INTRADOMAIN_THEORY_INTERFACE_GAP",
+        "source_candidate_ids": [
+          "SUBSPACE-040E36EE5DE43914FAC9",
+          "SUBSPACE-0F9D85342970EEDD21A9"
+        ],
+        "union_domain_ids": [
+          "aeronautics_and_aerostation"
+        ]
+      },
+      {
+        "junction_id": "THEORY-JUNCTION-09E19986C2D5C85111D2",
+        "primary_gap": "CROSS_DOMAIN_THEORY_INTERFACE_GAP",
+        "source_candidate_ids": [
+          "SUBSPACE-07625C3E868910F70D9E",
+          "SUBSPACE-0F9D85342970EEDD21A9"
+        ],
+        "union_domain_ids": [
+          "aeronautics_and_aerostation",
+          "materials_science"
+        ]
+      },
+      {
+        "junction_id": "THEORY-JUNCTION-618C6F8D1E3DCD482BC9",
+        "primary_gap": "INTRADOMAIN_THEORY_INTERFACE_GAP",
+        "source_candidate_ids": [
+          "SUBSPACE-09611C466B299767A462",
+          "SUBSPACE-0F9D85342970EEDD21A9"
+        ],
+        "union_domain_ids": [
+          "aeronautics_and_aerostation"
+        ]
+      },
+      {
+        "junction_id": "THEORY-JUNCTION-AD3FA1637F9BC7B0C0EA",
+        "primary_gap": "CROSS_DOMAIN_THEORY_INTERFACE_GAP",
+        "source_candidate_ids": [
+          "SUBSPACE-0AD43039D84537DBDAEC",
+          "SUBSPACE-0F9D85342970EEDD21A9"
+        ],
+        "union_domain_ids": [
+          "aeronautics_and_aerostation",
+          "chemistry",
+          "metrology"
+        ]
+      },
+      {
+        "junction_id": "THEORY-JUNCTION-F07EDDC4C6E83BA74D00",
+        "primary_gap": "INTRADOMAIN_THEORY_INTERFACE_GAP",
+        "source_candidate_ids": [
+          "SUBSPACE-0CA5E87FE88A83BCC2BC",
+          "SUBSPACE-0F9D85342970EEDD21A9"
+        ],
+        "union_domain_ids": [
+          "aeronautics_and_aerostation"
+        ]
+      },
+      {
+        "junction_id": "THEORY-JUNCTION-EDEAEEB8AF847EA51FD4",
+        "primary_gap": "INTRADOMAIN_THEORY_INTERFACE_GAP",
+        "source_candidate_ids": [
+          "SUBSPACE-0D3E9F3F1BFB48E0CCF0",
+          "SUBSPACE-0F9D85342970EEDD21A9"
+        ],
+        "union_domain_ids": [
+          "aeronautics_and_aerostation"
+        ]
+      },
+      {
+        "junction_id": "THEORY-JUNCTION-8323A522FEE00C37BF9D",
+        "primary_gap": "CROSS_DOMAIN_THEORY_INTERFACE_GAP",
+        "source_candidate_ids": [
+          "SUBSPACE-0DAAC6B0EE4092AEDC77",
+          "SUBSPACE-0F9D85342970EEDD21A9"
+        ],
+        "union_domain_ids": [
+          "aeronautics_and_aerostation",
+          "mathematics",
+          "physics"
+        ]
+      }
+    ],
+    "ontology_anchor_occurrences_in_386_unresolved_passports": 527,
+    "ontology_reconciliation_digest": "954273d83196156244187c6316464a0b6c5864d03a2841206cd6c2303cbd35ea",
+    "open_obligations": [
+      "Confirm provenance and scope of 386 historically untyped passports",
+      "Complete operational semantics for the 21 dimension-validated complex laws using existing specialized owners",
+      "Validate that canonical quantity-kind occurrence is same particular quantity in compatible experimental chart",
+      "Freeze a new physical discriminator and acquire post-freeze independent observations",
+      "Qualify automatic continuation from all recorded research organs and complete regression/release audit"
+    ],
+    "passports_newly_promoted_to_validated": 0,
+    "schema": "atlas-law-network-semantics-and-blind-recovery/v1",
+    "scientific_boundary": {
+      "all_407_laws_executable": false,
+      "blind_cases_are_historical_algebraic_consequences_not_novel_laws": true,
+      "blind_target_known_to_experiment_designer": true,
+      "cross_chart_gluing_without_evidence_prohibited": true,
+      "full_autonomous_science_complete": false,
+      "full_new_physical_law_discovered": false,
+      "new_independent_physical_measurement_available": false,
+      "no_target_formula_passed_to_constraint_solver": true,
+      "unknown_passport_units_not_fabricated": true
+    },
+    "source_archive": "Atlas_F22_LAW_SPACE_EPISTEMIC_COVERAGE_2026-10-15.zip",
+    "source_corpus_digest": "a7d9c831cd72cbb72c4365e5da2950539d5796e79414888deab20315272f3b34",
+    "unresolved_dimension_passports": 386,
+    "unresolved_passports_with_all_physical_kind_anchors": 30,
+    "unresolved_passports_with_some_existing_canonical_anchors": 274,
+    "validated_dimension_passports": 21,
+    "validated_passports_with_operator_semantics_still_required": 21
+  },
+  "n_training": 240,
+  "native_api": "LawSpaceAPI.plan_interdisciplinary_research_course",
+  "operator_semantics_existing_organ_reconnection_2026_10_15": {
+    "claim_boundary": "REUSING_PREEXISTING_OPERATOR_KERNEL_NOT_ESTABLISHING_407_FULLY_EXECUTABLE_LAWS",
+    "digest": "5739cf70e0c80ae0187d778240b85dcbad7fdf978b1ac23159adec94c0bf11a5",
+    "dimension_validated_passports": 21,
+    "existing_operator_execution_probe": {
+      "candidate_examples": [
+        {
+          "dimensional_validation_status": "NOT_PROMOTED_UNTIL_OPERATOR_QUANTITY_AND_TENSOR_DIMENSIONS_ARE_EXPLICITLY_CHECKED",
+          "features": [
+            "TIME_DERIVATIVE",
+            "DIVERGENCE",
+            "INTEGRAL",
+            "MEMORY_KERNEL",
+            "SUM_OR_ENSEMBLE"
+          ],
+          "formal_status": "FORCED_OPERATOR_COMPOSITION_ON_DECLARED_VALIDITY_CHART",
+          "formula": "rho*material_D_t(u)=div (integral_0_to_t (G_infty + sum_k G_k exp(-(t-s)/tau_k)) dot(epsilon(s)) ds)+rho*b"
+        },
+        {
+          "dimensional_validation_status": "NOT_PROMOTED_UNTIL_OPERATOR_QUANTITY_AND_TENSOR_DIMENSIONS_ARE_EXPLICITLY_CHECKED",
+          "features": [
+            "TIME_DERIVATIVE",
+            "DIVERGENCE",
+            "INTEGRAL",
+            "MEMORY_KERNEL"
+          ],
+          "formal_status": "FORCED_OPERATOR_COMPOSITION_ON_DECLARED_VALIDITY_CHART",
+          "formula": "rho*material_D_t(u)=div (integral_0_to_t G(t-s) dot(epsilon(s)) ds)+rho*b"
+        },
+        {
+          "dimensional_validation_status": "NOT_PROMOTED_UNTIL_OPERATOR_QUANTITY_AND_TENSOR_DIMENSIONS_ARE_EXPLICITLY_CHECKED",
+          "features": [
+            "TIME_DERIVATIVE",
+            "INTEGRAL",
+            "MEMORY_KERNEL",
+            "SUM_OR_ENSEMBLE"
+          ],
+          "formal_status": "FORCED_OPERATOR_COMPOSITION_ON_DECLARED_VALIDITY_CHART",
+          "formula": "sigma(t)=integral_0_to_t (G_infty + sum_k G_k exp(-(t-s)/tau_k)) dot(epsilon(s)) ds"
+        }
+      ],
+      "digest": "b629367229c321820fc60ee6d2ad8650f5520bcfff27cfe355912f1f9beb5fb7",
+      "existing_backend_receipt_digest": "16a967dc7a19ecff7f0db099c4e2872d75c4af0667632e8a319bcdb4d042fcd0",
+      "generated_candidate_count": 11,
+      "independent_physical_confirmation": false,
+      "status": "PASS_OPERATOR_UNKNOWN_FRONTIER_DIRECTED_SEARCH",
+      "unmaterialized_candidate_count": 8
+    },
+    "external_physical_confirmation": false,
+    "no_new_owner_or_parallel_solver": true,
+    "operator_signature_counts": {
+      "DERIVATIVE_NOTATION": 10,
+      "DIVERGENCE": 12,
+      "INTEGRAL": 18,
+      "INTEGRAL_OR_SUM": 45,
+      "LAPLACIAN": 10,
+      "MATRIX_OR_TENSOR": 3,
+      "MEMORY_KERNEL": 4,
+      "OTHER_OR_ALGEBRAIC": 270,
+      "SPATIAL_GRADIENT": 20,
+      "SPECTRAL_OR_GEOMETRIC": 30,
+      "STATISTICAL_OR_LIKELIHOOD": 11,
+      "SUM_OR_ENSEMBLE": 26,
+      "TIME_DERIVATIVE": 56
+    },
+    "passports_with_existing_semantic_routes": 137,
+    "schema": "atlas-f22-native-operator-reconnection-evidence/v1",
+    "source_corpus_digest": "a7d9c831cd72cbb72c4365e5da2950539d5796e79414888deab20315272f3b34",
+    "source_corpus_total": 407,
+    "source_detailed_operator_coverage_digest": "16bb465eab4c48b1c4fdc50ba148937177b1223aee50317f9c45d84b1d7d07c8",
+    "source_document_and_chart_proof_required": true,
+    "source_operator_execution_certified_count": 0,
+    "unvalidated_dimension_passports": 386
+  },
+  "receipt": {
+    "automatic_new_operator_created": false,
+    "available_domain_counts": {
+      "biology": 1,
+      "physics": 1
+    },
+    "best_supported_candidate_id": "CROSS::unlabeled_two::unlabeled_one",
+    "candidate_assessments": [
+      {
+        "candidate_id": "CROSS::unlabeled_two::unlabeled_one",
+        "candidate_type": "CROSS_DOMAIN_INTERACTION_PROXY",
+        "domain_ids": [
+          "biology",
+          "physics"
+        ],
+        "early_prefix_attention_signal": 0.9984741754064841,
+        "evidence_state": "POSITIVE_TRAIN_ONLY",
+        "forward_gain_by_fold": [
+          0.9974630699141094,
+          0.9971599994204625,
+          0.995553650817572
+        ],
+        "identifiability_fraction": 0.9951613420311483,
+        "independent_world_evidence": false,
+        "mean_forward_relative_mse_gain": 0.996725573384048,
+        "physical_interpretation_verified": false,
+        "priority_gain_per_cost": 0.498362786692024,
+        "research_cost_units": 2.0,
+        "source_axis_ids": [
+          "unlabeled_two",
+          "unlabeled_one"
+        ],
+        "worst_forward_relative_mse_gain": 0.995553650817572
+      },
+      {
+        "candidate_id": "unlabeled_two",
+        "candidate_type": "OBSERVED_COORDINATE",
+        "domain_ids": [
+          "biology"
+        ],
+        "early_prefix_attention_signal": 0.13780715901640625,
+        "evidence_state": "INSUFFICIENT_OR_NEGATIVE",
+        "forward_gain_by_fold": [
+          0.08083104866974947,
+          -0.10505919643947789,
+          -0.050919595181294235
+        ],
+        "identifiability_fraction": 0.9968632279301185,
+        "independent_world_evidence": false,
+        "mean_forward_relative_mse_gain": -0.02504924765034089,
+        "physical_interpretation_verified": false,
+        "priority_gain_per_cost": -0.02504924765034089,
+        "research_cost_units": 1.0,
+        "source_axis_ids": [
+          "unlabeled_two"
+        ],
+        "worst_forward_relative_mse_gain": -0.10505919643947789
+      },
+      {
+        "candidate_id": "unlabeled_one",
+        "candidate_type": "OBSERVED_COORDINATE",
+        "domain_ids": [
+          "physics"
+        ],
+        "early_prefix_attention_signal": 0.10601577700626356,
+        "evidence_state": "INSUFFICIENT_OR_NEGATIVE",
+        "forward_gain_by_fold": [
+          -0.10766031150674077,
+          -0.002207875622893588,
+          0.00525437283331289
+        ],
+        "identifiability_fraction": 0.9997363809778802,
+        "independent_world_evidence": false,
+        "mean_forward_relative_mse_gain": -0.03487127143210716,
+        "physical_interpretation_verified": false,
+        "priority_gain_per_cost": -0.03487127143210716,
+        "research_cost_units": 1.0,
+        "source_axis_ids": [
+          "unlabeled_one"
+        ],
+        "worst_forward_relative_mse_gain": -0.10766031150674077
+      }
+    ],
+    "candidate_equivalent_pairs_on_train": [],
+    "compass": "REDUCE_FORWARD_RESIDUAL_RELATIVE_TO_FULL_INCUMBENT_WITHOUT_HOLDOUT_LEAKAGE",
+    "course_decision": "FREEZE_RESEARCH_CANDIDATE_AND_REQUEST_INDEPENDENT_VALIDATION",
+    "deferred_axis_ids": [],
+    "deferred_cross_domain_proxy_count_within_local_pool": 0,
+    "deferred_regions_are_false": false,
+    "digest": "a0fbb0e99e8f2c3b58b1ad906cfe05993ff3190d427608c85a36c14a13adb886",
+    "early_prefix_used_for_locality_only": true,
+    "evaluated_axis_ids": [
+      "unlabeled_one",
+      "unlabeled_two"
+    ],
+    "evaluated_cross_domain_proxy_count": 1,
+    "evaluation_prefix_length": 120,
+    "independent_future_responses_used": false,
+    "later_chronological_folds_used_for_attentional_evidence": true,
+    "measured_axis_count": 2,
+    "new_law_established": false,
+    "next_action": "FREEZE_RESEARCH_CANDIDATE_AND_REQUEST_INDEPENDENT_VALIDATION",
+    "observed_axis_count": 3,
+    "research_goal": "assess cross-domain unmeasured link by held-forward residual",
+    "schema": "atlas-interdisciplinary-research-navigation/v1",
+    "scientific_promotion": false,
+    "status": "TRAIN_ONLY_RESEARCH_COURSE_PROPOSED",
+    "unresolved_obligations": [
+      "INDEPENDENT_PHYSICAL_MEASUREMENT",
+      "PHYSICAL_DIMENSION_AND_CAUSAL_SEMANTICS",
+      "COMPARE_WITH_STRONG_EXTERNAL_BASELINE"
+    ]
+  },
+  "schema": "atlas-f22-captain-native-control/v1",
+  "source_type": "SYNTHETIC_SOFTWARE_CONTROL",
+  "target_formula_supplied_to_atlas": false,
+  "typed_law_network_research_focus_2026_10_15": {
+    "blind_symbolic_consequence_controls": [
+      {
+        "case": "mechanics_energy",
+        "consequences": [
+          {
+            "digest": "6b77ada396fd67226ffc395c478897ed6a67c8598054f7726aec2dd9717c4c05",
+            "eliminated_axes": [
+              "F"
+            ],
+            "polynomial_zero": "W - a*m*s",
+            "source_law_ids": [
+              "newton-II",
+              "work-energy"
+            ]
+          }
+        ],
+        "next_action": "CHECK_SOURCE_VALIDITY_AND_FREEZE_DISCRIMINATING_REAL_WORLD_PREDICTIONS",
+        "source_digest": "5a1ba9ddc4b5858d4c43415f26d29d44550f961797d752097db8252b4897d987",
+        "source_law_ids": [
+          "newton-II",
+          "work-energy"
+        ],
+        "status": "CONDITIONAL_CONSEQUENCES_FOUND"
+      },
+      {
+        "case": "chemical_thermodynamics_mechanics",
+        "consequences": [
+          {
+            "digest": "457cd26fba7f118e62228bc0e04e014c0e0c0546fd7db11cec88a17dd540fb44",
+            "eliminated_axes": [
+              "n"
+            ],
+            "polynomial_zero": "M*P*V - R*T*m",
+            "source_law_ids": [
+              "ideal-gas",
+              "amount"
+            ]
+          },
+          {
+            "digest": "eba948df21518c73d69a99d9cb58c4749e6f6136d9ea3ae8bee609e0a64af713",
+            "eliminated_axes": [
+              "V"
+            ],
+            "polynomial_zero": "P*m - R*T*n*rho",
+            "source_law_ids": [
+              "ideal-gas",
+              "density"
+            ]
+          },
+          {
+            "digest": "134918ed5dc1baa471d23ca2e6f1e542f201777367f8d243a17418821d477e07",
+            "eliminated_axes": [
+              "m"
+            ],
+            "polynomial_zero": "M*n - V*rho",
+            "source_law_ids": [
+              "amount",
+              "density"
+            ]
+          },
+          {
+            "digest": "1a5000b67b2b431689c92fd5451d20f93164605779e3f578289c91197c5c7629",
+            "eliminated_axes": [
+              "V",
+              "m",
+              "n"
+            ],
+            "polynomial_zero": "M*P - R*T*rho",
+            "source_law_ids": [
+              "ideal-gas",
+              "amount",
+              "density"
+            ]
+          }
+        ],
+        "next_action": "CHECK_SOURCE_VALIDITY_AND_FREEZE_DISCRIMINATING_REAL_WORLD_PREDICTIONS",
+        "source_digest": "fed0054723ccb990add195d2974cd01195a9787924e93f8135dd782f162b02ff",
+        "source_law_ids": [
+          "ideal-gas",
+          "amount",
+          "density"
+        ],
+        "status": "CONDITIONAL_CONSEQUENCES_FOUND"
+      }
+    ],
+    "existing_modules_deleted": 0,
+    "limitations": [
+      "MATHEMATICAL_CONSEQUENCES_ONLY",
+      "NO_AUTOMATIC_VALIDITY_CHART_PROOF",
+      "NO_AUTOMATIC_FULL_PDE_ODE_COMPOSITION",
+      "NO_NEW_EXPERIMENTAL_LAW",
+      "FULL_SYSTEM_REGRESSION_NOT_YET_QUALIFIED"
+    ],
+    "native_owner": "ScientificResearchCycleOwner",
+    "native_read_only_default_junction_frontier": {
+      "digest": "8bfef2e389a2cb45377ec2d88c61e5bbb94e1d48a190f2579391fccab4a5c46b",
+      "materialized_junction_count": 12,
+      "pair_rank_next": 76,
+      "pair_rank_start": 64
+    },
+    "next_research_action": "RECONCILE_TYPED_LAW_CORPUS_AND_IDENTIFY_MEASURABLE_UNEXPLAINED_JUNCTIONS",
+    "numerical_and_symbolic_executor": "ConstraintAtlas existing algebraic backend",
+    "priority": "LAW_NETWORK_GAPS_OVER_SYNTHETIC_AXIS_COUNT_BENCHMARKS",
+    "reason_modules_retained": "NO_CALL_GRAPH_PROOF_OF_REDUNDANCY; HISTORY_AND_RESEARCH_ORGANS_PRESERVED",
+    "schema": "atlas-law-network-research-focus/v1"
+  }
+}

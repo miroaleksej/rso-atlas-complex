@@ -1,0 +1,40 @@
+{
+  "schema": "phi-dns-turbulence-closure-dataset/v1",
+  "filter_ratio": 2,
+  "atlas_grid_points": 9,
+  "datasets": [
+    {
+      "study_id": "JHTDB-8192-S0-R1",
+      "role": "DISCOVERY",
+      "regime_id": "SPATIAL_REGION_1_SAME_REYNOLDS",
+      "path": "jhtdb_sgs_fresh_8192/JHTDB-8192-S0-R1.npz",
+      "subcube_offset": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "study_id": "JHTDB-8192-S0-R2",
+      "role": "SEALED_HOLDOUT",
+      "regime_id": "SPATIAL_REGION_2_SAME_REYNOLDS",
+      "path": "jhtdb_sgs_fresh_8192/JHTDB-8192-S0-R2.npz",
+      "subcube_offset": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "study_id": "JHTDB-8192-S0-R3",
+      "role": "SEALED_HOLDOUT",
+      "regime_id": "SPATIAL_REGION_3_SAME_REYNOLDS",
+      "path": "jhtdb_sgs_fresh_8192/JHTDB-8192-S0-R3.npz",
+      "subcube_offset": [
+        3,
+        3,
+        3
+      ]
+    }
+  ]
+}

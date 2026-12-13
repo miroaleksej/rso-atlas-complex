@@ -1,0 +1,611 @@
+{
+  "schema": "atlas-law-space-blind-recovery-experiment/v1",
+  "system": {
+    "root": "/mnt/data/atlas_f227_work/atlas",
+    "authoritative_search_owner": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+    "universal_discovery_owner": "UNIVERSAL-LAW-DISCOVERY/1.0.0"
+  },
+  "protocol": {
+    "formula_blind": true,
+    "law_names_not_passed_to_recovery_owner": true,
+    "known_law_catalog_not_used_by_authoritative_search": true,
+    "frozen_before_ood": true,
+    "ood_refit": false,
+    "family_withheld_target_labels_not_passed": true
+  },
+  "formula_blind": {
+    "schema": "atlas-law-space-formula-blind/v1",
+    "seed": 20261003,
+    "case_count": 14,
+    "functional_ood_pass_count": 14,
+    "typed_ood_pass_count": 14,
+    "rows": [
+      {
+        "case_id": "hooke",
+        "domain": "mechanics",
+        "held_truth_formula": "F=-k*x",
+        "family": "LINEAR_CONSTITUTIVE",
+        "train_input_digest": "9d8d8ff409854e6ca1da70dfae5920fbf921d80730be452da0130f3f7712826e",
+        "freeze_digest": "685bb6f81364f94e09c681e401b016b4e0d895bfcd83f6f36382010e93f8b1c3",
+        "owner_id": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+        "owner_target_expression_visible": false,
+        "owner_known_law_catalog_used": false,
+        "owner_benchmark_variable_dictionary_used": false,
+        "status": "PROVISIONAL_RELATION_HYPOTHESIS_WITHIN_ATLAS_SPACE",
+        "train_nrmse": 0.0,
+        "ood_nrmse": 0.0,
+        "selected_relation": {
+          "coefficients": [
+            -1.0
+          ],
+          "coordinate_projections": [
+            "k*x"
+          ],
+          "coordinate_kinds": [
+            "monomial"
+          ],
+          "canonical_axis_ids": [
+            "dimensionless_group_structure"
+          ]
+        },
+        "typed_coordinate_recovery": true,
+        "functional_ood_recovery": true,
+        "canonical_axis_ids": [
+          "dimensionless_group_structure"
+        ]
+      },
+      {
+        "case_id": "kinetic_energy",
+        "domain": "mechanics",
+        "held_truth_formula": "E=0.5*m*v**2",
+        "family": "QUADRATIC_SCALING",
+        "train_input_digest": "12be75fd569026955b55d3e70b0caa962c6094a03b43dc111dbaf41fb6bb5e62",
+        "freeze_digest": "ae5b181a2d06551ad6a3be1f2db2394a81f86ee2465918ae28ec6cd74119bbe8",
+        "owner_id": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+        "owner_target_expression_visible": false,
+        "owner_known_law_catalog_used": false,
+        "owner_benchmark_variable_dictionary_used": false,
+        "status": "PROVISIONAL_RELATION_HYPOTHESIS_WITHIN_ATLAS_SPACE",
+        "train_nrmse": 3.0472062454970876e-16,
+        "ood_nrmse": 2.9536539389694975e-16,
+        "selected_relation": {
+          "coefficients": [
+            0.5000000000000001
+          ],
+          "coordinate_projections": [
+            "m*v**2"
+          ],
+          "coordinate_kinds": [
+            "monomial"
+          ],
+          "canonical_axis_ids": [
+            "dimensionless_group_structure"
+          ]
+        },
+        "typed_coordinate_recovery": true,
+        "functional_ood_recovery": true,
+        "canonical_axis_ids": [
+          "dimensionless_group_structure"
+        ]
+      },
+      {
+        "case_id": "newton_gravity",
+        "domain": "gravitation",
+        "held_truth_formula": "F=G*m1*m2/r**2",
+        "family": "INVERSE_SQUARE",
+        "train_input_digest": "2bcbeac8da48db7a0455e934ef0cbda1171587ad6ac359f47103bd47c94e1ecb",
+        "freeze_digest": "6e68e93ff55cf817fb3f9ed14949488c3ea33b8d43db5d98384c6e2adcaef1f9",
+        "owner_id": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+        "owner_target_expression_visible": false,
+        "owner_known_law_catalog_used": false,
+        "owner_benchmark_variable_dictionary_used": false,
+        "status": "PROVISIONAL_RELATION_HYPOTHESIS_WITHIN_ATLAS_SPACE",
+        "train_nrmse": 3.898606272149178e-18,
+        "ood_nrmse": 0.0,
+        "selected_relation": {
+          "coefficients": [
+            1.0
+          ],
+          "coordinate_projections": [
+            "G*m1*m2*r**-2"
+          ],
+          "coordinate_kinds": [
+            "monomial"
+          ],
+          "canonical_axis_ids": [
+            "dimensionless_group_structure"
+          ]
+        },
+        "typed_coordinate_recovery": true,
+        "functional_ood_recovery": true,
+        "canonical_axis_ids": [
+          "dimensionless_group_structure"
+        ]
+      },
+      {
+        "case_id": "coulomb",
+        "domain": "electromagnetism",
+        "held_truth_formula": "F=k_e*q1*q2/r**2",
+        "family": "INVERSE_SQUARE",
+        "train_input_digest": "7bb064c15a748343651e9b1b7b7d4cf88930896b939ae5a89d1f193144461790",
+        "freeze_digest": "eaeb6e802d2c8080984cad1db2ec63563802b4e8bc333f2f05e53a8878cc1e12",
+        "owner_id": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+        "owner_target_expression_visible": false,
+        "owner_known_law_catalog_used": false,
+        "owner_benchmark_variable_dictionary_used": false,
+        "status": "PROVISIONAL_RELATION_HYPOTHESIS_WITHIN_ATLAS_SPACE",
+        "train_nrmse": 6.476069321856965e-17,
+        "ood_nrmse": 0.0,
+        "selected_relation": {
+          "coefficients": [
+            1.0
+          ],
+          "coordinate_projections": [
+            "k_e*q1*q2*r**-2"
+          ],
+          "coordinate_kinds": [
+            "monomial"
+          ],
+          "canonical_axis_ids": [
+            "dimensionless_group_structure"
+          ]
+        },
+        "typed_coordinate_recovery": true,
+        "functional_ood_recovery": true,
+        "canonical_axis_ids": [
+          "dimensionless_group_structure"
+        ]
+      },
+      {
+        "case_id": "ideal_gas",
+        "domain": "thermodynamics",
+        "held_truth_formula": "P=n*R*T/V",
+        "family": "STATE_EQUATION",
+        "train_input_digest": "d94df6b5b06b71e69cbe2f81fcb9b9bd2d6bfed015769d9fb21e693a62067d71",
+        "freeze_digest": "aad092eae56c93e8801cf9fbdc05637760dd9eccb9e9aa0c6278889733ca5dad",
+        "owner_id": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+        "owner_target_expression_visible": false,
+        "owner_known_law_catalog_used": false,
+        "owner_benchmark_variable_dictionary_used": false,
+        "status": "PROVISIONAL_RELATION_HYPOTHESIS_WITHIN_ATLAS_SPACE",
+        "train_nrmse": 1.8563461643547178e-16,
+        "ood_nrmse": 0.0,
+        "selected_relation": {
+          "coefficients": [
+            1.0
+          ],
+          "coordinate_projections": [
+            "sqrt(n**2*R**2*T**2*V**-2)"
+          ],
+          "coordinate_kinds": [
+            "typed_square_root_scale"
+          ],
+          "canonical_axis_ids": [
+            "scale_invariance_structure"
+          ]
+        },
+        "typed_coordinate_recovery": true,
+        "functional_ood_recovery": true,
+        "canonical_axis_ids": [
+          "scale_invariance_structure"
+        ]
+      },
+      {
+        "case_id": "stefan_boltzmann",
+        "domain": "radiation_thermodynamics",
+        "held_truth_formula": "P=sigma*A*T**4",
+        "family": "POWER_SCALING",
+        "train_input_digest": "009446b52f68d8f2e4a30f6790fc4fcd518439a2ec56bb31bdd67a68ab9ff144",
+        "freeze_digest": "54584b3f6d9833866e6a7419c70f4679c60a5e71428b2f5da3e3f7b054e99a65",
+        "owner_id": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+        "owner_target_expression_visible": false,
+        "owner_known_law_catalog_used": false,
+        "owner_benchmark_variable_dictionary_used": false,
+        "status": "PROVISIONAL_RELATION_HYPOTHESIS_WITHIN_ATLAS_SPACE",
+        "train_nrmse": 0.0,
+        "ood_nrmse": 0.0,
+        "selected_relation": {
+          "coefficients": [
+            1.0
+          ],
+          "coordinate_projections": [
+            "sigma*A*T**4"
+          ],
+          "coordinate_kinds": [
+            "monomial"
+          ],
+          "canonical_axis_ids": [
+            "dimensionless_group_structure"
+          ]
+        },
+        "typed_coordinate_recovery": true,
+        "functional_ood_recovery": true,
+        "canonical_axis_ids": [
+          "dimensionless_group_structure"
+        ]
+      },
+      {
+        "case_id": "planck_einstein",
+        "domain": "quantum",
+        "held_truth_formula": "E=h*nu",
+        "family": "QUANTUM_SCALE_PRODUCT",
+        "train_input_digest": "fd9c00039ffab848ef373251585a423732d0d3bf589f32e1086a17db30d186f5",
+        "freeze_digest": "fcdda90efc07e568874f301520ff1d961a657013f6c0884daa85c818fed890a4",
+        "owner_id": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+        "owner_target_expression_visible": false,
+        "owner_known_law_catalog_used": false,
+        "owner_benchmark_variable_dictionary_used": false,
+        "status": "PROVISIONAL_RELATION_HYPOTHESIS_WITHIN_ATLAS_SPACE",
+        "train_nrmse": 4.2870786375926153e-16,
+        "ood_nrmse": 4.235529706121753e-16,
+        "selected_relation": {
+          "coefficients": [
+            1.0000000000000002
+          ],
+          "coordinate_projections": [
+            "h*nu"
+          ],
+          "coordinate_kinds": [
+            "monomial"
+          ],
+          "canonical_axis_ids": [
+            "dimensionless_group_structure"
+          ]
+        },
+        "typed_coordinate_recovery": true,
+        "functional_ood_recovery": true,
+        "canonical_axis_ids": [
+          "dimensionless_group_structure"
+        ]
+      },
+      {
+        "case_id": "de_broglie",
+        "domain": "quantum",
+        "held_truth_formula": "p=h/lambda",
+        "family": "QUANTUM_SCALE_RECIPROCAL",
+        "train_input_digest": "f79ea651919638dd1b5ba862f085dbcbc06bcfa1b23135840d82916be5d4b47a",
+        "freeze_digest": "8a057946bbb3bc83c4d76492189185ab52844b8cf22b4abb3e0b38f3b9dcd3ab",
+        "owner_id": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+        "owner_target_expression_visible": false,
+        "owner_known_law_catalog_used": false,
+        "owner_benchmark_variable_dictionary_used": false,
+        "status": "PROVISIONAL_RELATION_HYPOTHESIS_WITHIN_ATLAS_SPACE",
+        "train_nrmse": 4.354081304423099e-16,
+        "ood_nrmse": 4.81334688378067e-16,
+        "selected_relation": {
+          "coefficients": [
+            1.0000000000000004
+          ],
+          "coordinate_projections": [
+            "h*lambda**-1"
+          ],
+          "coordinate_kinds": [
+            "monomial"
+          ],
+          "canonical_axis_ids": [
+            "dimensionless_group_structure"
+          ]
+        },
+        "typed_coordinate_recovery": true,
+        "functional_ood_recovery": true,
+        "canonical_axis_ids": [
+          "dimensionless_group_structure"
+        ]
+      },
+      {
+        "case_id": "dynamic_pressure",
+        "domain": "fluid_mechanics",
+        "held_truth_formula": "P=0.5*rho*v**2",
+        "family": "QUADRATIC_SCALING",
+        "train_input_digest": "ffcd822b54b0f906c381934824dcfc9e30c872b40a31f965c86ac8c072ce2ff4",
+        "freeze_digest": "7c33243cff8e143499de2b32976cc98ebed4c59270bc19aee7a08d9ab6dea4e4",
+        "owner_id": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+        "owner_target_expression_visible": false,
+        "owner_known_law_catalog_used": false,
+        "owner_benchmark_variable_dictionary_used": false,
+        "status": "PROVISIONAL_RELATION_HYPOTHESIS_WITHIN_ATLAS_SPACE",
+        "train_nrmse": 3.0491664396633573e-16,
+        "ood_nrmse": 2.8764599433154134e-16,
+        "selected_relation": {
+          "coefficients": [
+            0.5000000000000001
+          ],
+          "coordinate_projections": [
+            "rho*v**2"
+          ],
+          "coordinate_kinds": [
+            "monomial"
+          ],
+          "canonical_axis_ids": [
+            "dimensionless_group_structure"
+          ]
+        },
+        "typed_coordinate_recovery": true,
+        "functional_ood_recovery": true,
+        "canonical_axis_ids": [
+          "dimensionless_group_structure"
+        ]
+      },
+      {
+        "case_id": "diffusion_timescale",
+        "domain": "transport",
+        "held_truth_formula": "tau=L0**2/D",
+        "family": "DIFFUSIVE_SCALING",
+        "train_input_digest": "bfb950acd0f1598c2596e12b4c92f03276d798f5e0718a72587179e59f0031f4",
+        "freeze_digest": "9d29a512cb3abf3b906d3150229a8c6bc66af54d8c70a8f695be7474861c532c",
+        "owner_id": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+        "owner_target_expression_visible": false,
+        "owner_known_law_catalog_used": false,
+        "owner_benchmark_variable_dictionary_used": false,
+        "status": "PROVISIONAL_RELATION_HYPOTHESIS_WITHIN_ATLAS_SPACE",
+        "train_nrmse": 1.5895543939477059e-16,
+        "ood_nrmse": 0.0,
+        "selected_relation": {
+          "coefficients": [
+            1.0
+          ],
+          "coordinate_projections": [
+            "L0**2*D**-1"
+          ],
+          "coordinate_kinds": [
+            "monomial"
+          ],
+          "canonical_axis_ids": [
+            "dimensionless_group_structure"
+          ]
+        },
+        "typed_coordinate_recovery": true,
+        "functional_ood_recovery": true,
+        "canonical_axis_ids": [
+          "dimensionless_group_structure"
+        ]
+      },
+      {
+        "case_id": "wave_speed",
+        "domain": "waves",
+        "held_truth_formula": "c=f*lambda",
+        "family": "KINEMATIC_PRODUCT",
+        "train_input_digest": "a39e846cb927666bc0358795cc5a46fc05bd6bfc37253b5fcffc2d5a4168a16a",
+        "freeze_digest": "0590eda2e2c66ba6f5bafba65a497321fdff24451e18503f768546ddf50ae683",
+        "owner_id": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+        "owner_target_expression_visible": false,
+        "owner_known_law_catalog_used": false,
+        "owner_benchmark_variable_dictionary_used": false,
+        "status": "PROVISIONAL_RELATION_HYPOTHESIS_WITHIN_ATLAS_SPACE",
+        "train_nrmse": 2.342123603911983e-16,
+        "ood_nrmse": 2.5743498791351636e-16,
+        "selected_relation": {
+          "coefficients": [
+            0.9999999999999999
+          ],
+          "coordinate_projections": [
+            "f*lambda"
+          ],
+          "coordinate_kinds": [
+            "monomial"
+          ],
+          "canonical_axis_ids": [
+            "dimensionless_group_structure"
+          ]
+        },
+        "typed_coordinate_recovery": true,
+        "functional_ood_recovery": true,
+        "canonical_axis_ids": [
+          "dimensionless_group_structure"
+        ]
+      },
+      {
+        "case_id": "fourier_flux",
+        "domain": "heat_transport",
+        "held_truth_formula": "q=-k*gradT",
+        "family": "LINEAR_CONSTITUTIVE",
+        "train_input_digest": "932f4ac937be28b875f6258b5ddfe11d4cc503254b328ff7d279320201801298",
+        "freeze_digest": "40ee9e1ffcb5b120ee68ea689acf59ed39c564bd4c02b73017436944f58543d2",
+        "owner_id": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+        "owner_target_expression_visible": false,
+        "owner_known_law_catalog_used": false,
+        "owner_benchmark_variable_dictionary_used": false,
+        "status": "PROVISIONAL_RELATION_HYPOTHESIS_WITHIN_ATLAS_SPACE",
+        "train_nrmse": 0.0,
+        "ood_nrmse": 0.0,
+        "selected_relation": {
+          "coefficients": [
+            -1.0
+          ],
+          "coordinate_projections": [
+            "k*gradT"
+          ],
+          "coordinate_kinds": [
+            "monomial"
+          ],
+          "canonical_axis_ids": [
+            "dimensionless_group_structure"
+          ]
+        },
+        "typed_coordinate_recovery": true,
+        "functional_ood_recovery": true,
+        "canonical_axis_ids": [
+          "dimensionless_group_structure"
+        ]
+      },
+      {
+        "case_id": "fick_flux",
+        "domain": "mass_transport",
+        "held_truth_formula": "J=-D*gradc",
+        "family": "LINEAR_CONSTITUTIVE",
+        "train_input_digest": "22241c8dadf00f69fb3d13cd0e722ee326bb440846a6bae66fb136ad0342a698",
+        "freeze_digest": "f0a3dcf458781b1f746eb9fe93ec10383786bb3c3770f919065a9b39d2752aa2",
+        "owner_id": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+        "owner_target_expression_visible": false,
+        "owner_known_law_catalog_used": false,
+        "owner_benchmark_variable_dictionary_used": false,
+        "status": "PROVISIONAL_RELATION_HYPOTHESIS_WITHIN_ATLAS_SPACE",
+        "train_nrmse": 3.5588960060050757e-16,
+        "ood_nrmse": 3.281841329432915e-16,
+        "selected_relation": {
+          "coefficients": [
+            -1.0000000000000002
+          ],
+          "coordinate_projections": [
+            "D*gradc"
+          ],
+          "coordinate_kinds": [
+            "monomial"
+          ],
+          "canonical_axis_ids": [
+            "dimensionless_group_structure"
+          ]
+        },
+        "typed_coordinate_recovery": true,
+        "functional_ood_recovery": true,
+        "canonical_axis_ids": [
+          "dimensionless_group_structure"
+        ]
+      },
+      {
+        "case_id": "ohm_local",
+        "domain": "electromagnetism",
+        "held_truth_formula": "J=sigma*Efield",
+        "family": "LINEAR_CONSTITUTIVE",
+        "train_input_digest": "74ff0a61fea8d3ff9ce5040b406c8e3744d29af78834893a5f4f94b12800327c",
+        "freeze_digest": "2ff2fefc906e0d2068183dcb3771572aaaa66a1e507aab7121e1fdd676be7d5b",
+        "owner_id": "ATLAS-LAW-SPACE-SEARCH/1.0.1",
+        "owner_target_expression_visible": false,
+        "owner_known_law_catalog_used": false,
+        "owner_benchmark_variable_dictionary_used": false,
+        "status": "PROVISIONAL_RELATION_HYPOTHESIS_WITHIN_ATLAS_SPACE",
+        "train_nrmse": 0.0,
+        "ood_nrmse": 0.0,
+        "selected_relation": {
+          "coefficients": [
+            1.0
+          ],
+          "coordinate_projections": [
+            "sigma*Efield"
+          ],
+          "coordinate_kinds": [
+            "monomial"
+          ],
+          "canonical_axis_ids": [
+            "dimensionless_group_structure"
+          ]
+        },
+        "typed_coordinate_recovery": true,
+        "functional_ood_recovery": true,
+        "canonical_axis_ids": [
+          "dimensionless_group_structure"
+        ]
+      }
+    ],
+    "claim_boundary": {
+      "owner_saw_formula_or_law_name": false,
+      "known_law_catalog_used": false,
+      "functional_equivalence_is_world_novelty": false,
+      "synthetic_recovery_is_new_physical_law": false,
+      "frozen_ood_replay_refits_candidate": false
+    }
+  },
+  "family_withheld_transfer": {
+    "schema": "atlas-law-space-family-withheld-transfer/v1",
+    "seed": 20261003,
+    "family_count": 3,
+    "pass_count": 3,
+    "rows": [
+      {
+        "withheld_family_id": "LINEAR",
+        "named_family_examples_available_to_target_owner": false,
+        "source_domains": [
+          {
+            "domain": "mechanics",
+            "label_after_evaluation": "Hooke response",
+            "selected_family": "AFFINE",
+            "holdout_nrmse": 4.473369356452002e-16
+          },
+          {
+            "domain": "electrical",
+            "label_after_evaluation": "Ohmic response",
+            "selected_family": "AFFINE",
+            "holdout_nrmse": 4.721326103276521e-16
+          }
+        ],
+        "target_domain": "transport",
+        "target_label_revealed_after_freeze": "Fourier/Fick-type response",
+        "expected_abstract_family_after_reveal": "AFFINE",
+        "target_selected_family": "AFFINE",
+        "target_holdout_nrmse": 9.887477751806728e-16,
+        "source_consensus": true,
+        "zero_shot_transfer_pass": true
+      },
+      {
+        "withheld_family_id": "INVERSE_SQUARE",
+        "named_family_examples_available_to_target_owner": false,
+        "source_domains": [
+          {
+            "domain": "gravity",
+            "label_after_evaluation": "Newtonian source field",
+            "selected_family": "POWER",
+            "holdout_nrmse": 2.2567176712079804e-17
+          },
+          {
+            "domain": "electrostatic",
+            "label_after_evaluation": "Coulomb source field",
+            "selected_family": "POWER",
+            "holdout_nrmse": 1.478180932488934e-17
+          }
+        ],
+        "target_domain": "radiative",
+        "target_label_revealed_after_freeze": "spherical dilution",
+        "expected_abstract_family_after_reveal": "POWER",
+        "target_selected_family": "POWER",
+        "target_holdout_nrmse": 8.58440272965336e-18,
+        "source_consensus": true,
+        "zero_shot_transfer_pass": true
+      },
+      {
+        "withheld_family_id": "EXPONENTIAL",
+        "named_family_examples_available_to_target_owner": false,
+        "source_domains": [
+          {
+            "domain": "radioactive",
+            "label_after_evaluation": "radioactive decay",
+            "selected_family": "EXPONENTIAL",
+            "holdout_nrmse": 3.0677412201465245e-17
+          },
+          {
+            "domain": "relaxation",
+            "label_after_evaluation": "linear relaxation",
+            "selected_family": "EXPONENTIAL",
+            "holdout_nrmse": 1.2070045572833535e-17
+          }
+        ],
+        "target_domain": "attenuation",
+        "target_label_revealed_after_freeze": "Beer-Lambert attenuation",
+        "expected_abstract_family_after_reveal": "EXPONENTIAL",
+        "target_selected_family": "EXPONENTIAL",
+        "target_holdout_nrmse": 6.424076820343213e-17,
+        "source_consensus": true,
+        "zero_shot_transfer_pass": true
+      }
+    ],
+    "claim_boundary": {
+      "target_owner_received_family_label": false,
+      "target_owner_used_named_law_catalog": false,
+      "result_demonstrates_shared_grammar_axis_transfer": true,
+      "result_demonstrates_online_meta_learning_from_source_rows": false,
+      "result_establishes_new_physics": false
+    }
+  },
+  "acceptance": {
+    "functional_ood_all_cases": true,
+    "typed_ood_all_cases": true,
+    "family_withheld_all_families": true
+  },
+  "status": "PASS",
+  "claim_boundary": {
+    "new_law_of_nature_discovered": false,
+    "all_future_physical_laws_proven_recoverable": false,
+    "result_tests_navigation_in_current_admitted_law_space": true,
+    "representation_birth_remains_required_outside_current_space": true
+  },
+  "sha256": "144b14274de9a78a5e526ad76689740ec1db528cee96e82b53f384f0854fc11f"
+}

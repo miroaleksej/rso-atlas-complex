@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-c126-jhtdb-spatial-benchmark-freeze/v1",
+  "experimental_scope": "SINGLE_SNAPSHOT_SPATIAL_TRANSFER_ONLY_NO_TIME_SERIES",
+  "source_dataset": "JHTDB isotropic8192 snapshot=0 as recorded in existing acquisition receipt",
+  "prior_protocol_digest": "c41038ac515826c3d6acf722488e788b13ad337e5beb40f9d903d7a401fda4bf",
+  "target": "native _sgs_residual unresolved convective acceleration component x",
+  "native_adapter": "evaluation.turbulence_dns_closure_experiment._sgs_residual",
+  "filter_ratio": 2,
+  "atlas_grid_points": 9,
+  "models": [
+    "ZERO",
+    "TRAIN_MEAN",
+    "SMAGORINSKY_FORCE_ONE_COEFF",
+    "CLARK_GRADIENT_FORCE_ONE_COEFF",
+    "SMAG_PLUS_CLARK_TWO_COEFF",
+    "ATLAS_NATIVE_AXIS_BIRTH"
+  ],
+  "native_fit": {
+    "components": [
+      "x"
+    ],
+    "rank_shell_budget": 3,
+    "factor_depth_budget": 2,
+    "axis_birth_trial_budget": 512,
+    "fit_tolerance_nrmse": 0.25,
+    "null_control": true
+  },
+  "baseline_fit": "ordinary least squares on R1 ONLY; holdout R2 and R3 are never refit",
+  "metrics": [
+    "RMS_NORMALIZED_ERROR_HOLDOUT",
+    "RMSE",
+    "PEARSON_CORRELATION",
+    "IMPROVEMENT_VS_ZERO"
+  ],
+  "acceptance": "Atlas NRMSE <= 0.8*best conventional model on BOTH R2 and R3, and better than null control",
+  "sensitivity": "report spectral cutout nonperiodicity; do not assert divergence-free periodic dynamics",
+  "novelty_boundary": "not a new physics law; not a test of NSE regularity; not independent temporal validation",
+  "samples": [
+    {
+      "study_id": "JHTDB-8192-S0-R1",
+      "role": "DISCOVERY",
+      "source_npz": "examples/jhtdb_sgs_fresh_8192/JHTDB-8192-S0-R1.npz",
+      "sha256": "cc12015124753e215db1a47aacf4a61b9d2bcb8182adde7b6341bb8afbfcd515",
+      "subcube_offset": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "study_id": "JHTDB-8192-S0-R2",
+      "role": "SEALED_HOLDOUT",
+      "source_npz": "examples/jhtdb_sgs_fresh_8192/JHTDB-8192-S0-R2.npz",
+      "sha256": "35526a5a882e3800d6a8508fef38d96d974d8362fe62c2c35ca2e9bc152873fa",
+      "subcube_offset": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "study_id": "JHTDB-8192-S0-R3",
+      "role": "SEALED_HOLDOUT",
+      "source_npz": "examples/jhtdb_sgs_fresh_8192/JHTDB-8192-S0-R3.npz",
+      "sha256": "8de091c478696f22f16d752e5423f69c09f179f4dda886bac226a23f9fc07dd6",
+      "subcube_offset": [
+        3,
+        3,
+        3
+      ]
+    }
+  ],
+  "preexisting_raw_data_inspected_by_prior_project": true,
+  "c125_new_phase_axes_not_directly_testable_in_this_instantaneous_SGS_target": true,
+  "freeze_sha256": "12eaf9cfb18f84866dfd885909fbebcc0801fbcfa9122e8d1e17637222bd354d"
+}

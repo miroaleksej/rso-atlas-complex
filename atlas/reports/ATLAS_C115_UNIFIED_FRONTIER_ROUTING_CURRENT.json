@@ -1,0 +1,404 @@
+{
+  "claim_boundary": {
+    "all_frontier_obligations_mathematically_resolved": false,
+    "full_AI_qualification_executed": false,
+    "no_parallel_mathematical_engine": true,
+    "read_only_no_memory_mutation": true,
+    "world_validation_inferred_from_structural_projections": false
+  },
+  "counts": {
+    "f22_junction_count": 12,
+    "frontier_count": 34,
+    "global_NSE_regularity_proved": false,
+    "native_obligation_steps_executed": 16,
+    "new_world_law_proved": false,
+    "original_history_preserved": true,
+    "unbound_older_obligations_preserved": 18,
+    "unique_f22_source_projections_executed": 13
+  },
+  "digest": "2e77b8992a0c863963817087f5b1798cf65d2a7de030b59047bd957cbd7bdde0",
+  "frontier_source": "VERIFIED_DISCOVERY_FRONTIER_AND_SEALED_ACTIVE_CANDIDATES_LEDGER",
+  "owner": "SCIENTIFIC-RESEARCH-CYCLE/15.3.0",
+  "rows": [
+    {
+      "candidate_digest": "b6705bb0ed0f2e28930789e955c29cb7516d8f774fa01f4b83ee2fffcb5af95b",
+      "candidate_id": "ATLAS-NSE-SIGNED-INTERBAND-DELayed-BIRTH",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "e43e72cf332e11f1f0882619dca3a4511395b4c188336f538c11eee46444508c",
+      "research_stage": "C101",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "all_individual_projections_proved": false,
+      "candidate_digest": "e14eb16834311503068ec0e751927b924ac21a42a4ab835e497b4b6ed564270d",
+      "candidate_id": "THEORY-JUNCTION-90FA8B321EB40F75CD54",
+      "joint_cross_domain_operator_proved": false,
+      "method_id": "prove_phi_typed_measurement_projection",
+      "native_executed": true,
+      "receipt_digest": "2d8d21894aec4648914cc484a6933a573302bc77a0409a2f206e177a4a6b3a50",
+      "research_stage": "INTERDISCIPLINARY_F22",
+      "source_projection_statuses": {
+        "SUBSPACE-0DAAC6B0EE4092AEDC77": "TYPED_MEASUREMENT_PROJECTION_BLOCKED",
+        "SUBSPACE-0F7BCAA86B7AFED82840": "TYPED_MEASUREMENT_PROJECTION_PROVEN"
+      },
+      "status": "F22_TYPED_SOURCE_PREFLIGHT_EXECUTED_JOINT_LAW_OPEN"
+    },
+    {
+      "candidate_digest": "5ae0bbf1e16306519add9e41586133dc27d1e06f4230bf870b79ff4f26b345e7",
+      "candidate_id": "ATLAS-NSE-LOW-BAND-TO-INTERNAL-REDUCTION",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "9b5adeec586bb7bed24b579c2287449dc6d8fc8c0d4ee3309ac1bebf7fa3ce49",
+      "research_stage": "C101",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "all_individual_projections_proved": true,
+      "candidate_digest": "e25c471878508b3efb82fbca405c9e3e2dffc65cc77c56bff114f2b0f6872736",
+      "candidate_id": "THEORY-JUNCTION-92720BA679A1197551E0",
+      "joint_cross_domain_operator_proved": false,
+      "method_id": "prove_phi_typed_measurement_projection",
+      "native_executed": true,
+      "receipt_digest": "cb50768188ae74f146896d1e149dd19c33e69dfd7677f6c3b7641c5540a7ead5",
+      "research_stage": "INTERDISCIPLINARY_F22",
+      "source_projection_statuses": {
+        "SUBSPACE-0E0DDC8004B1A1E327D5": "TYPED_MEASUREMENT_PROJECTION_PROVEN",
+        "SUBSPACE-0F7BCAA86B7AFED82840": "TYPED_MEASUREMENT_PROJECTION_PROVEN"
+      },
+      "status": "F22_TYPED_SOURCE_PREFLIGHT_EXECUTED_JOINT_LAW_OPEN"
+    },
+    {
+      "candidate_digest": "c299f4852ab6b5d9abb6b1b57bb35fe80054bcd343c77f4f33b8e90c01db771a",
+      "candidate_id": "ATLAS-NSE-PHASE-SIGN-DECOUPLING",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "5bc18f286dd226b17cb56c8880adb8434df7922b47d37cca8e6f249715aded04",
+      "research_stage": "C101",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "all_individual_projections_proved": false,
+      "candidate_digest": "a0295cf3632d657e742a33a2aaac4428ef8a9fb96c6b3f2b81516049aa09ec0a",
+      "candidate_id": "THEORY-JUNCTION-147680387B9E39A4EEBD",
+      "joint_cross_domain_operator_proved": false,
+      "method_id": "prove_phi_typed_measurement_projection",
+      "native_executed": true,
+      "receipt_digest": "33f705333cc23d697de2ef49289eb0be7ff1671463c4578280a378ca43fa526b",
+      "research_stage": "INTERDISCIPLINARY_F22",
+      "source_projection_statuses": {
+        "SUBSPACE-00BE16B5890A3309672D": "TYPED_MEASUREMENT_PROJECTION_BLOCKED",
+        "SUBSPACE-0F9D85342970EEDD21A9": "TYPED_MEASUREMENT_PROJECTION_BLOCKED"
+      },
+      "status": "F22_TYPED_SOURCE_PREFLIGHT_EXECUTED_JOINT_LAW_OPEN"
+    },
+    {
+      "candidate_digest": "32bde0cc76a2316879e66cde4be7bbff393c93eae67447ec5818d0f73ca544b2",
+      "candidate_id": "ATLAS-NSE-UNKNOWN-INTERBAND-OPERATOR",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "68609e4d6fa9c9b4e4f8ee896a39df0eb346a02d18c1092423ba55a6a46886ef",
+      "research_stage": "C101",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "all_individual_projections_proved": false,
+      "candidate_digest": "36c74278217ec1f8839811cb1169b0b45165b4528458353517fe40aa6534f91c",
+      "candidate_id": "THEORY-JUNCTION-ED5D1825F75844E2D59D",
+      "joint_cross_domain_operator_proved": false,
+      "method_id": "prove_phi_typed_measurement_projection",
+      "native_executed": true,
+      "receipt_digest": "89dd7447cfd3361c4f543e94e7f6e5d671b3c720f8c3ac5e7d3273bbbf45e2e2",
+      "research_stage": "INTERDISCIPLINARY_F22",
+      "source_projection_statuses": {
+        "SUBSPACE-00C8CB34C3AAB6AE5FC4": "TYPED_MEASUREMENT_PROJECTION_BLOCKED",
+        "SUBSPACE-0F9D85342970EEDD21A9": "TYPED_MEASUREMENT_PROJECTION_BLOCKED"
+      },
+      "status": "F22_TYPED_SOURCE_PREFLIGHT_EXECUTED_JOINT_LAW_OPEN"
+    },
+    {
+      "candidate_digest": "af5dbbf2022e45362e1d5333f0e471f1889dbcebc1a3aef20b7c31734a3cccba",
+      "candidate_id": "ATLAS-NSE-EMPIRICAL-CHEBYSHEV-552",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "beb7d37748895881b46d2023678e70b4b7c4ddc755e908f6b8dc47f3dabb2170",
+      "research_stage": "C101",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "all_individual_projections_proved": false,
+      "candidate_digest": "7e199dfb1b7b600d7a3cf5ccdceb2342f2afb904f84af19d17b4f9ff4891afa7",
+      "candidate_id": "THEORY-JUNCTION-B0D587B57E0612AB4DC8",
+      "joint_cross_domain_operator_proved": false,
+      "method_id": "prove_phi_typed_measurement_projection",
+      "native_executed": true,
+      "receipt_digest": "2913a54bab6d651dedf451345c01f083477c2551ede6921c1c94cbe22cdc33ff",
+      "research_stage": "INTERDISCIPLINARY_F22",
+      "source_projection_statuses": {
+        "SUBSPACE-0357F0293662A634F43B": "TYPED_MEASUREMENT_PROJECTION_BLOCKED",
+        "SUBSPACE-0F9D85342970EEDD21A9": "TYPED_MEASUREMENT_PROJECTION_BLOCKED"
+      },
+      "status": "F22_TYPED_SOURCE_PREFLIGHT_EXECUTED_JOINT_LAW_OPEN"
+    },
+    {
+      "candidate_digest": "d6ff35ea0240925d65d08e1cd78fd1a396e522f000280a67d1f84ef52b7284b5",
+      "candidate_id": "ATLAS-NSE-PHASE-TRIAD-TRANSLATION-INVARIANCE",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "b63a7a3545e620a21664d4ae6cd53794b051b185d6f1827622a08030251f7469",
+      "research_stage": "C102",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "all_individual_projections_proved": false,
+      "candidate_digest": "53f74cff8c1f1897bcd9fe05ab443027fc35156011cc3e0c3f1d6b7d4fe49250",
+      "candidate_id": "THEORY-JUNCTION-A4E778A0DF6DB2124670",
+      "joint_cross_domain_operator_proved": false,
+      "method_id": "prove_phi_typed_measurement_projection",
+      "native_executed": true,
+      "receipt_digest": "51cc08427117fa3465857040a5e8fda8e37db3cc084645041300f810d3d42d24",
+      "research_stage": "INTERDISCIPLINARY_F22",
+      "source_projection_statuses": {
+        "SUBSPACE-040E36EE5DE43914FAC9": "TYPED_MEASUREMENT_PROJECTION_BLOCKED",
+        "SUBSPACE-0F9D85342970EEDD21A9": "TYPED_MEASUREMENT_PROJECTION_BLOCKED"
+      },
+      "status": "F22_TYPED_SOURCE_PREFLIGHT_EXECUTED_JOINT_LAW_OPEN"
+    },
+    {
+      "candidate_digest": "c50726ca6734b368acbe27aa44d85627d3919decc961dec014231a4c88a3fac5",
+      "candidate_id": "ATLAS-NSE-CAUSAL-PHASE-TIME-PREDICTOR",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "66eb0c5900ec53902a4452224a43133e60a2b8ec613fd59b1a8f6d0ceb7934ad",
+      "research_stage": "C102",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "all_individual_projections_proved": false,
+      "candidate_digest": "696b94156ab8b0531193b7b4c03f35cc5c86d514ccea739c3e919c76ea0f98c5",
+      "candidate_id": "THEORY-JUNCTION-09E19986C2D5C85111D2",
+      "joint_cross_domain_operator_proved": false,
+      "method_id": "prove_phi_typed_measurement_projection",
+      "native_executed": true,
+      "receipt_digest": "847007921afc806e0b0bdf0ce662e21c874948b4af5c1cd1478da18f3312b4d2",
+      "research_stage": "INTERDISCIPLINARY_F22",
+      "source_projection_statuses": {
+        "SUBSPACE-07625C3E868910F70D9E": "TYPED_MEASUREMENT_PROJECTION_BLOCKED",
+        "SUBSPACE-0F9D85342970EEDD21A9": "TYPED_MEASUREMENT_PROJECTION_BLOCKED"
+      },
+      "status": "F22_TYPED_SOURCE_PREFLIGHT_EXECUTED_JOINT_LAW_OPEN"
+    },
+    {
+      "candidate_digest": "b2af4102c785ed247b80beefcd797b0003d78eb295c6380b3e6343056de133aa",
+      "candidate_id": "ATLAS-NSE-FOURIER-SUPPORTED-SUBSPACE-EMPIRICAL",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "c1e1f22adf08342e840a5a0f15d6e7d2d5514f66f9a61d59a6ac672dbe22a446",
+      "research_stage": "C102",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "all_individual_projections_proved": false,
+      "candidate_digest": "3e95a39d5e17314a094b9fdbfa03a75e4aa6d9775e6dca223de36bddf1657604",
+      "candidate_id": "THEORY-JUNCTION-618C6F8D1E3DCD482BC9",
+      "joint_cross_domain_operator_proved": false,
+      "method_id": "prove_phi_typed_measurement_projection",
+      "native_executed": true,
+      "receipt_digest": "0c540e027159be1e8a83a5a71d26227c9859243dbbe046cba8f3373bc4fb35f0",
+      "research_stage": "INTERDISCIPLINARY_F22",
+      "source_projection_statuses": {
+        "SUBSPACE-09611C466B299767A462": "TYPED_MEASUREMENT_PROJECTION_BLOCKED",
+        "SUBSPACE-0F9D85342970EEDD21A9": "TYPED_MEASUREMENT_PROJECTION_BLOCKED"
+      },
+      "status": "F22_TYPED_SOURCE_PREFLIGHT_EXECUTED_JOINT_LAW_OPEN"
+    },
+    {
+      "candidate_digest": "2e02a7e61595c22f4816bc08c356c1e3514da0c79fd3e4d73277ca6437bc4357",
+      "candidate_id": "ATLAS-NSE-EXACT-PHASE-BLIND-CARRIER-NO-GO",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "5dced9c31d1c2247c5259ac9b099062ec821429fe68e2eba0dd37eb6307dd24f",
+      "research_stage": "C103",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "all_individual_projections_proved": false,
+      "candidate_digest": "860037a95d4d5b3f354945d5859761dd4b69a914c349989fe724c62f43b51cae",
+      "candidate_id": "THEORY-JUNCTION-AD3FA1637F9BC7B0C0EA",
+      "joint_cross_domain_operator_proved": false,
+      "method_id": "prove_phi_typed_measurement_projection",
+      "native_executed": true,
+      "receipt_digest": "ac0b78330dcbaeb5c9c903eb25d69af898f20f55cc40d13b4b8ec99f316c6371",
+      "research_stage": "INTERDISCIPLINARY_F22",
+      "source_projection_statuses": {
+        "SUBSPACE-0AD43039D84537DBDAEC": "TYPED_MEASUREMENT_PROJECTION_PROVEN",
+        "SUBSPACE-0F9D85342970EEDD21A9": "TYPED_MEASUREMENT_PROJECTION_BLOCKED"
+      },
+      "status": "F22_TYPED_SOURCE_PREFLIGHT_EXECUTED_JOINT_LAW_OPEN"
+    },
+    {
+      "candidate_digest": "0fa6f115b104931b05f152a5a725fdfef429741d6c4d657fc772d76db6f9b39e",
+      "candidate_id": "ATLAS-NSE-EXACT-GEOMETRY-SIGNED-SHELL-TRIAD",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "91d96c9d79cd64d62c0ba31c7be6dcdb232436d3ccd33c4365439977fbbc886b",
+      "research_stage": "C103",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "all_individual_projections_proved": false,
+      "candidate_digest": "5280b32033be53cabb4565742832bac1c24a87b516dd3504a27a0fb0223f7d7d",
+      "candidate_id": "THEORY-JUNCTION-F07EDDC4C6E83BA74D00",
+      "joint_cross_domain_operator_proved": false,
+      "method_id": "prove_phi_typed_measurement_projection",
+      "native_executed": true,
+      "receipt_digest": "5fa72f186aa8aa5fd1b6e251e55958b9dbd46bbbe971482eb367baed5f596de4",
+      "research_stage": "INTERDISCIPLINARY_F22",
+      "source_projection_statuses": {
+        "SUBSPACE-0CA5E87FE88A83BCC2BC": "TYPED_MEASUREMENT_PROJECTION_BLOCKED",
+        "SUBSPACE-0F9D85342970EEDD21A9": "TYPED_MEASUREMENT_PROJECTION_BLOCKED"
+      },
+      "status": "F22_TYPED_SOURCE_PREFLIGHT_EXECUTED_JOINT_LAW_OPEN"
+    },
+    {
+      "candidate_digest": "4ae6a4b0ff29a66d0bac5235ea266c10668d30e70975ebdcf65af73ec51f9a36",
+      "candidate_id": "ATLAS-NSE-FROZEN-EIGHT-SHELL-TRANSFER-CANDIDATE",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "13098e725b05e65a193b6ea0ee7653b248c7e10a3d0130d7f2a81deaf4eabd08",
+      "research_stage": "C103",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "all_individual_projections_proved": false,
+      "candidate_digest": "640ecc787eca463831bdb8c92eb593878da4b93e2af98d4d793f70796b4587b6",
+      "candidate_id": "THEORY-JUNCTION-EDEAEEB8AF847EA51FD4",
+      "joint_cross_domain_operator_proved": false,
+      "method_id": "prove_phi_typed_measurement_projection",
+      "native_executed": true,
+      "receipt_digest": "bc4f48498391736d430004ac23fd250291056e0578225f6e5724070225862440",
+      "research_stage": "INTERDISCIPLINARY_F22",
+      "source_projection_statuses": {
+        "SUBSPACE-0D3E9F3F1BFB48E0CCF0": "TYPED_MEASUREMENT_PROJECTION_BLOCKED",
+        "SUBSPACE-0F9D85342970EEDD21A9": "TYPED_MEASUREMENT_PROJECTION_BLOCKED"
+      },
+      "status": "F22_TYPED_SOURCE_PREFLIGHT_EXECUTED_JOINT_LAW_OPEN"
+    },
+    {
+      "candidate_digest": "1e4f018846f5dc93c74f10f3add871c12f846a4c538dba6ba228a18a304c2b28",
+      "candidate_id": "ATLAS-NSE-RESOLUTION-BORN-SHELL-CARRIER",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "4c483559cc9177f70ef6c2c5efb03023800ade3e92bfdaa784a4a35d8e89a1ea",
+      "research_stage": "C103",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "all_individual_projections_proved": false,
+      "candidate_digest": "06f26b6e0c1a23fb0655d175ff8de66c34c202fa55751fca7beb2efc484acacd",
+      "candidate_id": "THEORY-JUNCTION-8323A522FEE00C37BF9D",
+      "joint_cross_domain_operator_proved": false,
+      "method_id": "prove_phi_typed_measurement_projection",
+      "native_executed": true,
+      "receipt_digest": "724440d9b2cce8c09cf054b4a09750c18382883e197fb7ae1adfe74ce92ebe31",
+      "research_stage": "INTERDISCIPLINARY_F22",
+      "source_projection_statuses": {
+        "SUBSPACE-0DAAC6B0EE4092AEDC77": "TYPED_MEASUREMENT_PROJECTION_BLOCKED",
+        "SUBSPACE-0F9D85342970EEDD21A9": "TYPED_MEASUREMENT_PROJECTION_BLOCKED"
+      },
+      "status": "F22_TYPED_SOURCE_PREFLIGHT_EXECUTED_JOINT_LAW_OPEN"
+    },
+    {
+      "candidate_digest": "a13d870c39c90a9f6d0ec892f6a6bf94fdbbbb9c7990e7a16c725f7bbe1391fb",
+      "candidate_id": "ATLAS-C104-REVERSE-OBSERVABILITY-CONSERVATION-SEAM",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "a1cdd158291e16def3cf8eec44a9dff8d3799343da9a15ba7afd83975f2c408c",
+      "research_stage": "C104",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "candidate_digest": "d15b29cdad9fa879d109d8cc6a491f0086c127ac27ddde2453e07fab109df265",
+      "candidate_id": "ATLAS-C105-NOISY-LATENT-MORPHISM-OPEN",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "32c51d460d52fd6e68409b6322e4baf10b6f6725644e0273511605400299a10e",
+      "research_stage": "C105",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "candidate_digest": "1577992e003b02e6649fa507dbfb68c6a9d3685e0cc86e2282e6eaa424ffd77a",
+      "candidate_id": "ATLAS-C106-NSE-OBSERVABILITY-GAP-OPEN",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "57d66cff9b9195fc311810b87565870671d6bfd2adde5b842bfd21a3f6039754",
+      "research_stage": "C106",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "candidate_digest": "12b048bc6f78d718af8c12da66da8d50c111b72c4892ee09137b65ef515f8bbd",
+      "candidate_id": "ATLAS-C107-SIGNED-CYCLE-VISCOUS-LEAKAGE-OPEN",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "bc8833746d8645a39150ab09b90ed16d1cc5906000ddd7cf766841f3211afa6c",
+      "research_stage": "C107",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "candidate_digest": "b841542285044eeb0c105d5d961a98ea10f96c18aafed9ef82f57f7e756dc6b7",
+      "candidate_id": "ATLAS-C108-HEAT-CYCLE-QUARTIC-JOINT-BUDGET-OPEN",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "a93158623f3af1efbe4871726d1f008c80df919ff704cdb570f6aa4f9573de9b",
+      "research_stage": "C108",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "candidate_digest": "064054a614f024d11581eea1fb558f7d8267cdc7a377c0277c44e22cc8eccaf8",
+      "candidate_id": "ATLAS-C109-P19-HEAT-DUAL-JOINT-SOURCE-OPEN",
+      "method_id": null,
+      "native_executed": false,
+      "receipt_digest": "02950744eb2c8d15ebd0d36943c3301ab06ef70891f5df83d9dd18afae89a35b",
+      "research_stage": "C109",
+      "status": "BLOCKED_MISSING_ATTESTED_TYPED_OPERATOR_BINDING"
+    },
+    {
+      "candidate_digest": "5fcb618eaf7dd13f9eed2a6a4799609292edeaccf03c2f71ca788608229c6040",
+      "candidate_id": "ATLAS-C110-P19-QUINTIC-BIRTH-DYNAMIC-COMPENSATION-OPEN",
+      "method_id": "analyze_phi_functional_estimate",
+      "native_executed": true,
+      "receipt_digest": "9be26320b1fc203b29eb4bb3aad77209d7fc423c135c2705ef8cb386e64ecbf6",
+      "research_stage": "C110",
+      "status": "EXACT_FINITE_OPERATOR_EXECUTED_GLOBAL_BOUND_OPEN"
+    },
+    {
+      "candidate_digest": "4b69586e7799fd37cbfc04a0ca19f4ac4280dc0bfe5a700e43197d828f66b028",
+      "candidate_id": "ATLAS-C111-P19-QUINTIC-MISSING-STATE-NONCLOSURE-OPEN",
+      "method_id": "analyze_phi_functional_estimate",
+      "native_executed": true,
+      "receipt_digest": "e2b44fefb354222b00fe2ce760155b27358279b41fa7edec2b997916d818c6dd",
+      "research_stage": "C111",
+      "status": "EXACT_FINITE_OPERATOR_EXECUTED_GLOBAL_BOUND_OPEN"
+    },
+    {
+      "candidate_digest": "61ced583968c9ee4325e3b81c2a7d0aa757107fa2f373cb32d4b160c3931bf5b",
+      "candidate_id": "ATLAS-C112-TWO-RATE-QUINTIC-SIGNED-TIME-BUDGET-OPEN",
+      "method_id": "analyze_phi_functional_estimate",
+      "native_executed": true,
+      "receipt_digest": "87c50c84a885235f9de6170cd7444dc3f7db8b8d473464a39a6bb363b1da0441",
+      "research_stage": "C112",
+      "status": "EXACT_FINITE_OPERATOR_EXECUTED_GLOBAL_BOUND_OPEN"
+    },
+    {
+      "candidate_digest": "9963ff02af861ac04314b1494a622ebe926133b44685f37db142603c2bc8f07b",
+      "candidate_id": "ATLAS-C113-COMPOSITE-MEDIATOR-QUINTIC-MULTIPLIER-OPEN",
+      "method_id": "analyze_phi_functional_estimate",
+      "native_executed": true,
+      "receipt_digest": "339f8f01fd488fa3060e171f52cba3f14571c2f569baa99daa79f8821fb31310",
+      "research_stage": "C113",
+      "status": "EXACT_FINITE_OPERATOR_EXECUTED_GLOBAL_BOUND_OPEN"
+    }
+  ],
+  "schema": "atlas-unified-sealed-frontier-execution-audit/v1",
+  "status": "PASS_COMPLETE_COVERAGE_WITH_EXPLICIT_SCIENTIFIC_GATES"
+}
