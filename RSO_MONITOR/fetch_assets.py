@@ -241,4 +241,11 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('assets',nargs='+',choices=[*SOURCES,'catalog','launch_registry']);args=ap.parse_args()
     groups={'catalog':['stations',*[k for k,v in SOURCES.items() if v[2]=='gp_group'],'satcat'],'launch_registry':['launches','launches_previous','launches_flight']}
     keys=list(dict.fromkeys(k for arg in args.assets for k in groups.get(arg,[arg])))
-    report=download_batch(keys);print(json.dumps(report,ensure_ascii=False,indent=2));raise SystemExit(not report['complete'])
+    # R71: the explicit maintenance CLI shares the server's data ownership boundary.
+    # The server itself uses download_batch under its existing GP_UPDATE_LOCK.
+    import core
+    try:
+        with core.runtime_lease(ROOT/'data','RSO / обновление источников'):
+            report=download_batch(keys)
+    except (OSError,ValueError) as e:raise SystemExit(str(e))
+    print(json.dumps(report,ensure_ascii=False,indent=2));raise SystemExit(not report['complete'])

@@ -5,7 +5,8 @@ from functools import lru_cache
 from pathlib import Path
 from threading import RLock
 ROOT=Path(__file__).resolve().parent
-RELEASE="R70"
+RELEASE="R85"
+MATH_CONTROL_RELEASE="R88"
 VERSION="0.34.1"
 SPICE_LOCK=RLock()
 # Shared Satrec instances are cached; protect mutable native/Python propagation state.
@@ -842,6 +843,40 @@ def atlas_fingerprints(root=None):
     return {'RELEASE_MANIFEST.json':manifest,'DISTRIBUTION_MANIFEST.json':distribution,'CHANGE_AUTHORITY.json':ATLAS_R92_AUTHORITY,'evaluation/change_authority.py':ATLAS_R92_VERIFIER}
 ATLAS_LOCK=RLock()
 
+# R71: shared process boundary for RSO owners; no lockfiles or signed files changed.
+from contextlib import contextmanager
+@contextmanager
+def runtime_lease(directory, purpose):
+    import os,fcntl
+    path=Path(directory).expanduser().resolve()
+    fd=os.open(path,os.O_RDONLY | getattr(os,'O_DIRECTORY',0))
+    try:
+        try:fcntl.flock(fd,fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as e:raise ValueError(f'{purpose}: владелец уже активен для {path.name}') from e
+        yield
+    finally:os.close(fd)
+
+
+def atlas_worker_call(req, timeout, *, wait=True):
+    """All existing RSO research/replay owners use the same process boundary."""
+    import os,json,subprocess
+    ready=atlas_readiness()
+    if ready['status']!='INPUT_READY':raise ValueError(ready['detail'])
+    root,python=atlas_location()
+    if not ATLAS_LOCK.acquire(blocking=wait):raise ValueError('Atlas занят; повторите после окончания расчёта')
+    try:
+        env=dict(os.environ);env.pop('PYTHONPATH',None);env.pop('PYTHONHOME',None)
+        if not env.get('PHI_STATE_DIR'):
+            packaged=root.parent/'research_state'
+            env['PHI_STATE_DIR']=str(packaged if packaged.is_dir() else (Path(env.get('XDG_STATE_HOME') or Path.home()/'.local/state')/'phi-compiler'))
+        env['PHI_STATE_DIR']=str(Path(env['PHI_STATE_DIR']).expanduser().resolve())
+        result=subprocess.run([python,'-I','-B',str(Path(__file__).resolve()),'--atlas-worker',str(root)],input=json.dumps(req),text=True,capture_output=True,timeout=timeout,cwd=str(root),env=env)
+        if result.returncode:raise ValueError('Atlas: '+(result.stderr.strip().splitlines()[-1] if result.stderr.strip() else 'ошибка исполнения')[:500])
+        return json.loads(result.stdout)
+    except subprocess.TimeoutExpired as e:raise ValueError('Atlas: OPEN — исчерпан ресурс времени запуска; математического опровержения нет, предыдущий сертификат не изменён') from e
+    finally:ATLAS_LOCK.release()
+
+
 def atlas_location():
     import os,sys,shutil
     root=Path(os.environ.get('RSO_ATLAS_ROOT') or ROOT.parent/'atlas').expanduser().resolve()
@@ -886,18 +921,106 @@ def atlas_execute(t,task="circular_regression",allocation=None,previous=None,*,c
         if not path or not (Path(path).expanduser()/'scientific-memory.sqlite3').is_file():raise ValueError('Explicit existing PHI_STATE_DIR with scientific memory is required for commit')
         req['commit_resident_state']=True
     if (task not in ('deep_research','twin_research','coupled_research','diagnosis_research','engineering_research') and allocation is not None) or (task!='deep_research' and previous is not None):raise ValueError('Unsupported allocation/continuation')
-    if not ATLAS_LOCK.acquire(blocking=False):raise ValueError('Atlas занят; повторите после окончания расчёта')
-    try:
-        env=dict(os.environ);env.pop('PYTHONPATH',None);env.pop('PYTHONHOME',None)
-        # Never replace the user's active scientific memory. This route is read-only.
-        if not env.get('PHI_STATE_DIR') and (root.parent/'research_state').is_dir():env['PHI_STATE_DIR']=str(root.parent/'research_state')
-        p=subprocess.run([python,'-I','-B',str(Path(__file__).resolve()),'--atlas-worker',str(root)],input=json.dumps(req),text=True,capture_output=True,timeout=float(os.environ.get("RSO_ATLAS_TIMEOUT","300" if task in ("deep_research","twin_research","coupled_research","diagnosis_research","engineering_research") else "180" if task=="relative_research" else "90")),cwd=str(root),env=env)
-        if p.returncode:raise ValueError('Atlas: '+(p.stderr.strip().splitlines()[-1] if p.stderr.strip() else 'ошибка исполнения')[:500])
-        out=json.loads(p.stdout)
-        if out.get('status')!={'circular_regression':'PASS_CONDITIONAL_REGRESSION','relative_research':'PASS_SCOPED_RELATIVE_RESEARCH','deep_research':'EXACT_SCOPED_DEEP_RESEARCH_WITH_OPEN_FRONTIER','twin_research':'PASS_SCOPED_TWIN_RESEARCH','coupled_research':'PASS_SCOPED_COUPLED_RESEARCH','diagnosis_research':'PASS_SCOPED_INVERSE_DIAGNOSIS','engineering_research':'PASS_SCOPED_ENGINEERING_RESEARCH'}[task]:raise ValueError('Atlas не подтвердил контрольный контракт')
-        return out
-    except subprocess.TimeoutExpired as e:raise ValueError('Atlas: OPEN — исчерпан ресурс времени запуска; математического опровержения нет, предыдущий сертификат не изменён') from e
-    finally:ATLAS_LOCK.release()
+    out=atlas_worker_call(req,float(os.environ.get("RSO_ATLAS_TIMEOUT","300" if task in ("deep_research","twin_research","coupled_research","diagnosis_research","engineering_research") else "180" if task=="relative_research" else "90")),wait=False)
+    if out.get('status')!={'circular_regression':'PASS_CONDITIONAL_REGRESSION','relative_research':'PASS_SCOPED_RELATIVE_RESEARCH','deep_research':'EXACT_SCOPED_DEEP_RESEARCH_WITH_OPEN_FRONTIER','twin_research':'PASS_SCOPED_TWIN_RESEARCH','coupled_research':'PASS_SCOPED_COUPLED_RESEARCH','diagnosis_research':'PASS_SCOPED_INVERSE_DIAGNOSIS','engineering_research':'PASS_SCOPED_ENGINEERING_RESEARCH'}[task]:raise ValueError('Atlas не подтвердил контрольный контракт')
+    return out
+
+# R86 control surface: no new mathematical owner; all execution crosses the signed worker.
+MATH_READ_ROUTES = {
+    'entities':'search_entities','passport':'get_passport','symbols':'resolve_symbol',
+    'candidates':'search_candidates','candidate':'get_candidate','quantity':'get_quantity',
+    'connectors':'find_composition_path','methods':'get_internal_research_method_inventory',
+    'axis_registry':'get_dynamic_axis_registry_state','axis_contract':'get_scientific_axis_space_contract',
+    'operator_contract':'get_phi_mathematical_invention_contract','theory_contract':'get_phi_theory_compiler_contract',
+    'formal_frontier':'get_persistent_formal_mathematical_frontier','formal_candidate':'get_persistent_formal_mathematical_candidate',
+    'experiences':'get_shared_research_organ_experiences','frontier_progress':'get_autonomous_open_frontier_progress',
+    'exact_progress':'get_autonomous_exact_law_progress','unknowns':'get_research_local_unknown_variable_portfolio',
+    'proof_contract':'get_phi_formal_mathematical_verification_contract','engineering_ledger':'get_engineering_model_ledger_state',
+    'law_transaction_contract':'get_canonical_law_transaction_contract','domains':'list_domain_plugins',
+    'domain_contract':'get_domain_plugin_contract','junctions':'get_theory_junction_frontier',
+    'dovetail_progress':'get_atlas_dovetail_traversal_state','model_selection_contract':'get_physical_model_selection_contract',
+}
+MATH_NATIVE_ROUTES = {'exact_cycle':'run_autonomous_exact_law_cycle','frontier_cycle':'run_autonomous_open_frontier_cycle',
+                      'continue_experience':'run_autonomous_research'}
+MATH_PHYSICAL_TASKS = ('circular_regression','relative_research','deep_research','twin_research','coupled_research','diagnosis_research','engineering_research')
+
+def math_control(req):
+    import os
+    if not isinstance(req,dict) or set(req)-{'mode','op','args','persist','confirm'} or req.get('mode')!='study':
+        raise ValueError('Математическое управление: только учебный режим и типизированный запрос')
+    op=req.get('op');args=req.get('args',{});persist=req.get('persist',False)
+    if not isinstance(args,dict) or type(persist) is not bool:raise ValueError('args: object; persist: boolean')
+    if persist:
+        if op not in set(MATH_NATIVE_ROUTES)|{'resource_viability'} or req.get('confirm')!='COMMIT_NATIVE_RESEARCH':raise ValueError('Требуется явное подтверждение нативной транзакции')
+        path=os.environ.get('PHI_STATE_DIR')
+        if not path or not (Path(path).expanduser()/'scientific-memory.sqlite3').is_file():raise ValueError('Укажите существующий PHI_STATE_DIR при запуске сервера; запись в неявную память запрещена')
+    elif 'confirm' in req:raise ValueError('Подтверждение допустимо только при записи')
+    if op=='physical_research':
+        if set(args)-{'task','t','allocation','previous'} or args.get('task') not in MATH_PHYSICAL_TASKS:raise ValueError('Неизвестный физический контракт')
+        return atlas_execute(float(args.get('t',EPOCH)),args['task'],args.get('allocation'),args.get('previous'))
+    if op=='resource_viability':
+        if args:raise ValueError('Source-owned resource premises; no supplied result')
+        return atlas_worker_call({'task':'resource_viability','persist':persist},300,wait=False) if persist else physical_binding()['resource_viability']
+    if op=='physical_binding':
+        if args or persist:raise ValueError('Physical binding qualification accepts no supplied laws or evidence')
+        return physical_binding()
+    if op not in {'catalog','axes','replay_exact','qualify_engineering','qualify_law'}|set(MATH_READ_ROUTES)|set(MATH_NATIVE_ROUTES):raise ValueError('Маршрут не открыт в математическом пульте')
+    return atlas_worker_call({'task':'math_control','op':op,'args':args,'persist':persist},float(os.environ.get('RSO_ATLAS_TIMEOUT','300')),wait=False)
+
+def _math_control_worker(api,req,seal):
+    import inspect,ast,hashlib
+    op=req['op'];args=req['args'];persist=req['persist']
+    if op=='catalog':
+        if args or persist:raise ValueError('Каталог без параметров')
+        cls=type(api);declared={k:set(getattr(cls,k,())) for k in ('READ_TOOLS','MUTATION_TOOLS','REGRESSION_TOOLS')}
+        bound={v:k for k,v in {**MATH_READ_ROUTES,**MATH_NATIVE_ROUTES,'replay_exact':'verify_exact_symbolic_laws','qualify_engineering':'accept_engineering_model_for_regime','qualify_law':'qualify_scientific_law_transaction'}.items()}
+        methods=[{'method':name,'signature':str(inspect.signature(fn)), 'native_declarations':[k for k,v in declared.items() if name in v], 'operator_route':bound.get(name),'description':(inspect.getdoc(fn) or '').split('\n')[0]} for name,fn in inspect.getmembers(cls,inspect.isfunction) if not name.startswith('_')]
+        entries,_=workspace_catalog()
+        result={'methods':methods,'method_count':len(methods),'native_read_routes':MATH_READ_ROUTES,'native_research_routes':MATH_NATIVE_ROUTES,'physical_tasks':MATH_PHYSICAL_TASKS,'physical_certificates':entries,'control_release':MATH_CONTROL_RELEASE,'physical_source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'scope':'Inventory, not proof of executability of every method; unexposed methods retain original CLI/API.'}
+    elif op=='axes':
+        # Read the signed owner's existing canonical registry (no copied axis catalogue).
+        from dataclasses import asdict
+        from source.organs.foundation.domains import DOMAIN_REGISTRIES
+        if set(args)-{'domain'}:raise ValueError('Only domain filter is supported')
+        regs={k:v for k,v in DOMAIN_REGISTRIES.items() if not args.get('domain') or k==args['domain']}
+        if not regs:raise ValueError('Unknown canonical domain')
+        result={'registry_status':api.get_dynamic_axis_registry_state(),'domain_digests':{k:v.digest for k,v in regs.items()},'entries':[asdict(a) for reg in regs.values() for a in reg.axes.values()]}
+    elif op in MATH_READ_ROUTES:
+        fn=getattr(api,MATH_READ_ROUTES[op]);inspect.signature(fn).bind(**args);result=fn(**args)
+    elif op=='exact_cycle':
+        allowed={'question','coordinates','evolution','action_budget','monomial_budget','minor_budget'}
+        if set(args)-allowed:raise ValueError('Только исходные предпосылки и вычислительный транш')
+        if 'coordinates' in args or 'evolution' in args:
+            names=args.get('coordinates');evo=args.get('evolution')
+            if not isinstance(names,list) or not names or not isinstance(evo,dict) or not all(isinstance(n,str) and n.isascii() and n.isidentifier() and not n.startswith('_') for n in names) or set(names)!=set(evo):raise ValueError('Требуются координаты и точное поле')
+            # Restricted arithmetic input syntax for the browser, not a mathematical degree ceiling.
+            for expression in evo.values():
+                if not isinstance(expression,str):raise ValueError('Точная формула должна быть строкой')
+                for node in ast.walk(ast.parse(expression,mode='eval')):
+                    if isinstance(node,ast.Name) and node.id in names:continue
+                    if isinstance(node,ast.Constant) and type(node.value) is int:continue
+                    if isinstance(node,(ast.Expression,ast.BinOp,ast.UnaryOp,ast.Add,ast.Sub,ast.Mult,ast.Div,ast.Pow,ast.UAdd,ast.USub,ast.Load)):continue
+                    raise ValueError('Пульт допускает точные рациональные арифметические поля; другие представления через штатный API')
+        result=api.run_autonomous_exact_law_cycle(**args,persist=persist)
+    elif op=='frontier_cycle':
+        allowed={'action_budget','generation_budget','generation_offset','generation_domains','focus_candidate_id','axis_space_budget','axis_expression_budget','axis_traversal_budget','axis_multi_pi_coverage'}
+        if set(args)-allowed:raise ValueError('Неподдерживаемые параметры открытого фронтира')
+        result=api.run_autonomous_open_frontier_cycle(**args,persist=persist)
+    elif op=='continue_experience':
+        if set(args)-{'experience_address','research_budget'} or not args.get('experience_address'):raise ValueError('Необходим нативный адрес опыта')
+        result=api.run_autonomous_research({**args,'commit_resident_state':persist})
+    elif op=='replay_exact':
+        if set(args)!={'receipt'}:raise ValueError('Необходим исходный нативный сертификат')
+        result=api.verify_exact_symbolic_laws(args['receipt'])
+    elif op=='qualify_engineering':
+        if set(args)!={'candidate','regime_spec','evidence'}:raise ValueError('Необходимы кандидат, область и свидетельства')
+        result=api.accept_engineering_model_for_regime(**args)
+    elif op=='qualify_law':
+        if set(args)!={'promotion_request','authorization','passport'}:raise ValueError('Необходимы нативные запрос, разрешение и паспорт')
+        result=api.qualify_scientific_law_transaction(**args)
+    else:raise ValueError('Unsupported mathematical route')
+    return {'schema':'rso-math-control/v1','status':'NATIVE_RESPONSE','op':op,'seal':seal,'persist_requested':persist,'result':result,'physical_model_changed':False,'operational_authorization':False,
+            'qualification_boundary':'DECLARED_EVIDENCE_PREFLIGHT_ONLY' if op=='qualify_engineering' else 'NO_PHYSICAL_ADMISSION'}
 
 def _atlas_worker(root):
     import sys,json,hashlib,importlib.metadata as md
@@ -911,6 +1034,9 @@ def _atlas_worker(root):
     if seal.get('status')!='PASS_SIGNED_RELEASE':raise ValueError('Atlas signed release verification failed')
     from source.organs.orchestration.api import LawSpaceAPI
     req=json.load(sys.stdin);api=LawSpaceAPI(root)
+    if req.get('task')=='math_control':return _math_control_worker(api,req,seal)
+    if req.get('task')=='physical_binding':return _physical_binding_worker(api,seal)
+    if req.get('task')=='resource_viability':return _resource_viability_worker(api,seal,persist=req.get('persist',False))
     if req.get('task')=='program_graph_study':
         # Internal read-only audit route; not an HTTP operator command.
         from collections import Counter
@@ -955,10 +1081,109 @@ def _atlas_worker(root):
 
 def atlas_engineering_input(allocation=None):
     allocation={} if allocation is None else allocation
-    if not isinstance(allocation,dict) or set(allocation)-{'action_budget','monomial_budget','spatial','free_cm','capture','capture_network','hybrid_contact','thermal_network','thermal_full','distributed_network','distributed_full','physical_network','physical_stability','physical_capacity','physical_identification','physical_passive_graph','switching_viability','live_observation','live_pair_geometry'}:raise ValueError('Конечный транш Atlas: action_budget, monomial_budget, spatial')
+    if not isinstance(allocation,dict) or set(allocation)-{'action_budget','monomial_budget','spatial','free_cm','capture','capture_network','hybrid_contact','thermal_network','thermal_full','distributed_network','distributed_full','physical_network','physical_stability','physical_capacity','physical_identification','physical_passive_graph','switching_viability','material_switching','live_observation','live_pair_geometry','continuous_contact','ship_propulsion','ship_services','ship_gas','material_transport','moving_material','distributed_material','hydraulic_transient','water_drive','water_pressure','mobile_hydraulics','spatial_water'}:raise ValueError('Конечный транш Atlas: action_budget, monomial_budget, spatial')
     actions=allocation.get('action_budget',3);basis=allocation.get('monomial_budget',40)
     if type(allocation.get('spatial',False)) is not bool or type(allocation.get('free_cm',False)) is not bool or type(allocation.get('capture',False)) is not bool or type(allocation.get('capture_network',False)) is not bool or type(allocation.get('hybrid_contact',False)) is not bool:raise ValueError('spatial must be boolean')
     if type(actions) is not int or actions<1 or type(basis) is not int or basis<1:raise ValueError('Положительный ресурс транша')
+    if 'spatial_water' in allocation:
+        if allocation['spatial_water'] is not True or set(allocation)-{'action_budget','monomial_budget','spatial_water'}:raise ValueError('Separate spatial water tranche required')
+        return {'task':'engineering_research','action_budget':actions,'monomial_budget':basis,'fields':[
+            {'id':'spatial_water_reciprocal_power','coordinates':['c','k','h','w','a','b','f'],'evolution':{'c':'f','k':'a-b-f','h':'b','w':'a','a':'0','b':'0','f':'0'},'inputs':['a','b','f']},
+            {'id':'spatial_water_angular_exchange','coordinates':['l','r','w','a','b'],'evolution':{'l':'a+b','r':'-b','w':'a','a':'0','b':'0'},'inputs':['a','b']}], 'scope':'Projected reciprocal power and angular impulse incidence; full active carrier trajectory remains numerical, not universal stability.'}
+    if 'mobile_hydraulics' in allocation:
+        if allocation['mobile_hydraulics'] is not True or set(allocation)-{'action_budget','monomial_budget','mobile_hydraulics'}:raise ValueError('Separate finite mobile hydraulic tranche required')
+        return {'task':'engineering_research','action_budget':actions,'monomial_budget':basis,'fields':[
+            {'id':'mobile_hydraulic_first_moment','coordinates':['a','b','s','x','y','f'],'evolution':{'a':'-f','b':'f','s':'(y-x)*f','x':'0','y':'0','f':'0'},'inputs':['f']},
+            {'id':'mobile_hydraulic_transport_moment','coordinates':['s','r','p'],'evolution':{'s':'p','r':'-p','p':'0'},'inputs':['p']},
+            {'id':'mobile_hydraulic_body_reaction','coordinates':['p','q','f'],'evolution':{'p':'f','q':'-f','f':'0'},'inputs':['f']},
+            {'id':'mobile_hydraulic_energy','coordinates':['k','e','h','w','p','d','u'],'evolution':{'k':'p-d+u','e':'-p','h':'d','w':'u','p':'0','d':'0','u':'0'},'inputs':['p','d','u']}
+        ],'scope':'Component projections of closed moving hydraulic graph; Fixed geometry scalar mass moment and zero-total-momentum translational projection (r is mass-weighted mount coordinate). Full rotating-body trajectory verified numerically only.'}
+    if 'water_pressure' in allocation:
+        if allocation['water_pressure'] is not True or set(allocation)-{'action_budget','monomial_budget','water_pressure'}:raise ValueError('Separate finite pressure ring tranche required')
+        return {'task':'engineering_research','action_budget':actions,'monomial_budget':basis,'fields':[
+            {'id':'water_pressure_four_node_incidence','coordinates':['a','b','c','d','p','q','r','s'],'evolution':{'a':'p-q','b':'q-r','c':'r-s','d':'s-p','p':'0','q':'0','r':'0','s':'0'},'inputs':['p','q','r','s']},
+            {'id':'water_pressure_energy_incidence','coordinates':['e','k','h','w','p','d','u'],'evolution':{'e':'p','k':'u-p-d','h':'d','w':'u','p':'0','d':'0','u':'0'},'inputs':['p','d','u']}
+        ],'scope':'Actual four equal-compliance closed pressure ring and pressure/flow energy incidence. Exact finite field only; no continuum, global stability or carrier momentum claim.'}
+    if 'water_drive' in allocation:
+        if allocation['water_drive'] is not True or set(allocation)-{'action_budget','monomial_budget','water_drive'}:raise ValueError('Separate finite water drive tranche required')
+        return {'task':'engineering_research','action_budget':actions,'monomial_budget':basis,'fields':[
+            {'id':'water_drive_power_incidence','coordinates':['b','r','k','h','e','s','f','d','g'],'evolution':{'b':'-e','r':'s-f-d','k':'f-g','h':'e-s+d+g','e':'0','s':'0','f':'0','d':'0','g':'0'},'inputs':['e','s','f','d','g']},
+            {'id':'water_drive_integrated_power','coordinates':['r','k','h','w','s','f','d','g','e'],'evolution':{'r':'s-f-d','k':'f-g','h':'e-s+d+g','w':'e','s':'0','f':'0','d':'0','g':'0','e':'0'},'inputs':['s','f','d','g','e']}
+        ],'scope':'Actual power incidence of electrical motor, rotor, fluid inertance and dissipation; b is isolated electrical-port ledger, not whole station battery. No universal stability or carrier momentum claim.'}
+    if 'hydraulic_transient' in allocation:
+        if allocation['hydraulic_transient'] is not True or set(allocation)-{'action_budget','monomial_budget','hydraulic_transient'}:raise ValueError('Separate finite hydraulic tranche required')
+        return {'task':'engineering_research','action_budget':actions,'monomial_budget':basis,'fields':[
+            {'id':'hydraulic_inventory_incidence','coordinates':['a','b','c','f','g','r'],'evolution':{'a':'r-f','b':'f-r-g','c':'g','f':'0','g':'0','r':'0'},'inputs':['f','g','r']},
+            {'id':'hydraulic_pressure_kinetic_thermal_work','coordinates':['e','k','h','w','p','d','u'],'evolution':{'e':'-p','k':'p+u-d','h':'d','w':'u','p':'0','d':'0','u':'0'},'inputs':['p','d','u']},
+            {'id':'hydraulic_compliance','coordinates':['p','v','a','q'],'evolution':{'p':'a*q','v':'q','a':'0','q':'0'},'inputs':['q']}
+        ],'scope':'Actual fixed-fixture lumped hydraulic graph. Incompressible fluid, compliant reservoirs, fixed pipe inertance, signed ideal pump work, advected sensible enthalpy and frictional heating. No mobile-carrier or universal stability claim.'}
+    if 'distributed_material' in allocation:
+        if allocation['distributed_material'] is not True or set(allocation)-{'action_budget','monomial_budget','distributed_material'}:raise ValueError('Separate finite distributed material tranche required')
+        return {'task':'engineering_research','action_budget':actions,'monomial_budget':basis,'fields':[
+            {'id':'distributed_line_moments','coordinates':['m','s','j','v'],'evolution':{'m':'0','s':'m*v','j':'2*s*v','v':'0'},'inputs':['v']},
+            {'id':'compliant_pressure_displacement','coordinates':['p','q','x','a','b','u'],'evolution':{'p':'-a*u','q':'b*u','x':'u','a':'0','b':'0','u':'0'},'inputs':['u']},
+            {'id':'compliant_pressure_work','coordinates':['e','k','h','f','d'],'evolution':{'e':'-f','k':'f-d','h':'d','f':'0','d':'0'},'inputs':['f','d']}
+        ],'scope':'Uniform translating line moments (nonzero central second moment), linear compliant chambers with fixed coefficients, pressure work and dissipation. No mass exchange, continuum limit or stability claim.'}
+    if 'moving_material' in allocation:
+        if allocation['moving_material'] is not True or set(allocation)-{'action_budget','monomial_budget','moving_material'}:raise ValueError('Separate finite moving material tranche required')
+        # Scalar projections of the actual closed moving-parcel fixture. Inputs
+        # are instantaneous arbitrary rates; no target invariant is supplied.
+        return {'task':'engineering_research','action_budget':actions,'monomial_budget':basis,'fields':[
+            {'id':'moving_material_moments','coordinates':['m','x','s','j','v'],'evolution':{'m':'0','x':'v','s':'m*v','j':'2*m*x*v','v':'0'},'inputs':['v']},
+            {'id':'moving_material_second_moment','coordinates':['m','s','j','v'],'evolution':{'m':'0','s':'m*v','j':'2*s*v','v':'0'},'inputs':['v']},
+            {'id':'moving_material_mixed_moment','coordinates':['m','s','t','j','u','v'],'evolution':{'m':'0','s':'m*u','t':'m*v','j':'s*v+t*u','u':'0','v':'0'},'inputs':['u','v']},
+            {'id':'moving_material_linear','coordinates':['p','q','f'],'evolution':{'p':'-f','q':'f','f':'0'},'inputs':['f']},
+            {'id':'moving_material_angular','coordinates':['l','r','g'],'evolution':{'l':'-g','r':'g','g':'0'},'inputs':['g']},
+            {'id':'moving_material_work','coordinates':['k','h','w','u','a','d'],'evolution':{'k':'a*u-d*u**2','h':'d*u**2','w':'a*u','u':'0','a':'0','d':'0'},'inputs':['u','a','d']}
+        ],'scope':'Closed carrier with locked or passive mobile joints and finite moving point parcels in declared straight body-frame guides. No external force/torque, explicit actuator work and guide damping. Component projections only; no continuum pipe or operational valve claim.'}
+    if 'material_transport' in allocation:
+        if allocation['material_transport'] is not True or set(allocation)-{'action_budget','monomial_budget','material_transport'}:raise ValueError('Separate finite material transport tranche required')
+        # Shared-face incidence, independent scalar projections of fluxes.
+        return {'task':'engineering_research','action_budget':actions,'monomial_budget':basis,'fields':[
+            {'id':'material_face_mass','coordinates':['m','n','f'],'evolution':{'m':'-f','n':'f','f':'0'},'inputs':['f']},
+            {'id':'material_face_momentum','coordinates':['p','q','g'],'evolution':{'p':'-g','q':'g','g':'0'},'inputs':['g']},
+            {'id':'material_face_angular','coordinates':['l','r','h'],'evolution':{'l':'-h','r':'h','h':'0'},'inputs':['h']},
+            {'id':'material_face_energy','coordinates':['e','u','w'],'evolution':{'e':'-w','u':'w','w':'0'},'inputs':['w']},
+            {'id':'material_frozen_moments','coordinates':['m','n','s','j','a','b','f'],'evolution':{'m':'-f','n':'f','s':'(b-a)*f','j':'(b**2-a**2)*f','a':'0','b':'0','f':'0'},'inputs':['f']}
+        ],'scope':'Shared control-volume face with declared flux velocity, position and energy; frozen spatial mass-metric variation for point inventories. No constitutive pipe law, moving-COM dynamics, actual station valve or universal stability claim.'}
+    if 'ship_gas' in allocation:
+        if allocation['ship_gas'] is not True or set(allocation)-{'action_budget','monomial_budget','ship_gas'}:raise ValueError('Separate finite closed gas fixture tranche required')
+        # Same directed incidence for each species and the enthalpy ledger;
+        # fluxes are independent inputs, not fitted or target invariants.
+        return {'task':'engineering_research','action_budget':actions,'monomial_budget':basis,'fields':[
+            {'id':'ship_closed_volume_species','coordinates':['c','v','w','f','l'],'evolution':{'c':'-f','v':'f-l','w':'l','f':'0','l':'0'},'inputs':['f','l']},
+            {'id':'ship_closed_volume_enthalpy','coordinates':['a','b','c','p','q'],'evolution':{'a':'-p','b':'p-q','c':'q','p':'0','q':'0'},'inputs':['p','q']}
+        ],'scope':'Actual closed three-volume teaching fixture: cabin, test vestibule, witness chamber. No external leakage, real SSVP, station gas transfer or variable-inertia claim.'}
+    if 'ship_services' in allocation:
+        if allocation['ship_services'] is not True or set(allocation)-{'action_budget','monomial_budget','ship_services'}:raise ValueError('Separate finite ship service tranche required')
+        return {'task':'engineering_research','action_budget':actions,'monomial_budget':basis,'fields':[
+            {'id':'ship_service_exchange','coordinates':['e','b','h','w','p','q','a'],'evolution':{'e':'a-p+q','b':'p','h':'-q','w':'a','p':'0','q':'0','a':'0'},'inputs':['p','q','a']}
+        ],'scope':'Actual power and conductive heat ports. e=station stored energy, b=ship battery, h=ship thermal energy, w=outside work and heat, p=exported electrical power, q=heat from ship, a=other net external power. No material transfer, seal or universal stability claim.'}
+    if 'ship_propulsion' in allocation:
+        if allocation['ship_propulsion'] is not True or set(allocation)-{'action_budget','monomial_budget','ship_propulsion'}:raise ValueError('Separate finite DPO tranche required')
+        from fractions import Fraction
+        c=str(Fraction(str(SHIP_DPO_ISP))*Fraction('9.80665'))
+        return {'task':'engineering_research','action_budget':actions,'monomial_budget':basis,'fields':[
+            {'id':'ship_propellant_ledger','coordinates':['m','u','j','f'],'evolution':{'m':f'-f/({c})','u':f'f/({c})','j':'f','f':'0'},'inputs':['f']}
+        ],'scope':'Actual DPO mass subfield, m=remaining spacecraft mass, u=consumed propellant, j=integral of total scalar thrust, f=total scalar thrust. Fixed teaching Isp and g0. No complete spacecraft energy/stability theorem.'}
+    if 'continuous_contact' in allocation:
+        if allocation['continuous_contact'] is not True or set(allocation)-{'action_budget','monomial_budget','continuous_contact'}:raise ValueError('Separate finite continuous contact tranche required')
+        # Work rates for the actual compression branch: depth derivative u,
+        # elastic force e and dissipative force d. External power channels a,b.
+        # No target expression supplied. Input-independent exact relations only.
+        return {'task':'engineering_research','action_budget':actions,'monomial_budget':basis,'fields':[
+            {'id':'continuous_contact_exchange','coordinates':['p','q','f'],'evolution':{'p':'-f','q':'f','f':'0'},'inputs':['f']},
+            {'id':'continuous_contact_work','coordinates':['k','s','h','w','u','e','d','a'],'evolution':{'k':'a-(e+d)*u','s':'e*u','h':'d*u','w':'a','u':'0','e':'0','d':'0','a':'0'},'inputs':['u','e','d','a']},
+            {'id':'retained_contact_work','coordinates':['x','k','s','h','w','u','d','a'],'evolution':{'x':'u','k':f'a-{int(R74_CONTACT_K)}*x*u-d*u**2','s':f'{int(R74_CONTACT_K)}*x*u','h':'d*u**2','w':'a','u':'0','d':'0','a':'0'},'inputs':['u','d','a']}
+        ],'scope':'Unilateral contact and retained axial spring branches. Retained: x signed gap, u gap rate, d damping, a external power. k pair kinetic work, s spring energy, h heat, w external work. No full hybrid stability theorem.'}
+    if 'material_switching' in allocation:
+        if allocation['material_switching'] is not True or set(allocation)-{'action_budget','monomial_budget','material_switching'}:raise ValueError('Separate finite material-flow tranche required')
+        # Executable typed subfields of coupled_rates; rate coordinates are inputs.
+        # No target law or measured/fitted coefficient is supplied.
+        return {'task':'engineering_research','action_budget':actions,'monomial_budget':basis,'fields':[
+            {'id':'material_atmosphere','coordinates':['o','c','r','s','h','a','b','d'],'evolution':{'o':'a-b','c':'b-d','r':'b','s':'d','h':'2*a','a':'0','b':'0','d':'0'},'inputs':['a','b','d']},
+            {'id':'material_water','coordinates':['w','v','h','a','b','d'],'evolution':{'w':'-2*a-b+d','v':'b-d','h':'2*a','a':'0','b':'0','d':'0'},'inputs':['a','b','d']}
+        ],'scope':'R72 exact molar subfields of coupled_rates; o=O2, c=CO2, r=respired, s=captured CO2, h=vented H2, w=water, v=waste; inputs a=electrolysis, b=respiration or water draw, d=capture or recovery. Independent input histories including switching; no positivity/viability theorem, no full nonlinear dynamics.'}
     if allocation.get('live_pair_geometry',False):
         if allocation['live_pair_geometry'] is not True or set(allocation)-{'action_budget','monomial_budget','live_pair_geometry'}:raise ValueError('Separate finite paired-vector tranche required')
         axes=['x','y','z','a','b','c','wx','wy','wz']
@@ -1111,12 +1336,44 @@ def atlas_engineering_input(allocation=None):
         request['scope']='R65 open autonomous invariant-region research; source-bound question, finite read-only tranche. A source digest and natural-language premises are not an executable exact field or theorem.'
     return request
 
-def _atlas_engineering_worker(api,req,seal):
+def _binding_resident_certificate(api,field):
+    """Read and replay the already qualified first native action, not the live cursor.
+
+    Identity is the signed owner's field/step/action identity contract; this
+    supplies no mathematical expression and does not open a second portfolio.
+    """
+    from source.organs.mathematics.mathematical_invention import TypedObservableEvolutionCalculus as T, FormalMathematicalVerificationOwner as V
+    from source.organs.foundation.schema import digest_payload
+    import sympy as sp
+    names=field['coordinates'];normalized=T.derive(coordinates=names,evolution=field['evolution'],observable=names[0])['vector_field']
+    fd=digest_payload({'coordinates':list(names),'evolution':dict(normalized)})
+    # Existing signed autonomous_exact_law cycle starts at POLYNOMIAL_LIE_D1_R1.
+    first_id='MATH-EXACT-'+digest_payload((fd,0,'POLYNOMIAL_LIE_D1_R1'))[:24].upper()
+    try:candidate=api.get_persistent_formal_mathematical_candidate(candidate_id=first_id)
+    except KeyError:return None
+    action=candidate.get('frozen_action',{}).get('selected_action',candidate.get('frozen_action',{}))
+    if candidate.get('semantic_context',{}).get('field_digest')!=fd:raise ValueError('R88 resident certificate field mismatch')
+    checks=[];symbols={n:sp.Symbol(n,real=True) for n in names};vector={n:sp.sympify(normalized[n],locals=symbols) for n in names}
+    for row in candidate.get('independent_local_formal_checks',[]):
+        if not row.get('verified'):continue
+        proof=row['proof_artifact'];expr=sp.sympify(row['candidate_expression'],locals=symbols)
+        derivative=str(sum(sp.diff(expr,symbols[n])*vector[n] for n in names))
+        # Same frozen theorem binding as the native owner, not a discovery route.
+        spec=proof['lemmas'][0]['verification']
+        if proof['theorem_id']!='EXACT_LIE_'+digest_payload((fd,row['candidate_expression']))[:20] or spec['symbols']!=list(names) or spec['lhs']!=derivative or spec['rhs']!='0':raise ValueError('R88 resident proof no longer binds actual field')
+        replay=V(api.runtime.root).verify(proof)
+        if not replay.get('verified') or not replay.get('conclusion_verified') or replay['digest']!=row['formal_check']['digest']:raise ValueError('R88 resident formal replay failed')
+        checks.append(replay['digest'])
+    if not checks:raise ValueError('OPEN: resident first action lacks verified physical certificate')
+    return {'status':'RESIDENT_NATIVE_CERTIFICATE_REPLAY','start_step':0,'next_step':1,'actions_executed':[{'candidate':candidate,'candidate_digest':candidate['digest'],'candidate_id':first_id,'local_formal_verified':True}], 'replayed_formal_digests':checks,'cursor_advanced':False,'state_owner':'existing scientific portfolio'}
+
+def _atlas_engineering_worker(api,req,seal,*,replay_binding=False):
     import sympy as sp
     results=[];commit=bool(req.get('commit_resident_state',False))
     for field in req['fields']:
         question=('RSO R61 physical network / ' if field['id'].startswith('physical_') else 'RSO R60 distributed network / ' if field['id'].startswith('distributed_') else 'RSO R59 thermal network / ' if field['id'].startswith('thermal_network_') else 'RSO R50 hybrid topology / ' if field['id'].startswith('hybrid_') else 'RSO R49 contact impulse / ' if field['id'].startswith('capture_') else 'RSO R48 free COM physical flow / ' if field['id'].startswith('free_cm') else 'RSO R47 spatial physical flow / ' if field['id'].startswith('spatial_momentum') else 'RSO R46 local physical flow / ')+field['id']+('' if commit else ' / reproducible qualification')
-        raw=api.run_autonomous_exact_law_cycle(question=question,coordinates=field['coordinates'],evolution=field['evolution'],action_budget=req['action_budget'],monomial_budget=req['monomial_budget'],persist=commit)
+        raw=_binding_resident_certificate(api,field) if replay_binding and not commit and req['action_budget']==1 else None
+        if raw is None:raw=api.run_autonomous_exact_law_cycle(question=question,coordinates=field['coordinates'],evolution=field['evolution'],action_budget=req['action_budget'],monomial_budget=req['monomial_budget'],persist=commit)
         verified=[]
         for action in raw['actions_executed']:
             for row in action['candidate']['independent_local_formal_checks']:
@@ -1153,6 +1410,162 @@ def _atlas_engineering_worker(api,req,seal):
         cap=api.run_universal_dynamics_research(question='RSO R61 frozen thermal boundary capacity',specification={'kind':'exact_nonnegative_optimization','optimization_model':req['capacity_spec']},research_budget=req['action_budget'],persist=commit)
         results.append({'id':'physical_boundary_capacity','native_capacity':cap,'arbitrary_input_invariants':[]})
     return {'status':'PASS_SCOPED_ENGINEERING_RESEARCH','release':'Atlas R92R','seal':seal,'input':req,'results':results,'memory_commit_requested':commit,'scope':'Signed Atlas native discovery and separate exact verification. Only input-independent invariants apply to time-varying input rates. No world novelty or full nonlinear 44D/58D theorem; memory only through explicit native transaction.'}
+
+# R88: material-flow premises are extracted from the existing coupled owner.
+def _nominal_resource_rates():
+    import ast,inspect
+    from fractions import Fraction as Q
+    tree=ast.parse(inspect.getsource(coupled_rates));names={'resp','electro','draw','recovery'};found={}
+    for node in ast.walk(tree):
+        if isinstance(node,ast.Assign) and len(node.targets)==1 and isinstance(node.targets[0],ast.Name) and node.targets[0].id in names and isinstance(node.value,ast.Constant) and type(node.value.value) in (int,float):
+            name=node.targets[0].id
+            if name in found:raise ValueError('Ambiguous nominal resource premise')
+            found[name]=Q(str(node.value.value))
+    if set(found)!=names or min(found.values())<=0:raise ValueError('Nominal resource premises unresolved')
+    return found
+
+def _resource_viability_worker(api,seal,persist=False):
+    # Native exact extrema over the full independently allowed equipment fractions.
+    # The water filter and feeder isolation only shrink this enclosing control box.
+    from fractions import Fraction as Q
+    import sympy as sp
+    n=_nominal_resource_rates();e,r=n['electro'],n['recovery'];resp,draw=n['resp'],n['draw']
+    # The material owner already exposes typed exact flow fields: reuse them.
+    material=atlas_engineering_input({'material_switching':True,'action_budget':1,'monomial_budget':40})
+    native=_atlas_engineering_worker(api,material,seal,replay_binding=True)
+    indices={'material_atmosphere':{'o':22,'c':24,'r':29,'s':28,'h':27},'material_water':{'w':25,'v':26,'h':27}}
+    laws=[]
+    for field in native['results']:
+        mapping=indices[field['id']]
+        for law in field['arbitrary_input_invariants']:
+            expr=sp.sympify(law['expression']);sym=sorted(expr.free_symbols,key=str)
+            if not sym or not {str(x) for x in sym}<=set(mapping):continue
+            poly=sp.Poly(expr,*sym)
+            if poly.total_degree()!=1 or poly.TC()!=0 or not law['formal_check']['conclusion_verified']:continue
+            laws.append({**law,'field':field['id'],'state_coefficients':{str(mapping[str(x)]):str(poly.coeff_monomial(x)) for x in sym},'unit':'mol'})
+    if not laws:raise ValueError('OPEN: no verified source-bound material relation')
+    channels={'oxygen':([e,0,0,0],-resp,22),'water':([-2*e,0,r,0],-draw,25),'waste':([0,0,-r,0],draw,26)}
+    bounds={}
+    for name,(cost,offset,index) in channels.items():
+        extrema={}
+        for side,sign in [('lower',1),('upper',-1)]:
+            spec={'kind':'rational_linear_program','variables':['electro_fraction','electro_slack','recovery_fraction','recovery_slack'],'objective':[str(sign*Q(c)) for c in cost],'equalities':[[1,1,0,0],[0,0,1,1]],'rhs':['1','1']}
+            receipt=api.derive_exact_nonnegative_optimization(spec);replay=api.verify_exact_nonnegative_optimization(receipt);raw=receipt['native_result']
+            if not replay.get('verified') or raw['status']!='EXACT_OPTIMUM':raise ValueError('OPEN: native resource extremum '+name+' '+side)
+            extrema[side]={'rate_mol_s':str(offset+sign*Q(raw['certificate']['value'])),'receipt':receipt,'replay':replay}
+            if persist:
+                # Existing universal research owner, not a local database writer.
+                committed=api.run_universal_dynamics_research(question='RSO R88 nominal resource rate '+name+' '+side,specification={'kind':'exact_nonnegative_optimization','optimization_model':spec},research_budget=1,persist=True)
+                extrema[side]['native_transaction']=committed
+        bounds[name]={'state_index':index,**extrema}
+    return {'status':'PASS_SCOPED_NOMINAL_RESOURCE_BOUNDS','seal':seal,'premises':{k:str(v) for k,v in n.items()},'material_laws':laws,'bounds':bounds,'native_material_input':material,'material_routes':[{ 'id':f['id'],'status':f['native_cycle']['status'],'candidate_digests':[a['candidate_digest'] for a in f['native_cycle']['actions_executed']]} for f in native['results']],'scope':'Undocked closed resource owner, no resupply, nominal respiration/draw and no f_electro/f_recovery/f_resp/f_draw offsets; arbitrary equipment fractions in [0,1]. Exact real rate bounds, no whole-plant or binary64 proof.','infinite_horizon_nonnegative_oxygen_possible':Q(bounds['oxygen']['upper']['rate_mol_s'])>=0,'infinite_horizon_nonnegative_water_possible':Q(bounds['water']['upper']['rate_mol_s'])>=0,'persist_requested':persist,'operational_authorization':False}
+
+def _resource_binding_check(binding,rows,prior,faults):
+    from fractions import Fraction as Q
+    laws=binding['material_laws'];indices=sorted({int(k) for law in laws for k in law['state_coefficients']});baseline={str(i):rows[0]['state'][i] for i in indices}
+    previous=((prior or {}).get('math_guard') or {}).get('resource_viability',{})
+    digests=[law['candidate_digest'] for law in laws]
+    if previous:
+        if previous['candidate_digests']!=digests:raise ValueError('R88 material proof changed; explicit reset required')
+        baseline=previous['baseline_mol']
+    residual=0.
+    for row in rows:
+        for law in laws:
+            co={k:float(Q(v)) for k,v in law['state_coefficients'].items()};scale=max(map(abs,co.values()))
+            residual=max(residual,abs(m.fsum(co[k]/scale*(row['state'][int(k)]-baseline[k]) for k in co)))
+    if residual>1e-8:raise ValueError('R88 sampled material invariant violation; no commit')
+    out={'status':'PASS_SCOPED_MATERIAL_SAMPLES','candidate_digests':digests,'baseline_mol':baseline,'max_sample_residual_mol':residual,'tolerance_mol':1e-8,'continuous_full_plant_certified':False}
+    if any(faults.get(k,0.)!=0 for k in ('f_resp','f_electro','f_draw','f_recovery')):
+        return {**out,'resource_envelope_status':'OUTSIDE_NOMINAL_RATE_SCOPE'}
+    # Exact-real comparison bound from the native extrema. Only this stock
+    # projection is continuous; RK4 states are checked as samples separately.
+    first=rows[0];duration=Q.from_float(float(rows[-1]['dt']-first['dt']));envelopes={}
+    for name,b in binding['bounds'].items():
+        idx=b['state_index'];x=Q.from_float(float(first['state'][idx]));lo=Q(b['lower']['rate_mol_s']);hi=Q(b['upper']['rate_mol_s'])
+        minimum=x+min(lo,0)*duration
+        if minimum<0:raise ValueError('R88 insufficient conservative '+name+' stock for full segment; no commit')
+        for row in rows:
+            t=Q.from_float(float(row['dt']-first['dt']));v=Q.from_float(float(row['state'][idx]));tol=Q(1,10**8)
+            if not x+lo*t-tol<=v<=x+hi*t+tol:raise ValueError('R88 sampled '+name+' outside native rate envelope; no commit')
+        envelopes[name]={'rate_lower_mol_s':str(lo),'rate_upper_mol_s':str(hi),'continuous_stock_lower_mol':float(minimum),'stock_upper_at_end_mol':float(x+hi*duration),'latest_nonnegative_horizon_s_if_same_scope':float(x/(-hi)) if hi<0 else None,'receipt_digests':[b[k]['receipt']['digest'] for k in ('lower','upper')]}
+    return {**out,'resource_envelope_status':'PASS_SCOPED_EXACT_REAL_COMPARISON','duration_s':float(duration),'envelopes':envelopes,'infinite_horizon_viability':'REFUTED_WITHOUT_RESUPPLY_IN_NOMINAL_SCOPE','machine_integration_certified':False}
+
+# R87: source-owned binding, native discovery, no client-provided proof or executable formula.
+def _physical_binding_worker(api,seal):
+    from fractions import Fraction as Q
+    import sympy as sp
+    req=atlas_engineering_input({'distributed_full':True,'action_budget':1,'monomial_budget':40})
+    native=_atlas_engineering_worker(api,req,seal,replay_binding=True)
+    axes=set(req['fields'][0]['coordinates'])-set(req['fields'][0]['inputs'])
+    laws=[]
+    for row in native['results'][0]['arbitrary_input_invariants']:
+        expr=sp.sympify(row['expression']);sym=sorted(expr.free_symbols,key=str)
+        if {str(x) for x in sym}!=axes or sp.Poly(expr,*sym).total_degree()!=1:continue
+        poly=sp.Poly(expr,*sym)
+        if poly.TC()!=0 or not row['formal_check']['verified'] or not row['formal_check']['conclusion_verified']:continue
+        laws.append({**row,'coefficients':{str(x):str(poly.coeff_monomial(x)) for x in sym},'unit':'J'})
+    if not laws:raise ValueError('OPEN: no complete native affine energy relation for physical binding')
+    # Boundary optimization from actual valve dynamics (target-current)/tau.
+    # Five faces of the admissible polygon, inputs constrained by the existing owner.
+    tau=Q(str(WATER_DRIVE['valve_time_s']));low=Q(str(WATER_DRIVE['min_total_opening']));r=1/tau
+    # Project each face onto its inward command coordinate. The unused command
+    # can attain 1, so at and bt each range over [0,1]; their sum ranges [low,2].
+    # This affine reparameterization preserves the full attainable derivative
+    # range and avoids the degenerate redundant-slack input of the native LP.
+    faces=[('a_lower','at',Q(1)),('a_upper','1-at',Q(1)),('b_lower','bt',Q(1)),('b_upper','1-bt',Q(1)),('sum_lower','at+bt-low',2-low)]
+    certs=[]
+    for name,coordinate,width in faces:
+        spec={'kind':'rational_linear_program','variables':['inward_target','remaining_range'],'objective':[str(r),'0'],'equalities':[[1,1]],'rhs':[str(width)]}
+        receipt=api.derive_exact_nonnegative_optimization(spec);replay=api.verify_exact_nonnegative_optimization(receipt)
+        raw=receipt['native_result']
+        if not replay.get('verified') or raw['status']!='EXACT_OPTIMUM' or Q(raw['certificate']['value'])<0:raise ValueError('OPEN: native valve boundary '+name)
+        certs.append({'face':name,'inward_coordinate':coordinate,'range':['0',str(width)],'receipt':receipt,'replay':replay,'minimum_per_s':raw['certificate']['value']})
+    return {'status':'PASS_SCOPED_NATIVE_BINDING','seal':seal,'native_input':req,'energy_route':native['results'][0]['native_cycle']['status'],'laws':laws,'valve_boundary':certs,'resource_viability':_resource_viability_worker(api,seal),'physical_model_changed':False,'operational_authorization':False,'scope':'Exact projected energy law and exact inward derivative minima of valve polygon; physical lift and floating integration not universally certified.'}
+
+@lru_cache(maxsize=1)
+def _physical_binding_cached(source_digest,manifest_digest,root,python,state_directory):
+    return atlas_worker_call({'task':'physical_binding'},180,wait=False)
+
+def physical_binding():
+    import hashlib,os,copy
+    root,python=atlas_location();source=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    if atlas_readiness()['status']!='INPUT_READY':raise ValueError('Signed Atlas not ready')
+    manifest=hashlib.sha256((root/'RELEASE_MANIFEST.json').read_bytes()).hexdigest()
+    out=copy.deepcopy(_physical_binding_cached(source,manifest,str(root),python,os.environ.get('PHI_STATE_DIR','')))
+    return {**out,'physical_source_sha256':source,'physical_owner':'resource_session / coupled_preview','admission':'OPTIONAL_SAMPLE_GUARD_ONLY','continuous_valve_scope':'Exact real piecewise-continuous command field, convex polygon, identity reset; not a binary64 interval certificate.'}
+
+def physical_binding_values(row):
+    # Same audited energy partition as r60_energy_values; only the 78D R85 spatial owner.
+    y=row['state'];water=row['water_drive_state'];o=row['observations']['water_drive']
+    if len(y)!=64 or len(water)!=14 or o['status']!='SPATIAL_WATER_COM_COUPLING' or not all(m.isfinite(v) for v in y+water):raise ValueError('R87 binding outside 78D spatial domain')
+    if not (0<=water[3]<=1 and 0<=water[4]<=1 and water[3]+water[4]>=WATER_DRIVE['min_total_opening']-1e-12):raise ValueError('R87 valve polygon sample violation')
+    rot=m.fsum([.5*float(I)*w*w for I,w in zip(COUPLED_INERTIA,y[14:17])]+[.5*h*h/float(I) for I,h in zip(COUPLED_WHEEL_INERTIA,y[17:20])])
+    cz,cd,cw,ca=R60_CAPACITIES;tp,ts,tz,td,tw,ta=y[-6:]
+    values={'c':m.fsum([coupled_parameters()['heat_capacity']*y[7],y[30],y[40],y[41],rot,o['stored_energy_j']]),'e':y[6],'p':R59_PANEL_CAPACITY*tp,'s':R59_SHELL_CAPACITY*ts,'r':R46_RADIATOR_CAPACITY*y[37],'z':cz*tz,'d':cd*td,'h':cw*tw,'a':ca*ta,'w':y[9]}
+    if not all(m.isfinite(v) for v in values.values()):raise ValueError('R87 nonfinite energy')
+    return values
+
+def physical_binding_check(rows,prior=None,*,faults=None,expected_times=None):
+    from fractions import Fraction
+    if not rows or (expected_times is not None and [r['dt'] for r in rows]!=expected_times):raise ValueError('R88 incomplete or unordered physical sample schedule; no commit')
+    binding=physical_binding();laws=binding['laws'];base=physical_binding_values(rows[0]);digests=[x['candidate_digest'] for x in laws]
+    if prior:
+        # Command changes reset neither the full continuous coordinates nor cumulative ledgers.
+        if rows[0]['state']!=prior['state'] or rows[0]['water_drive_state']!=prior['water_drive']:raise ValueError('R87 nonidentity state transition; no commit')
+        previous=prior.get('math_guard')
+        if previous:
+            if previous['physical_source_sha256']!=binding['physical_source_sha256'] or previous['candidate_digests']!=digests:raise ValueError('R87 binding changed; explicit reset required')
+            base=previous['baseline_j']
+    residual=0.
+    for row in rows:
+        v=physical_binding_values(row)
+        for law in laws:
+            coeff={k:float(Fraction(c)) for k,c in law['coefficients'].items()}
+            # Normalize arbitrary native scaling, so the existing 1e-4 J criterion is meaningful.
+            scale=max(map(abs,coeff.values()))
+            residual=max(residual,abs(m.fsum(coeff[k]/scale*(v[k]-base[k]) for k in coeff)))
+    if residual>1e-4:raise ValueError('R87 sampled native energy residual exceeds 1e-4 J; no commit')
+    return {'status':'PASS_SCOPED_SAMPLES','candidate_digests':digests,'physical_source_sha256':binding['physical_source_sha256'],'baseline_j':base,'max_sample_residual_j':residual,'tolerance_j':1e-4,'sample_count':len(rows),'identity_reset_checked':prior is not None,'valve_exact_boundary_faces':len(binding['valve_boundary']),'continuous_full_plant_certified':False,'operational_authorization':False,'resource_viability':_resource_binding_check(binding['resource_viability'],rows,prior,faults or {})}
 
 def atlas_relative_input(t):
     """Existing RSO dockGravity in dimensionless time s=n*t, velocity v/n.
@@ -1681,7 +2094,7 @@ def engineering_motion(angles,target,elapsed,tool=False):
 
 # R47: rotation of the mounting body is dynamic, translation of the mounting
 # origin is constrained. All quantities SI; this is NOT the ISS mass model.
-def arm_spatial_state(y, command, wheel, *, impulse_metric=False):
+def arm_spatial_state(y, command, wheel, *, impulse_metric=False, material_kinematics=False):
     import numpy as np
     q=np.asarray(y[44:51]);v=np.asarray(y[51:58]);w=np.asarray(y[14:17]);h=np.asarray(y[17:20]);I=np.asarray(COUPLED_INERTIA,dtype=float)
     f=arm_fk(np.degrees(q).tolist());points=np.asarray(f['points_m']);axes=[];rot=[1.,0.,0.,0.]
@@ -1717,12 +2130,16 @@ def arm_spatial_state(y, command, wheel, *, impulse_metric=False):
     attached=command.get('attached',[]);tool_R=np.column_stack([attitude_quaternion_rotate(f['quaternion'],np.eye(3)[i].tolist()) for i in range(3)]) if attached else None
     attached_geometry=[]
     for cargo in attached:
-        mass=float(cargo['mass']);local=np.asarray(cargo['center_tool_m'],float);tensor=np.asarray(cargo['inertia_tool'],float)
-        if not (np.isfinite(mass) and mass>0 and local.shape==(3,) and np.isfinite(local).all() and tensor.shape==(3,3) and np.isfinite(tensor).all() and np.allclose(tensor,tensor.T,atol=1e-10,rtol=0) and np.linalg.eigvalsh(tensor)[0]>0):raise ValueError('Invalid attached cargo')
-        offset=tool_R@local;center=points[-1]+offset;inertia=tool_R@tensor@tool_R.T
-        cjv,cjw=jac(center,7);cv=pv+np.cross(body_w,offset);ca=pa+np.cross(alpha,offset)+np.cross(body_w,np.cross(body_w,offset))
-        body(center,mass,inertia,cjv,cjw,cv,ca,body_w,alpha)
-        attached_geometry.append({'mass':mass,'center_m':center.tolist(),'inertia':inertia.tolist(),'linear_jacobian':np.c_[np.eye(3),cjv].tolist(),'angular_jacobian':np.c_[np.zeros((3,3)),cjw].tolist()})
+        frame=cargo.get('frame','tool');mass=float(cargo['mass']);local=np.asarray(cargo['center_tool_m'] if frame=='tool' else cargo['center_base_m'],float);tensor=np.asarray(cargo['inertia_tool'] if frame=='tool' else cargo['inertia_base'],float)
+        if not (frame in ('tool','base') and np.isfinite(mass) and mass>0 and local.shape==(3,) and np.isfinite(local).all() and tensor.shape==(3,3) and np.isfinite(tensor).all() and np.allclose(tensor,tensor.T,atol=1e-10,rtol=0) and np.linalg.eigvalsh(tensor)[0]>0):raise ValueError('Invalid attached body')
+        if frame=='tool':
+            offset=tool_R@local;center=points[-1]+offset;inertia=tool_R@tensor@tool_R.T
+            cjv,cjw=jac(center,7);cv=pv+np.cross(body_w,offset);ca=pa+np.cross(alpha,offset)+np.cross(body_w,np.cross(body_w,offset));om=body_w;al=alpha
+        else:
+            # R73 body fixed to mounting base, not to the seven-joint tool.
+            center=local;inertia=tensor;cjv,cjw=jac(center,0);cv=np.cross(w,center);ca=np.cross(w,cv);om=w;al=np.zeros(3)
+        body(center,mass,inertia,cjv,cjw,cv,ca,om,al)
+        attached_geometry.append({'mass':mass,'center_m':center.tolist(),'inertia':inertia.tolist(),'linear_jacobian':np.c_[np.eye(3),cjv].tolist(),'angular_jacobian':np.c_[np.zeros((3,3)),cjw].tolist(),**({'frame':'base','ship':cargo.get('ship'),**({'ship_axes_base':cargo['ship_axes_base']} if 'ship_axes_base' in cargo else {})} if frame=='base' else {})})
     # R48: exact elimination of translational velocity in the constant-mass
     # local COM frame. Orbit states are COM states in this opt-in mode; common
     # external acceleration acts at the COM. No distributed drag/gradient model.
@@ -1738,8 +2155,27 @@ def arm_spatial_state(y, command, wheel, *, impulse_metric=False):
     if impulse_metric:
         # Frozen full 13-speed metric; wheel momentum is unchanged across an impulse.
         full=np.block([[mass_total*np.eye(3),Jp],[Jp.T,M]])
-        return {'mass':full,'tip':points[-1],'tip_linear':np.c_[np.eye(3),jv],
+        out={'mass':full,'tip':points[-1],'tip_linear':np.c_[np.eye(3),jv],
                 'tip_angular':np.c_[np.zeros((3,3)),jw], 'mass_total':mass_total,'center_of_mass_m':cm,'attached_geometry':attached_geometry}
+        if material_kinematics:
+            # Exact body-coordinate time derivative from the SAME link records.
+            # v and w already contain the joint and mounting angular velocities.
+            axis_rates=[];point_rates=[];omega=np.zeros(3)
+            for i,axis in enumerate(axes):
+                axis_rates.append(np.cross(omega,axis));omega=omega+axis*v[i]
+                point_rates.append(sum((np.cross(axes[j],points[i]-points[j])*v[j] for j in range(i)),np.zeros(3)))
+            mdot=np.zeros_like(full)
+            for mass,inertia,Jv,Jw,vc,ac,om,al,center in records:
+                cd=vc-np.cross(w,center);J=np.c_[np.eye(3),Jv];W=np.c_[np.zeros((3,3)),Jw];Jd=np.zeros_like(J);Wd=np.zeros_like(W);Jd[:,3:6]=-skew(cd)
+                for j,axis in enumerate(axes):
+                    if np.linalg.norm(Jw[:,3+j])>.5:
+                        Jd[:,6+j]=np.cross(axis_rates[j],center-points[j])+np.cross(axis,cd-point_rates[j]);Wd[:,6+j]=axis_rates[j]
+                mdot+=mass*(Jd.T@J+J.T@Jd)
+                if np.ndim(inertia)==0:mdot+=inertia*(Wd.T@W+W.T@Wd)
+                else:
+                    spin=skew(om-w);Id=spin@inertia-inertia@spin;mdot+=Wd.T@inertia@W+W.T@Id@W+W.T@inertia@Wd
+            out.update({'metric_rate':mdot,'relative_bias':bias,'relative_linear_acceleration_sum':Pd0,'linear_jacobian_sum':Jp})
+        return out
     if free:
         M-=Jp.T@Jp/mass_total;bias-=Jp.T@Pd0/mass_total
         H-=np.cross(cm,P);K-=float(P@P)/(2*mass_total)
@@ -1752,11 +2188,23 @@ def arm_spatial_state(y, command, wheel, *, impulse_metric=False):
     elastic=.5*k*depth**2;er=k*depth*dr;work=force*speed
     target=np.asarray(command['target_rad']);effective=M[3:,3:]-M[3:,:3]@np.linalg.solve(M[:3,:3],M[:3,3:]);tau=np.clip(effective@(4*(target-q)-4*v),-15000.,15000.)
     drive=tau-ARM_DAMPING*v;ext=np.array([wheel['external_'+a] for a in 'xyz']);wt=np.array([wheel['tau_'+a] for a in 'xyz']);rhs=np.r_[wt+ext,drive-J.T@(n*force)]
+    contact=command.get('external_contact');contact_power=0.;contact_torque=np.zeros(3)
+    if contact is not None:
+        if not free:raise ValueError('Contact requires free COM')
+        force_body=np.asarray(contact['force_body'],float);point=np.asarray(contact['point_body'],float)
+        jac=np.c_[-skew(point),np.zeros((3,7))]-Jp/mass_total
+        generalized=jac.T@force_body;rhs+=generalized;contact_power=float(generalized@vel);contact_torque=generalized[:3]
     acc=np.linalg.solve(M,rhs-bias);kd=sum(float(mass*vc@(ac+jv@acc)+(inertia*om if np.ndim(inertia)==0 else inertia@om)@(al+jw@acc)) for mass,inertia,jv,jw,vc,ac,om,al,_ in records)
     if free:kd-=float(P@(Pd0+Jp@acc))/mass_total
-    correction=kd+float((I*w)@acc[:3]-w@(wt+ext));shaft=float(tau@v);electric=max(0.,shaft)/ARM_EFFICIENCY+10.*sum(min(1.,abs(x)/.001) for x in v)
+    correction=kd+float((I*w)@acc[:3]-w@(wt+ext))-contact_power;shaft=float(tau@v);electric=float(max(0.,shaft)/ARM_EFFICIENCY+10.*sum(min(1.,abs(x)/.001) for x in v))
+    # Base-fixed ship belongs to the base subsystem, not the moving arm.
+    docked=[c for c in attached_geometry if c.get('frame')=='base'];docked_mass=sum(c['mass'] for c in docked)
+    baseP=mass_base*recoil;baseH=I*w+(np.cross(-cm,baseP) if free else 0)
+    for c in docked:
+        center=np.asarray(c['center_m']);inertia=np.asarray(c['inertia']);pc=c['mass']*(recoil+np.cross(w,center));baseP=baseP+pc;baseH=baseH+np.cross(center-cm if free else center,pc)+inertia@w
+
     # The complete internal mechanical-power ledger includes base correction.
-    return {**f,'velocity_rad_s':v.tolist(),'acceleration_rad_s2':acc[3:].tolist(),'base_acceleration_rad_s2':acc[:3].tolist(),'joint_torque_nm':tau.tolist(),'viscous_torque_nm':(ARM_DAMPING*v).tolist(),'kinetic_j':float(K),'kinetic_rate_w':kd,'base_energy_correction_w':correction-kd,'elastic_j':elastic,'elastic_rate_w':er,'tool_stroke_m':depth,'contact_depth_m':depth,'contact_force_n':force,'tool_work_w':work,'tool_dissipation_w':work-er,'electrical_w':electric,'heat_w':electric-correction-er,'support_moment_nm':(I*acc[:3]-wt-ext+np.cross(w,I*w+h)).tolist(),'support_force_n':None,'free_cm':free,'attached_count':len(attached),'attached_mass_kg':sum(float(c['mass']) for c in attached),'attached_geometry':attached_geometry,'base_mass_kg':mass_base,'base_offset_from_com_m':(-cm).tolist() if free else [0.]*3,'base_velocity_from_com_m_s':recoil.tolist() if free else [0.]*3,'base_recoil_acceleration_m_s2':(-(Pd0+Jp@acc)/mass_total).tolist() if free else [0.]*3,'base_linear_momentum_kg_m_s':(mass_base*recoil).tolist() if free else None,'arm_linear_momentum_kg_m_s':(P+(mass_total-mass_base)*recoil).tolist() if free else None,'mass_matrix_si':M.tolist(),'body_momentum_nms':H.tolist(),'body_base_momentum_nms':(I*w+np.cross(-cm,mass_base*recoil) if free else I*w).tolist(),'body_arm_momentum_nms':(H-I*w-h-(np.cross(-cm,mass_base*recoil) if free else 0)).tolist(),'mass_min_eigenvalue':float(np.linalg.eigvalsh(M)[0]),'state_rates':np.r_[v,acc[3:]].tolist()}
+    return {**f,'velocity_rad_s':v.tolist(),'acceleration_rad_s2':acc[3:].tolist(),'base_acceleration_rad_s2':acc[:3].tolist(),'joint_torque_nm':tau.tolist(),'viscous_torque_nm':(ARM_DAMPING*v).tolist(),'kinetic_j':float(K),'kinetic_rate_w':kd,'base_energy_correction_w':correction-kd,'elastic_j':elastic,'elastic_rate_w':er,'tool_stroke_m':depth,'contact_depth_m':depth,'contact_force_n':force,'tool_work_w':work,'tool_dissipation_w':work-er,'electrical_w':electric,'heat_w':electric-correction-er,'support_moment_nm':(I*acc[:3]-wt-ext+np.cross(w,I*w+h)).tolist(),'support_force_n':None,'free_cm':free,'attached_count':len(attached),'attached_mass_kg':sum(float(c['mass']) for c in attached),'attached_geometry':attached_geometry,'base_mass_kg':mass_base,'base_offset_from_com_m':(-cm).tolist() if free else [0.]*3,'base_velocity_from_com_m_s':recoil.tolist() if free else [0.]*3,'base_recoil_acceleration_m_s2':(-(Pd0+Jp@acc)/mass_total).tolist() if free else [0.]*3,'base_linear_momentum_kg_m_s':baseP.tolist() if free else None,'arm_linear_momentum_kg_m_s':(P+mass_total*recoil-baseP).tolist() if free else None,'mass_matrix_si':M.tolist(),'body_momentum_nms':H.tolist(),'body_base_momentum_nms':baseH.tolist(),'body_arm_momentum_nms':(H-h-baseH).tolist(),'docked_mass_kg':docked_mass,'tool_attached_mass_kg':sum(float(c['mass']) for c in attached)-docked_mass,'composite_mass_kg':mass_total,'mass_min_eigenvalue':float(np.linalg.eigvalsh(M)[0]),'state_rates':np.r_[v,acc[3:]].tolist(), 'external_contact_power_w':contact_power,'external_contact_torque_body_nm':contact_torque.tolist()}
 
 def _contact_impulse_projection(metric, jacobian, velocity):
     """Shared frozen contact operator for one or many independent rows."""
@@ -1858,11 +2306,17 @@ def arm_capture_network(angles, arm_velocity, cargos, *, attached=None):
         if not (np.isfinite(mass) and mass>0 and I.shape==(3,3) and np.isfinite(I).all() and np.allclose(I,I.T,rtol=0,atol=1e-12)):raise ValueError('invalid cargo mass/inertia')
         eig=np.linalg.eigvalsh(I)
         if eig[0]<=0 or eig[-1]>eig[0]+eig[1]+1e-12*eig[-1]:raise ValueError('nonphysical rigid inertia')
-        k=13+6*i;h=6*i;point=model['tip']+tool;center=point-r
+        k=13+6*i;h=6*i;frame=c.get('frame','tool')
+        if frame=='base':
+            point=tool;Jv=np.c_[np.eye(3),-skew(point),np.zeros((3,7))];Jw=np.c_[np.zeros((3,3)),np.eye(3),np.zeros((3,7))]
+        elif frame=='tool':
+            point=model['tip']+tool;Jv=model['tip_linear']-skew(tool)@model['tip_angular'];Jw=model['tip_angular']
+        else:raise ValueError('Unknown attachment frame')
+        center=point-r
         D[k:k+3,k:k+3]=mass*np.eye(3);D[k+3:k+6,k+3:k+6]=I;v[k:k+3]=vec(c['velocity'],3);v[k+3:k+6]=vec(c['spin'],3)
-        G[h:h+3,:13]=-model['tip_linear']+skew(tool)@model['tip_angular'];G[h:h+3,k:k+3]=np.eye(3);G[h:h+3,k+3:k+6]=-skew(r)
-        G[h+3:h+6,:13]=-model['tip_angular'];G[h+3:h+6,k+3:k+6]=np.eye(3)
-        geometry.append({'point':point.tolist(),'center':center.tolist(),'mass':mass,'inertia':I.tolist()})
+        G[h:h+3,:13]=-Jv;G[h:h+3,k:k+3]=np.eye(3);G[h:h+3,k+3:k+6]=-skew(r)
+        G[h+3:h+6,:13]=-Jw;G[h+3:h+6,k+3:k+6]=np.eye(3)
+        geometry.append({'point':point.tolist(),'center':center.tolist(),'mass':mass,'inertia':I.tolist(),**({'frame':'base','ship':c.get('ship')} if frame=='base' else {})})
     B,W,u=_contact_impulse_projection(D,G,v);j=np.linalg.solve(W,-u);post=v+B@j
     def balance(x):
         p=D[:13,:13]@x[:13];P=[p[:3]];H=[p[3:6]]
@@ -1873,7 +2327,7 @@ def arm_capture_network(angles, arm_velocity, cargos, *, attached=None):
     return {'mode':'simultaneous_ideal_velocity_lock','body_count':N+1,'constraint_count':6*N,'mass_metric':D.tolist(),'contact_jacobian':G.tolist(),'effective_inverse_mass':W.tolist(),'pre_velocity':v.tolist(),'post_velocity':post.tolist(),'relative_pre':u.tolist(),'relative_post':(G@post).tolist(),'impulse':j.tolist(),'geometry':geometry,'linear_parts_before':P0.tolist(),'linear_parts_after':P1.tolist(),'angular_parts_before':H0.tolist(),'angular_parts_after':H1.tolist(),'linear_momentum_before':P0.sum(axis=0).tolist(),'linear_momentum_after':P1.sum(axis=0).tolist(),'angular_momentum_before':H0.sum(axis=0).tolist(),'angular_momentum_after':H1.sum(axis=0).tolist(),'kinetic_before_j':K0,'kinetic_after_j':K1,'dissipated_j':K0-K1,'impulse_work_j':float(j@u+.5*j@W@j),'scope':'Instantaneous simultaneous ideal bilateral lock, frozen pose; arbitrary finite number of supplied contact rows. No collision detection, friction network or persistent attachment.'}
 
 
-def arm_topology_transition(state,environment,attached,cargos=None,*,release=False):
+def arm_topology_transition(state,environment,attached,cargos=None,*,release=False,release_frame='tool'):
     """R50 zero-duration ideal weld/unweld in the old COM translating frame.
     The orbital state tracks the current composite COM. Capture starts at a
     supplied coincident pose. Release returns free body initial data; outside
@@ -1888,19 +2342,20 @@ def arm_topology_transition(state,environment,attached,cargos=None,*,release=Fal
     def local(vec):return np.asarray(attitude_quaternion_rotate(y[10:14],np.asarray(vec).tolist()))
     Kold=float(.5*v@A@v);Hold=(A@v)[3:6];released=[];Kreleased=0.;Hreleased=np.zeros(3);Preleased=np.zeros(3)
     if release:
-        if not attached:raise ValueError('Нет закреплённых грузов')
-        new=[];diss=0.;post=v.copy();event=None
+        if release_frame not in ('tool','base') or not any(c.get('frame','tool')==release_frame for c in attached):raise ValueError('Нет закреплённых тел выбранного типа')
+        new=[c for c in attached if c.get('frame','tool')!=release_frame];diss=0.;post=v.copy();event=None
         # All released bodies retain their instantaneous inertial pose/twist.
         for c in old['attached_geometry']:
+            if c.get('frame','tool')!=release_frame:continue
             center=np.asarray(c['center_m']);cv=np.asarray(c['linear_jacobian'])@v;cw=np.asarray(c['angular_jacobian'])@v
             I=np.asarray(c['inertia']);pc=c['mass']*cv;Kreleased+=.5*float(cv@pc+cw@I@cw);Hreleased+=np.cross(center,pc)+I@cw;Preleased+=pc
-            released.append({'mass':c['mass'],'position_km':(np.asarray(y[:3])+world(center-old['center_of_mass_m'])/1000).tolist(),'velocity_km_s':(np.asarray(y[3:6])+world(cv)/1000).tolist(),'spin_inertial_rad_s':world(cw).tolist(),'inertia_inertial_kg_m2':(np.column_stack([world(np.eye(3)[i]) for i in range(3)])@I@np.column_stack([world(np.eye(3)[i]) for i in range(3)]).T).tolist(),'tool_axes_inertial':np.column_stack([world(Rtool[:,i]) for i in range(3)]).tolist()})
+            released.append({'mass':c['mass'],'position_km':(np.asarray(y[:3])+world(center-old['center_of_mass_m'])/1000).tolist(),'velocity_km_s':(np.asarray(y[3:6])+world(cv)/1000).tolist(),'spin_inertial_rad_s':world(cw).tolist(),'inertia_inertial_kg_m2':(np.column_stack([world(np.eye(3)[i]) for i in range(3)])@I@np.column_stack([world(np.eye(3)[i]) for i in range(3)]).T).tolist(),'tool_axes_inertial':np.column_stack([world(Rtool[:,i]) for i in range(3)]).tolist(),**({'frame':'base','ship':c.get('ship'),'body_axes_inertial':np.column_stack([world(np.eye(3)[i]) for i in range(3)]).tolist(),**({'ship_axes_base':c['ship_axes_base']} if 'ship_axes_base' in c else {})} if release_frame=='base' else {})})
     else:
         if not cargos:raise ValueError('Нет свободных грузов')
         event=arm_capture_network(q,v,cargos,attached=attached);post=np.asarray(event['post_velocity'][:13]);diss=float(event['dissipated_j'])
         if diss < -1e-8:raise ValueError('Negative capture dissipation')
         diss=max(0.,diss)
-        new=list(attached)+[{'mass':c['mass'],'center_tool_m':(Rtool.T@(np.asarray(c['center'])-old['tip'])).tolist(),'inertia_tool':(Rtool.T@np.asarray(c['inertia'])@Rtool).tolist()} for c in event['geometry']]
+        new=list(attached)+[({'frame':'base','ship':c.get('ship'),'mass':c['mass'],'center_base_m':c['center'],'inertia_base':c['inertia']} if c.get('frame')=='base' else {'mass':c['mass'],'center_tool_m':(Rtool.T@(np.asarray(c['center'])-old['tip'])).tolist(),'inertia_tool':(Rtool.T@np.asarray(c['inertia'])@Rtool).tolist()}) for c in event['geometry']]
     model=arm_spatial_state(y,{'attached':new},{},impulse_metric=True);B=model['mass'];mass=model['mass_total'];cm=model['center_of_mass_m']
     P=(B@post)[:3];H=(B@post)[3:6]-np.cross(cm,P);K=float(.5*post@B@post-P@P/(2*mass))
     if not release:
@@ -1918,6 +2373,652 @@ def arm_topology_transition(state,environment,attached,cargos=None,*,release=Fal
     baseI=np.asarray(COUPLED_INERTIA,dtype=float);base_delta=float(.5*(post[3:6]@(baseI*post[3:6])-z[:3]@(baseI*z[:3])))
     y[40]+=K-Kold-base_delta;y[7]+=diss/float(COUPLED_PARAMETERS['heat_capacity']);y[9]+=incoming;y[32:35]=(np.asarray(y[32:35])+local(hflux)).tolist()
     return {'state':y,'attached':new,'released':released,'event':{'kind':'release' if release else 'capture','mass_before_kg':old['mass_total'],'mass_after_kg':mass,'kinetic_before_j':Kold,'kinetic_after_j':K,'heat_j':diss,'boundary_energy_j':incoming,'boundary_angular_momentum_local_nms':local(hflux).tolist(),'com_shift_m':(cm-old['center_of_mass_m']).tolist(),'com_velocity_change_m_s':(P/mass).tolist(),'energy_event_residual_j':K-Kold+diss-incoming,'impulse':event,'pre_com_kinetic_j':Kold,'post_com_kinetic_j':K,'post_total_relative_kinetic_j':float(.5*post@B@post),'post_relative_momentum':P.tolist()}}
+
+# Existing browser teaching ship mass and principal inertias. Port in this
+# separate 64D bench is explicitly supplied in body axes, not registered GLB.
+R73_SHIPS={'soyuz':(7200.,(32000.,32000.,8500.)),'progress':(7300.,(34000.,34000.,9000.))}
+def station_ship_transition(state,environment,attached,ship=None,*,release=False,port=None,offset=None,relative_velocity=None,relative_spin=None):
+    """Pre-aligned ideal bilateral docking/undocking experiment. The incoming
+    ship has independent translational and angular velocity. No approach,
+    SSVP hooks, soft capture, structural loads or flight-command qualification.
+    offset is contact minus ship COM, all vectors in station body axes (SI).
+    """
+    import numpy as np
+    if release:return arm_topology_transition(state,environment,attached,release=True,release_frame='base')
+    if ship not in R73_SHIPS or any(c.get('frame')=='base' for c in attached):raise ValueError('R73: unknown ship or occupied teaching port')
+    def vec(x,limit):
+        if not isinstance(x,(list,tuple)) or len(x)!=3 or any(type(a) not in (float,int) or not m.isfinite(a) for a in x) or norm(x)>limit:raise ValueError('R73: invalid teaching vector')
+        return np.asarray(x,float)
+    point=vec(port,100.);r=vec(offset,10.);dv=vec(relative_velocity,.10);dw=vec(relative_spin,.035)
+    mass,I=R73_SHIPS[ship];A=arm_spatial_state(state,{'attached':attached},{},impulse_metric=True);z=np.r_[state[14:17],state[51:58]];v=-A['mass'][:3,3:]@z/A['mass_total'];w=z[:3]
+    # Relative translational velocity is at the coincident docking point.
+    spin=w+dw;cv=v+np.cross(w,point)+dv-np.cross(spin,r)
+    cargo={'frame':'base','ship':ship,'mass':mass,'inertia':np.diag(I),'offset':r,'tool_offset':point,'velocity':cv,'spin':spin}
+    change=arm_topology_transition(state,environment,attached,[cargo]);ev=change['event']['impulse'];j=np.asarray(ev['impulse']);change['event'].update(kind='ship_ideal_lock',ship=ship,port_body_m=point.tolist(),relative_velocity_m_s=dv.tolist(),relative_spin_rad_s=dw.tolist(),constraint_residual=float(np.max(np.abs(ev['relative_post']))),ship_contact_impulse_ns=j[:3].tolist(),station_contact_impulse_ns=(-j[:3]).tolist(),station_angular_impulse_about_mount_nms=(-np.cross(point,j[:3])-j[3:]).tolist(),linear_balance_residual_ns=float(np.max(np.abs(np.asarray(ev['linear_momentum_after'])-ev['linear_momentum_before']))),angular_balance_residual_nms=float(np.max(np.abs(np.asarray(ev['angular_momentum_after'])-ev['angular_momentum_before']))))
+    return change
+
+# R74: frictionless point/plane contact with one independent rigid spacecraft.
+# Geometry and material constants are teaching premises, not SSVP parameters.
+# The same RK4 stages integrate station and ship. Ship attitude is in the
+# station's fixed inertial attitude_basis (NOT its rotating body axes).
+R74_CONTACT_K=R46_TOOL_K
+R74_CONTACT_D=R46_TOOL_D
+R74_PORT_RADIUS=.10
+R74_MAX_DEPTH=.05
+# Same contact spring; a captured local axial guide can transmit tension.
+# Teaching latch only, no SSVP hooks, actuator geometry or seal.
+SHIP_LATCH_MAX_GAP=.02
+SHIP_LATCH_MAX_LATERAL=.005
+SHIP_LATCH_CAPTURE_DEPTH=.005
+SHIP_LATCH_MAX_FORCE=500.
+
+def ship_latch_admissible(report):
+    return (0.<report['depth_m']<=SHIP_LATCH_CAPTURE_DEPTH and
+            report['closing_m_s']>=0. and report['relative_speed_m_s']<=.01 and
+            report['lateral_m']<=.001 and report['attitude_error_deg']<=.05 and
+            report['spin_error_rad_s']<=.001)
+
+def ship_latch_engage(y,env,cmd,ship):
+    if ship.get('latch'):raise ValueError('Soft capture already engaged')
+    _,_,o=ship_contact_rates(y,ship['state'],env,cmd,ship)
+    if not ship_latch_admissible(o):raise ValueError('Soft capture requires actual shallow compression and compatible pose/twist')
+    a=arm_spatial_state(y,{'attached':cmd['attached']},{},impulse_metric=True)['mass_total']
+    b=o['ship_mass_kg'];reduced=a*b/(a+b)
+    # Reference axial damping based on reduced translation mass, not critical
+    # damping of the full coupled 7R system. Same spring energy at engagement.
+    return {**ship,'latch':{'damping_ns_m':float(2*m.sqrt(R74_CONTACT_K*reduced)),
+                           'engagement_gap_m':o['gap_m']}}
+
+
+def ship_body_rotation(q,env):
+    import numpy as np
+    return np.asarray(env['attitude_basis']).T@np.column_stack([attitude_quaternion_rotate(unit(list(q)),np.eye(3)[i].tolist()) for i in range(3)])
+
+def ship_free_initial(y,env,attached,ship,port,offset,relative_velocity,relative_spin,gap):
+    import numpy as np
+    if ship not in R73_SHIPS or any(c.get('frame')=='base' for c in attached):raise ValueError('Port occupied or unknown ship')
+    def vector(v,limit):
+        if not isinstance(v,(list,tuple)) or len(v)!=3 or any(type(a) not in (int,float) or not m.isfinite(a) for a in v) or norm(v)>limit:raise ValueError('Invalid ship vector')
+        return np.asarray(v,float)
+    p=vector(port,100.);r=vector(offset,10.);dv=vector(relative_velocity,.10);dw=vector(relative_spin,.035)
+    if norm(r)<.1 or type(gap) not in (int,float) or not .00001<=gap<=10:raise ValueError('Invalid port offset or gap')
+    n=-r/norm(r);R=ship_body_rotation(y[10:14],env);A=arm_spatial_state(y,{'attached':attached},{},impulse_metric=True)
+    z=np.r_[y[14:17],y[51:58]];v=-A['mass'][:3,3:]@z/A['mass_total'];w=z[:3];spin=w+dw
+    center=p+n*gap-r;cv=v+np.cross(w,p+n*gap)+dv-np.cross(spin,r)
+    data=np.r_[np.asarray(y[:3])+R@(center-A['center_of_mass_m'])/1000.,np.asarray(y[3:6])+R@cv/1000.,y[10:14],spin,0.]
+    return {'ship':ship,'port':p.tolist(),'offset':r.tolist(),'normal':n.tolist(),'state':data.tolist()}
+
+# R75: authoritative virtual DPO banks from the historical teaching allocator.
+# Old cockpit axes (right, up, axial) map to common body (axial, right, up).
+SHIP_DPO_ISP=285.
+SHIP_DPO_RESERVE=350.
+def ship_dpo_catalog():
+    def axis(i,v):return [v if j==i else 0. for j in range(3)]
+    def common(v):return [v[2],v[0],v[1]]
+    return [{'id':f'{kind}{i+1}{"P" if sign>0 else "N"}{"B" if side>0 else "A"}',
+             'type':kind,'axis':i,'sign':sign,'r':common(axis((i+1)%3,side*1.5)),
+             'direction':common(axis(i,sign) if kind=='F' else axis((i+2)%3,sign*side)), 'max':400.}
+            for kind in ('F','M') for i in range(3) for sign in (-1,1) for side in (-1,1)]
+
+def ship_dpo_allocate(ship,axes,failed,duration):
+    if not isinstance(axes,list) or len(axes)!=6 or any(type(v) not in (int,float) or not m.isfinite(v) or abs(v)>1 for v in axes):raise ValueError('DPO: six finite axes in [-1,1]')
+    catalog=ship_dpo_catalog();ids={j['id'] for j in catalog}
+    if not isinstance(failed,list) or any(not isinstance(v,str) or v not in ids for v in failed) or len(set(failed))!=len(failed):raise ValueError('DPO: invalid failed bank')
+    if type(duration) not in (int,float) or not m.isfinite(duration) or not .25<=duration<=5:raise ValueError('DPO: pulse duration .25..5 s')
+    mass,I=R73_SHIPS[ship['ship']];used=ship['state'][14] if len(ship['state'])==15 else 0.;mass-=used
+    # Same manual acceleration/moment limits as the old cockpit, no manufacturer claim.
+    a=axes[:3];r=axes[3:];a=scale(a,1/max(1.,norm(a)));r=scale(r,1/max(1.,norm(r)))
+    F=[mass*.025*a[1],mass*.025*a[2],mass*.025*a[0]]
+    M=[I[1]*.012*r[1],I[2]*.012*r[0],I[0]*.012*r[2]];M=scale(M,min(1.,1100./max(1e-30,norm(M))))
+    rows=[];force=[0.,0.,0.];moment=[0.,0.,0.]
+    for j in catalog:
+        off=any(k['id'] in failed and (k['type'],k['axis'],k['sign'])==(j['type'],j['axis'],j['sign']) for k in catalog)
+        demand=(F if j['type']=='F' else M)[j['axis']]
+        thrust=0. if off else min(j['max'],max(0.,j['sign']*demand/(2. if j['type']=='F' else 3.)))
+        rows.append({'id':j['id'],'thrust_n':thrust,'failed':j['id'] in failed,'pair_off':off})
+        f=scale(j['direction'],thrust);force=add(force,f);moment=add(moment,cross(j['r'],f))
+    flow=sum(j['thrust_n'] for j in rows)/(SHIP_DPO_ISP*9.80665)
+    factor=min(1.,max(0.,SHIP_DPO_RESERVE-used)/(flow*duration)) if flow else 1.
+    for j in rows:j['thrust_n']*=factor
+    return {'jets':rows,'force_body_n':scale(force,factor),'moment_body_nm':scale(moment,factor),'flow_kg_s':flow*factor,'duration_s':duration,'axes':list(axes),'failed':list(failed)}
+
+def ship_contact_rates(y,k,env,cmd,ship):
+    import numpy as np
+    k=np.asarray(k,float);mass,principal=R73_SHIPS[ship['ship']];I=np.asarray(principal,float)
+    used=float(k[14]) if len(k)==15 else 0.
+    if not -1e-9<=used<=SHIP_DPO_RESERVE+1e-8:raise ValueError('DPO fuel domain')
+    mass-=used
+    dpo=ship.get('pulse');thrust=np.asarray(dpo['force_body_n']) if dpo else np.zeros(3);moment=np.asarray(dpo['moment_body_nm']) if dpo else np.zeros(3);flow=dpo['flow_kg_s'] if dpo else 0.
+    R=ship_body_rotation(y[10:14],env);Q=ship_body_rotation(k[6:10],env)
+    A=arm_spatial_state(y,{'attached':cmd['attached']},{},impulse_metric=True);z=np.r_[y[14:17],y[51:58]];w=z[:3];recoil=-A['mass'][:3,3:]@z/A['mass_total'];cm=A['center_of_mass_m']
+    p=np.asarray(ship['port']);r=np.asarray(ship['offset']);n=R@np.asarray(ship['normal']);rworld=Q@r
+    # Relative subtraction before adding metre offsets avoids large-position cancellation.
+    delta=(k[:3]-np.asarray(y[:3]))*1000.+rworld-R@(p-cm)
+    gap=float(n@delta);lateral=delta-gap*n;lat=float(np.linalg.norm(lateral));point=p+R.T@lateral
+    # station contact point is the orthogonal projection on its port plane.
+    vs=R@(recoil+np.cross(w,point));vk=Q@np.cross(k[10:13],r)
+    relative=(k[3:6]-np.asarray(y[3:6]))*1000.+vk-vs
+    speed=float(relative@n);depth=max(0.,-gap)
+    if depth>R74_MAX_DEPTH or (depth>0 and lat>R74_PORT_RADIUS):raise ValueError('Outside qualified point-plane contact domain')
+    compression=max(0.,-speed) if depth>0 else 0.
+    # Compression-only damping; no adhesive force or loss at separation.
+    force=R74_CONTACT_K*depth+R74_CONTACT_D*compression if depth>0 else 0.
+    heat=R74_CONTACT_D*compression**2;elastic=.5*R74_CONTACT_K*depth**2
+    spring_rate=R74_CONTACT_K*depth*(-speed if depth>0 else 0.)
+    latch=ship.get('latch')
+    if latch:
+        d=latch['damping_ns_m']
+        if not (0.<d<1e6 and abs(gap)<=SHIP_LATCH_MAX_GAP and lat<=SHIP_LATCH_MAX_LATERAL):raise ValueError('Soft capture outside axial guide domain')
+        # Positive force repels, negative force retains. Continuous stored
+        # energy across engagement (requires existing compression).
+        force=-R74_CONTACT_K*gap-d*speed;heat=d*speed**2
+        if abs(force)>SHIP_LATCH_MAX_FORCE:raise ValueError('Soft capture load exceeds teaching envelope')
+        elastic=.5*R74_CONTACT_K*gap**2;spring_rate=R74_CONTACT_K*gap*speed
+    F=force*n
+    tau=Q.T@np.cross(rworld,F);spin=k[10:13];wdot=(tau+moment-np.cross(spin,I*spin))/I
+    qdot=np.asarray(attitude_quaternion_product(k[6:10].tolist(),[0.]+spin.tolist()))*.5
+    # Same central/J2 gravity; unknown spacecraft drag area is not invented.
+    acceleration=np.asarray(orbital_force(k[:3].tolist(),k[3:6].tolist(),0.,1.))+(F+Q@thrust)/(1000.*mass)
+    rates=np.r_[k[3:6],acceleration,qdot,wdot,heat,*([flow] if len(k)==15 else [])]
+    contact={'force_body':(-R.T@F).tolist(),'force_inertial':(-F).tolist(),'point_body':point.tolist(),'dissipation_w':heat}
+    report={'ship':ship['ship'],'gap_m':gap,'lateral_m':lat,'closing_m_s':-speed,'relative_speed_m_s':float(np.linalg.norm(relative)),'force_n':force,'depth_m':depth,'station_force_inertial_n':(-F).tolist(),'ship_force_inertial_n':F.tolist(),'ship_torque_body_nm':tau.tolist(),'elastic_j':elastic,'dissipation_w':heat,'dissipated_j':float(k[13]),'attitude_error_deg':2*m.degrees(m.acos(min(1.,abs(dot(unit(y[10:14]),unit(k[6:10].tolist())))))),'spin_error_rad_s':float(np.linalg.norm(Q@spin-R@w)),'contact_power_residual_w':float(force*speed+spring_rate+heat)}
+    report.update(latched=bool(latch),capture_ready=not latch and ship_latch_admissible(report),lock_ready=bool(latch and abs(gap)<=1e-4 and lat<=1e-3 and report['relative_speed_m_s']<=.002 and report['attitude_error_deg']<=.05 and report['spin_error_rad_s']<=.001),ship_mass_kg=mass,propellant_used_kg=used,propellant_remaining_kg=SHIP_DPO_RESERVE-used,dpo=dpo or ship_dpo_allocate(ship,[0.]*6,ship.get("failed",[]),1.),ship_position_km=k[:3].tolist(),ship_velocity_km_s=k[3:6].tolist(),relative_port_body_m=(R.T@delta).tolist(),relative_velocity_body_m_s=(R.T@relative).tolist(),station_cm_body_m=cm.tolist(),port_body_m=p.tolist(),ship_center_body_m=(p+R.T@delta-R.T@rworld).tolist(),ship_axes_station=(R.T@Q).tolist())
+    return rates.tolist(),contact,report
+
+def ship_lock_from_free(y,env,attached,cmd,ship):
+    import numpy as np
+    k=np.asarray(ship['state']);_,_,report=ship_contact_rates(y,k,env,cmd,ship)
+    # Ideal bilateral lock only when actual pose and velocity already agree.
+    # No snap to a fabricated target, no hook/SSVP qualification.
+    if (report['gap_m']<0 and not ship.get('latch')) or abs(report['gap_m'])>1e-4 or report['lateral_m']>1e-3 or report['relative_speed_m_s']>.002 or report['attitude_error_deg']>.05 or report['spin_error_rad_s']>.001:raise ValueError('Actual geometry/twist not compatible with ideal lock')
+    R=ship_body_rotation(y[10:14],env);Q=ship_body_rotation(k[6:10],env);A=arm_spatial_state(y,{'attached':attached},{},impulse_metric=True)
+    center=A['center_of_mass_m']+R.T@((k[:3]-np.asarray(y[:3]))*1000.)
+    offset=R.T@Q@np.asarray(ship['offset']);point=center+offset;mass,I=R73_SHIPS[ship['ship']];mass-=float(k[14]) if len(k)==15 else 0.;B=R.T@Q
+    cargo={'frame':'base','ship':ship['ship'],'mass':mass,'inertia':B@np.diag(I)@B.T,'offset':offset,'tool_offset':point,'velocity':R.T@((k[3:6]-np.asarray(y[3:6]))*1000.),'spin':B@k[10:13]}
+    change=arm_topology_transition(y,env,attached,[cargo]);ev=change['event']['impulse'];j=np.asarray(ev['impulse']);change['event'].update(kind='ship_geometry_lock',ship=ship['ship'],geometry_evidence=report,station_contact_impulse_ns=(-j[:3]).tolist(),ship_contact_impulse_ns=j[:3].tolist())
+    # Preserve the actual orientation in the retained body; release reconstructs it.
+    change['attached'][-1]['ship_axes_base']=B.tolist()
+    if ship.get('latch'):
+        # Compression energy remains stored in the frozen contact geometry;
+        # tension energy is dissipated at lock (no tensile spring after release).
+        e=report['elastic_j'];stored=e if report['gap_m']<0 else 0.
+        loss=e-stored;change['state'][7]+=loss/float(COUPLED_PARAMETERS['heat_capacity']);change['state'][9]+=loss
+        change['event']['heat_j']+=loss;change['event']['boundary_energy_j']+=loss
+        change['event']['locked_elastic_j']=stored;change['event']['retained_spring_heat_j']=loss
+        change['event']['kind']='ship_retained_lock'
+    return change
+
+def ship_service_initial(parameters):
+    limits={'capacity_j':(1e4,1e9),'energy_j':(0.,1e9),'thermal_capacity_j_k':(1e3,1e8),'temperature_k':(200.,400.),'conductance_w_k':(.01,100.),'charge_limit_w':(1.,500.)}
+    if set(parameters)!=set(limits) or any(type(parameters[k]) not in (int,float) or not m.isfinite(parameters[k]) or not lo<=parameters[k]<=hi for k,(lo,hi) in limits.items()) or not 0.<parameters['energy_j']<=parameters['capacity_j'] or not 200.<parameters['temperature_k']<400.:raise ValueError('Specify finite positive teaching ship energy, temperature and link parameters')
+    return {'enabled':True,'parameters':{k:float(v) for k,v in parameters.items() if k not in ('energy_j','temperature_k')},'state':[float(parameters['energy_j']),float(parameters['temperature_k'])]}
+
+# Closed three-volume teaching fixture: all gas is within the declared wet
+# mass of the ship. Constant mechanical inertia is the existing lumped model;
+# no station transfer, vacuum exhaust or true docking-seal certification.
+SHIP_GAS_R=8.314462618
+SHIP_GAS_CV=(20.786156545,20.786156545,28.46) # J/(mol K), teaching constant-cv range
+SHIP_GAS_MOLAR_MASS=(.0319988,.0280134,.0440095)
+SHIP_GAS_NAMES=('cabin','vestibule','witness')
+
+def ship_gas_initial(parameters,ship_mass):
+    if not isinstance(parameters,dict) or set(parameters)!={'volumes_m3','pressures_pa','temperatures_k','fractions','valve_mol_s_pa','leak_mol_s_pa','limit_mol_s','test_duration_s'}:raise ValueError('Specify all closed gas fixture parameters')
+    def scalar(x,lo,hi):
+        if type(x) not in (int,float) or not m.isfinite(x) or not lo<=x<=hi:raise ValueError('Gas fixture parameter outside declared teaching domain')
+        return float(x)
+    def triple(x,lo,hi):
+        if not isinstance(x,list) or len(x)!=3:raise ValueError('Three volume parameters required')
+        return [scalar(v,lo,hi) for v in x]
+    volumes=triple(parameters['volumes_m3'],.01,100.);pressures=triple(parameters['pressures_pa'],1000.,200000.);temps=triple(parameters['temperatures_k'],250.,350.)
+    composition=parameters['fractions']
+    fractions=[triple(x,0.,1.) for x in composition] if isinstance(composition,list) and len(composition)==3 and all(isinstance(x,list) for x in composition) else [triple(composition,0.,1.)]*3
+    if any(abs(sum(x)-1.)>1e-10 for x in fractions):raise ValueError('Each gas mole fraction vector must sum to one')
+    valve=scalar(parameters['valve_mol_s_pa'],1e-9,1e-4);leak=scalar(parameters['leak_mol_s_pa'],0.,1e-5);limit=scalar(parameters['limit_mol_s'],1e-9,.01);duration=scalar(parameters['test_duration_s'],4.,300.)
+    if not pressures[1]>pressures[2]:raise ValueError('Witness pressure must start below test vestibule')
+    state=[]
+    for vol,p,t,composition in zip(volumes,pressures,temps,fractions):
+        n=[p*vol/(SHIP_GAS_R*t)*x for x in composition];state+=n+[sum(a*c for a,c in zip(n,SHIP_GAS_CV))*t]
+    mass=sum(state[4*i+j]*SHIP_GAS_MOLAR_MASS[j] for i in range(3) for j in range(3))
+    if not 0<mass<ship_mass*.1:raise ValueError('Declared gas inventory exceeds teaching wet-mass allocation')
+    return {'volumes_m3':volumes,'valve_mol_s_pa':valve,'leak_mol_s_pa':leak,'limit_mol_s':limit,'test_duration_s':duration,'mode':'isolated','test':None,'declared_gas_mass_kg':mass},state
+
+def material_face_flux(species_rate,molar_mass,enthalpy_w,*,face_m=None,velocity_m_s=None):
+    """Signed advective face flux, SI, same inertial reference on both sides.
+    Enthalpy excludes macroscopic kinetic energy. With no resolved velocity
+    and face location, mechanical flux is UNKNOWN, not zero. No pipe closure.
+    """
+    if len(species_rate)!=len(molar_mass) or not len(species_rate) or not all(m.isfinite(x) for x in [*species_rate,*molar_mass,enthalpy_w]) or min(molar_mass)<=0:raise ValueError('Invalid material flux')
+    if min(species_rate)<0<max(species_rate):raise ValueError('Single advective face requires common species flux direction')
+    mass=float(sum(a*b for a,b in zip(species_rate,molar_mass)))
+    if (face_m is None)!=(velocity_m_s is None):raise ValueError('Specify both face location and transported inertial velocity')
+    if face_m is None:momentum=angular=energy=None
+    else:
+        if len(face_m)!=3 or len(velocity_m_s)!=3 or not all(m.isfinite(x) for x in [*face_m,*velocity_m_s]):raise ValueError('Invalid material face geometry/velocity')
+        momentum=scale(velocity_m_s,mass);angular=cross(face_m,momentum);energy=enthalpy_w+.5*mass*dot(velocity_m_s,velocity_m_s)
+    return {'mass_rate_kg_s':mass,'species_rate_mol_s':list(species_rate),'enthalpy_w':enthalpy_w,'momentum_rate_n':momentum,'angular_momentum_rate_nm':angular,'total_energy_flux_w':energy,'mechanical_flux_resolved':face_m is not None}
+
+def material_face_incidence(rates,i,j,flux):
+    """One face, one evaluation, equal/opposite incidence for a finite graph."""
+    if i==j or not (0<=i<len(rates) and 0<=j<len(rates)) or len(rates[i])!=len(flux) or len(rates[j])!=len(flux):raise ValueError('Invalid material face incidence')
+    for k,x in enumerate(flux):rates[i][k]-=x;rates[j][k]+=x
+
+def material_frozen_metric(state,attached,positions,reference_masses,masses,mass_rates):
+    """Existing full 13-speed arm metric. Declared point inventories are
+    ALREADY INCLUDED in its wet reference masses/inertia. Redistribute only
+    their differences at fixed mounting-frame points. Frozen geometry, no
+    fluid flight, no time evolution, no modification of live mechanics.
+    """
+    import numpy as np
+    pos=np.asarray(positions,float);ref=np.asarray(reference_masses,float);cur=np.asarray(masses,float);dr=np.asarray(mass_rates,float)
+    if pos.ndim!=2 or pos.shape[1]!=3 or any(x.shape!=(len(pos),) for x in (ref,cur,dr)) or not len(pos) or not all(np.isfinite(x).all() for x in (pos,ref,cur,dr)) or min(ref)<0 or min(cur)<0:raise ValueError('Invalid material inventory geometry')
+    if abs(float(sum(cur-ref)))>1e-10 or abs(float(sum(dr)))>1e-10:raise ValueError('Closed redistribution requires conserved mass and balanced rates')
+    model=arm_spatial_state(state,{'attached':attached},{},impulse_metric=True)
+    A=model['mass'].copy();D=np.zeros_like(A);delta=cur-ref;total=model['mass_total'];first=np.array(model['center_of_mass_m'])*total;dfirst=dr@pos
+    if sum(ref)>=total:raise ValueError('Material reference exceeds wet mass')
+    def point_metric(x):
+        a,b,c=x;J=np.c_[np.eye(3),-np.array([[0,-c,b],[c,0,-a],[-b,a,0]]),np.zeros((3,7))];return J.T@J
+    dry=A.copy()
+    for r,m0,dm,dotm in zip(pos,ref,delta,dr):
+        G=point_metric(r);dry-=m0*G;A+=dm*G;D+=dotm*G
+    if min(np.linalg.eigvalsh(dry))<=0 or min(np.linalg.eigvalsh(A))<=0:raise ValueError('Material allocation incompatible with positive wet/dry metric')
+    first+=delta@pos;cm=first/total;S=A[:3,3:];dS=D[:3,3:]
+    reduced=A[3:,3:]-S.T@S/total;d_reduced=D[3:,3:]-(dS.T@S+S.T@dS)/total
+    return {'mass_total_kg':total,'mass_matrix_si':A.tolist(),'mass_matrix_rate_si':D.tolist(),'center_of_mass_m':cm.tolist(),'center_of_mass_rate_body_m_s':(dfirst/total).tolist(),'inertia_about_mount_kg_m2':A[3:6,3:6].tolist(),'inertia_rate_about_mount_kg_m2_s':D[3:6,3:6].tolist(),'frozen_reduced_metric_si':reduced.tolist(),'frozen_reduced_metric_rate_si':d_reduced.tolist(),'minimum_eigenvalue':float(np.linalg.eigvalsh(A)[0]),'scope':'Frozen mounting geometry and declared point inventory redistribution; not a moving COM velocity constraint, pipe momentum closure or integrated variable-mass dynamics.'}
+
+def material_frozen_momentum(metric,positions,masses,relative_velocities,joint_rates,wheel_momentum,target_momentum):
+    """Reconstruct six mounting-frame speeds at one frozen configuration.
+    Material relative velocities are DECLARED, not inferred from scalar flow.
+    The target is total linear/angular momentum about the same mounting point,
+    in the same instantaneous inertial axes, including wheel momentum.
+    No differential or energy closure and no change of a saved state.
+    """
+    import numpy as np
+    A=np.asarray(metric['mass_matrix_si'],float);r=np.asarray(positions,float);mass=np.asarray(masses,float);u=np.asarray(relative_velocities,float);v=np.asarray(joint_rates,float);h=np.asarray(wheel_momentum,float);target=np.asarray(target_momentum,float)
+    if r.ndim!=2 or r.shape[1]!=3 or u.shape!=r.shape or mass.shape!=(len(r),) or v.shape!=(7,) or h.shape!=(3,) or target.shape!=(6,) or A.shape!=(13,13) or not len(mass) or min(mass)<0 or not all(np.isfinite(a).all() for a in (A,r,mass,u,v,h,target)):raise ValueError('Invalid momentum reconstruction premises')
+    if not np.allclose(A,A.T,atol=1e-10,rtol=0) or np.linalg.eigvalsh(A)[0]<=0:raise ValueError('Nonpositive material metric')
+    p=mass[:,None]*u;relative=np.r_[p.sum(axis=0),np.cross(r,p).sum(axis=0)];wheel=np.r_[np.zeros(3),h]
+    base=np.linalg.solve(A[:6,:6],target-A[:6,6:]@v-relative-wheel)
+    total=A[:6,:]@np.r_[base,v]+relative+wheel
+    return {'base_velocity_m_s':base[:3].tolist(),'base_angular_velocity_rad_s':base[3:].tolist(),'relative_material_momentum':relative.tolist(),'momentum_residual':(total-target).tolist(),'scope':'Instantaneous reconstruction with declared internal flow and target momentum. No assumption that the moving material is at rest in the body frame; no constitutive flow or work closure.'}
+
+def material_moving_prepare(state,attached,parcels,*,mobile_arm=False):
+    """Use the existing wet arm metric with locked or passive mobile seven joints.
+    Each positive parcel is ALREADY in the wet reference at origin_m (s=0).
+    Uniform line support and optional two compliant chambers, no tank depletion, orbit or operational valve. Bounds refer to guide centre, not contact with endpoints.
+    A finite number of parcels is allowed, without a mathematical count cap.
+    """
+    import numpy as np
+    if not isinstance(parcels,list) or not parcels:raise ValueError('Declare moving parcels')
+    if type(mobile_arm) is not bool or len(state)<58 or not np.isfinite(state[:58]).all() or (not mobile_arm and any(abs(x)>1e-14 for x in state[51:58])) or any(abs(x)>1e-14 for x in state[17:20]):raise ValueError('Moving material fixture requires declared arm mode and zero wheel momentum')
+    def skew(r):
+        x,y,z=r;return np.array([[0,-z,y],[z,0,-x],[-y,x,0]])
+    wet=arm_spatial_state(state,{'attached':attached},{},impulse_metric=True)
+    dry=wet['mass'].copy();refs=[];axes=[];masses=[];bounds=[];drive=[];damping=[];half=[];hydraulic=[];quadrature=[]
+    for p in parcels:
+        r=np.asarray(p['origin_m'],float);e=np.asarray(p['axis'],float);b=np.asarray(p['bounds_m'],float)
+        mass=float(p['mass_kg']);a=float(p['drive_n']);d=float(p['damping_ns_m'])
+        if r.shape!=(3,) or e.shape!=(3,) or b.shape!=(2,) or not np.isfinite(np.r_[r,e,b,mass,a,d]).all() or abs(np.linalg.norm(e)-1)>1e-12 or not b[0]<=0<=b[1] or b[0]>=b[1] or mass<=0 or d<0:raise ValueError('Invalid parcel or guide')
+        ell=float(p.get('half_length_m',0.))
+        if not m.isfinite(ell) or ell<0:raise ValueError('Invalid distributed line half-length')
+        # One generalized displacement per guide; the two Gauss points share it.
+        # Exactly integrates degree <= 3 in the line coordinate, not a particle approximation.
+        nodes=[(r,mass)] if ell==0 else [(r-e*ell/m.sqrt(3),mass/2),(r+e*ell/m.sqrt(3),mass/2)]
+        for rp,mp in nodes:
+            J=np.c_[np.eye(3),-skew(rp),np.zeros((3,7))];dry-=mp*(J.T@J)
+        hp=p.get('hydraulic')
+        if hp is not None:
+            if not isinstance(hp,dict) or set(hp)!={'area_m2','pressure_a_pa','pressure_b_pa','compliance_a_m3_pa','compliance_b_m3_pa'}:raise ValueError('Declare both chamber pressures, compliances and piston area')
+            hp={k:float(v) for k,v in hp.items()}
+            if not all(m.isfinite(v) and v>0 for v in hp.values()):raise ValueError('Nonpositive hydraulic parameter')
+        refs.append(r);axes.append(e);masses.append(mass);bounds.append(b);drive.append(a);damping.append(d);half.append(ell);hydraulic.append(hp);quadrature.append(nodes)
+    if sum(masses)>=wet['mass_total'] or np.linalg.eigvalsh(dry)[0]<=0:raise ValueError('Incompatible dry metric')
+    # Central inertia of the locked carrier must be physically realizable.
+    md=float(dry[0,0]);first=np.array([dry[1,5],dry[2,3],dry[0,4]])
+    if not np.allclose(dry[:3,3:6],-skew(first),rtol=0,atol=1e-8):raise ValueError('Invalid spatial first moment')
+    cm=first/md;Ic=dry[3:6,3:6]-md*((cm@cm)*np.eye(3)-np.outer(cm,cm));ev=np.linalg.eigvalsh(Ic)
+    if ev[0]<=0 or ev[2]>ev[0]+ev[1]+1e-8:raise ValueError('Dry carrier central inertia not realizable')
+    return {'dry_metric':dry,'origins':np.array(refs),'axes':np.array(axes),'masses':np.array(masses),'bounds':np.array(bounds),'drive':np.array(drive),'damping':np.array(damping),'dry_mass':md,'dry_first':first,'wet_mass':wet['mass_total'],'mobile_arm':mobile_arm,'reference_state':list(state),'attached':__import__('copy').deepcopy(attached),'reference_metric_subtract':wet['mass']-dry,'half_lengths':np.array(half),'hydraulic':hydraulic,'quadrature':quadrature}
+
+def material_moving_rates(y,model):
+    """Closed moving point or uniform line parcels, arbitrary finite straight guide family.
+    State [mount inertial position 3, body->inertial quaternion 4, mounting
+    velocity in body axes 3, spin 3, guide displacements N, rates N, optional
+    arm angles 7 and rates 7, heat, supplied actuator work]. No wheel momentum
+    or external wrench. Passive arm uses existing damping. Optional linear compliant impermeable piston pressure work. No endpoint
+    impact, servo, material flow closure or operational session mutation.
+    """
+    import numpy as np
+    n=len(model['masses']);x=np.asarray(y,float);mobile=model['mobile_arm']
+    if x.shape!=(15+2*n+14*mobile,) or not np.isfinite(x).all() or np.linalg.norm(x[3:7])<.5:raise ValueError('Invalid moving material state')
+    r=x[:3];q=x[3:7];v=x[7:10];w=x[10:13];s=x[13:13+n];u=x[13+n:13+2*n]
+    if np.any(s<model['bounds'][:,0]) or np.any(s>model['bounds'][:,1]):raise ValueError('Guide endpoint contact not qualified')
+    def skew(a):
+        i,j,k=a;return np.array([[0,-k,j],[k,0,-i],[-j,i,0]])
+    # Full wet reference metric and existing R48 bias, then remove the declared
+    # reference parcels and add their current inertial velocities/accelerations.
+    dry=model['dry_metric'];dry_rate=np.zeros_like(dry);first=model['dry_first'];jv=np.zeros(7)
+    if mobile:
+        qa=x[13+2*n:20+2*n];jv=x[20+2*n:27+2*n]
+        if max(abs(qa))>m.radians(ARM_LIMIT_DEG):raise ValueError('Joint limit impact not qualified')
+        st=model['reference_state'][:];st[14:17]=w.tolist();st[44:51]=qa.tolist();st[51:58]=jv.tolist()
+        wet=arm_spatial_state(st,{'attached':model['attached']},{},impulse_metric=True,material_kinematics=True)
+        dry=wet['mass']-model['reference_metric_subtract'];dry_rate=wet['metric_rate'];first=wet['mass_total']*wet['center_of_mass_m']-model['masses']@model['origins']
+        if np.linalg.eigvalsh(dry)[0]<=0:raise ValueError('Nonpositive dry metric during motion')
+        a0=np.cross(w,v);dry_bias_full=np.r_[wet['relative_linear_acceleration_sum']+wet['mass_total']*a0,wet['relative_bias']+wet['linear_jacobian_sum'].T@a0]
+        for nodes in model['quadrature']:
+            for p,mass in nodes:
+                J=np.c_[np.eye(3),-skew(p),np.zeros((3,7))];dry_bias_full-=mass*J.T@(a0+np.cross(w,np.cross(w,p)))
+        nb=13;zbase=np.r_[v,w,jv];D=dry;dry_bias=dry_bias_full
+    else:
+        nb=6;zbase=np.r_[v,w];D=dry[:6,:6];p0=D@zbase;dry_bias=np.r_[np.cross(w,p0[:3]),np.cross(w,p0[3:])+np.cross(v,p0[:3])]
+    z=np.r_[zbase,u];ids=np.r_[np.arange(nb),np.arange(13,13+n)];p0=D@zbase
+    A=np.zeros((13+n,13+n));A[:13,:13]=dry;Ad=np.zeros_like(A);Ad[:13,:13]=dry_rate
+    bias=np.r_[dry_bias,np.zeros(n)];points=model['origins']+s[:,None]*model['axes'];jacs=[];mom=np.r_[p0,np.zeros(n)];energy=.5*zbase@D@zbase
+    hydraulic_force=np.zeros(n);pressure_energy=0.;pressure_power=0.;pressure_rows=[]
+    for i,hp in enumerate(model['hydraulic']):
+        if hp is None:pressure_rows.append(None);continue
+        area=hp['area_m2'];ca=hp['compliance_a_m3_pa'];cb=hp['compliance_b_m3_pa'];pa=hp['pressure_a_pa']-area*s[i]/ca;pb=hp['pressure_b_pa']+area*s[i]/cb
+        if min(pa,pb)<=0:raise ValueError('Chamber pressure outside positive compliance domain')
+        hydraulic_force[i]=area*(pa-pb);energy_i=.5*(ca*pa*pa+cb*pb*pb);power_i=-hydraulic_force[i]*u[i]
+        pressure_energy+=energy_i;pressure_power+=power_i
+        pressure_rows.append({'pressure_a_pa':float(pa),'pressure_b_pa':float(pb),'volume_displacement_m3':float(area*s[i]),'displacement_rate_m3_s':float(area*u[i]),'pressure_force_n':float(hydraulic_force[i]),'stored_energy_j':float(energy_i),'stored_energy_rate_w':float(power_i),'dissipation_w':float(model['damping'][i]*u[i]**2),'scope':'Impermeable piston, linear elastic compliance, not a material valve'})
+    drive=model['drive']+hydraulic_force-model['damping']*u;joint_force=-ARM_DAMPING*jv if mobile else np.empty(0)
+    # Exactly integrate affine velocity and quadratic moments of each uniform line.
+    # Each quadrature node belongs to the SAME guide coordinate and speed.
+    for i,(p,e,mass) in enumerate(zip(points,model['axes'],model['masses'])):
+        for rp,mp in model['quadrature'][i]:
+            p=rp+s[i]*e
+            J=np.zeros((3,13+n));J[:,:3]=np.eye(3);J[:,3:6]=-skew(p);J[:,13+i]=e
+            Jd=np.zeros_like(J);Jd[:,3:6]=-skew(e*u[i]);A+=mp*J.T@J;Ad+=mp*(Jd.T@J+J.T@Jd)
+            j=J[:,ids];vp=j@z;ab=np.cross(w,v)+np.cross(w,np.cross(w,p))+2*np.cross(w,e*u[i]);bias+=mp*j.T@ab
+            mom+=mp*j.T@vp;energy+=.5*mp*(vp@vp);jacs.append((i,p,mp,j,ab))
+    B=A[np.ix_(ids,ids)];rhs=np.r_[np.zeros(6),joint_force,drive];acc=np.linalg.solve(B,rhs-bias)
+    force=np.zeros((n,3));torque=np.zeros((n,3))
+    for i,p,mp,j,ab in jacs:
+        f=mp*(j@acc+ab);force[i]+=f;torque[i]+=np.cross(p,f)
+    reaction=-np.r_[force.sum(axis=0),torque.sum(axis=0)]
+    carrier_res=D@acc[:nb]+dry_bias-np.r_[reaction,joint_force]
+    heat=float(np.dot(model['damping'],u*u)+(ARM_DAMPING*(jv@jv) if mobile else 0.));work=float(model['drive']@u)
+    qdot=np.asarray(attitude_quaternion_product(q.tolist(),[0.]+w.tolist()))*.5
+    rot=np.column_stack([attitude_quaternion_rotate(q,np.eye(3)[i].tolist()) for i in range(3)])
+    pi=rot@mom[:3];li=rot@mom[3:6]+np.cross(r,pi);body_cm=(first+model['masses']@points)/model['wet_mass'];cm=r+rot@body_cm
+    # Independent differential metric ledger includes BOTH geometry changes.
+    kd=float(z@B@acc+.5*z@Ad[np.ix_(ids,ids)]@z)
+    dy=np.r_[rot@v,qdot,acc[:6],u,acc[nb:],jv if mobile else np.empty(0),acc[6:13] if mobile else np.empty(0),heat,work]
+    return dy.tolist(),{'mass_matrix_si':A.tolist(),'mass_matrix_rate_si':Ad.tolist(),'kinetic_j':float(energy),'heat_j':float(x[-2]),'work_j':float(x[-1]),'power_residual_w':kd+heat+pressure_power-work,'pressure_energy_j':float(pressure_energy),'pressure_energy_rate_w':float(pressure_power),'hydraulic_chambers':pressure_rows,'guide_torque_body_nm':torque.tolist(),'line_half_lengths_m':model['half_lengths'].tolist(),'total_momentum_body_at_mount':mom[:6].tolist(),'relative_material_momentum_body':(model['masses']@(model['axes']*u[:,None])).tolist(),'relative_material_angular_momentum_body':np.cross(points,model['masses'][:,None]*model['axes']*u[:,None]).sum(axis=0).tolist(),'linear_momentum_inertial':pi.tolist(),'angular_momentum_origin_inertial':li.tolist(),'center_of_mass_inertial_m':cm.tolist(),'center_of_mass_body_m':body_cm.tolist(),'material_center_of_mass_rate_body_m_s':(model['masses']@(model['axes']*u[:,None])/model['wet_mass']).tolist(),'parcel_force_body_n':force.tolist(),'carrier_reaction_body':reaction.tolist(),'carrier_balance_residual':carrier_res.tolist(),'guide_drive_residual_n':(np.sum(force*model['axes'],axis=1)-drive).tolist(),'min_eigenvalue':float(np.linalg.eigvalsh(B)[0]),'scope':'Closed point or uniformly distributed rigid translating line, optional linear compliant piston, locked or passive 7R, zero wheels, no external wrench, no inter-volume mass flow or operational trajectory admission.'}
+
+def material_pressure_preview(req):
+    """Existing RK4 and moving material operator; no saved or REAL state mutation.
+    Explicit teaching parameters: uniform line constrained to translation, two
+    linear compliant chambers separated by an impermeable piston. No mass flow.
+    """
+    import numpy as np
+    allowed={'mode','op','mass_kg','half_length_m','area_m2','pressure_a_pa','pressure_b_pa','compliance_a_m3_pa','compliance_b_m3_pa','damping_ns_m','duration_s','mobile_arm'}
+    if set(req)-allowed or req.get('mode')!='study' or type(req.get('mobile_arm',False)) is not bool:raise ValueError('Only explicit teaching material controls')
+    limits={'mass_kg':(0.1,100.),'half_length_m':(0.,2.),'area_m2':(1e-5,.01),'pressure_a_pa':(10000.,250000.),'pressure_b_pa':(10000.,250000.),'compliance_a_m3_pa':(1e-9,1e-4),'compliance_b_m3_pa':(1e-9,1e-4),'damping_ns_m':(0.,100.),'duration_s':(.02,4.)}
+    if not set(limits)<=set(req) or any(type(req[k]) not in (int,float) for k in limits):raise ValueError('Declare every numerical teaching parameter')
+    v={k:float(req[k]) for k in limits}
+    if any(not m.isfinite(v[k]) or not a<=v[k]<=b for k,(a,b) in limits.items()):raise ValueError('Outside bounded teaching experiment')
+    y=[0.]*64;y[44:51]=np.radians(ARM_INITIAL).tolist();mobile=req.get('mobile_arm',False)
+    ship_mass,I=R73_SHIPS['soyuz'];attached=[{'frame':'base','ship':'soyuz','mass':ship_mass,'center_base_m':[-8.,0.,0.],'inertia_base':np.diag(I).tolist()}]
+    p={'mass_kg':v['mass_kg'],'origin_m':[-3.,0.,0.],'axis':[1.,0.,0.],'bounds_m':[-2.,2.],'drive_n':0.,'damping_ns_m':v['damping_ns_m'],'half_length_m':v['half_length_m'],'hydraulic':{k:v[k] for k in ('area_m2','pressure_a_pa','pressure_b_pa','compliance_a_m3_pa','compliance_b_m3_pa')}}
+    model=material_moving_prepare(y,attached,[p],mobile_arm=mobile);x=[0.]*(17+14*mobile);x[3]=1.
+    if mobile:x[15:22]=y[44:51]
+    # Resource bound applies only to the UI tranche. Reject stiffness outside the explicit RK4 teaching envelope.
+    steps=m.ceil(v['duration_s']/.02);dt=v['duration_s']/steps;mu=v['mass_kg']*model['dry_mass']/model['wet_mass'];ks=v['area_m2']**2*(1/v['compliance_a_m3_pa']+1/v['compliance_b_m3_pa'])
+    if dt*m.sqrt(ks/mu)>.1 or dt*v['damping_ns_m']/mu>.1:raise ValueError('Stiffness requires smaller qualified step; trial rejected')
+    rhs=lambda z,t:material_moving_rates(z,model)[0]
+    _,a=material_moving_rates(x,model);E0=a['kinetic_j']+a['pressure_energy_j'];rows=[];max_error=0.;max_p=0.;max_l=0.
+    for i in range(steps+1):
+        _,o=material_moving_rates(x,model);e=o['kinetic_j']+o['heat_j']+o['pressure_energy_j']-o['work_j']-E0
+        max_error=max(max_error,abs(e));max_p=max(max_p,max(abs(np.array(o['linear_momentum_inertial'])-a['linear_momentum_inertial'])));max_l=max(max_l,max(abs(np.array(o['angular_momentum_origin_inertial'])-a['angular_momentum_origin_inertial'])))
+        rows.append({'t_s':i*dt,'displacement_m':x[13],'velocity_m_s':x[14],'kinetic_j':o['kinetic_j'],'heat_j':o['heat_j'],'pressure_energy_j':o['pressure_energy_j'],'energy_residual_j':e,'reaction_n':o['carrier_reaction_body'][:3],'reaction_nm':o['carrier_reaction_body'][3:],'center_of_mass_body_m':o['center_of_mass_body_m'],**o['hydraulic_chambers'][0]})
+        if i<steps:x=rk4_step(rhs,x,i*dt,dt)
+    return {'scope':'SIM research trial only; same core and RK4, no operational state change, no mass transfer or real valve command.','status':'OBSERVED_NUMERICAL_TRIAL','parameters':v,'mobile_arm':mobile,'step_s':dt,'samples':rows,'max_energy_residual_j':max_error,'max_linear_momentum_residual':max_p,'max_angular_momentum_residual':max_l,'mass_kg':model['wet_mass'],'final_state':x}
+
+def hydraulic_edge_rate(pressure_difference, head, loss, inertance):
+    """SI branch momentum balance; caller supplies constitutive laws."""
+    return (pressure_difference+head-loss)/inertance
+
+
+def hydraulic_mobile_prepare(model,geometry,*,reference_state=None,reference_attached=None):
+    """Explicit closed pipe graph mounted on existing wet 13-speed apparatus.
+    Fixed pipe inventory, point reservoir masses, uniform straight segment plug
+    flow; L=rho*length/area. The wet reference already includes all fluid.
+    No operational admission, external wrench or active arm/wheels."""
+    import numpy as np
+    if not isinstance(geometry,dict) or set(geometry)!={'nodes_m','edge_bends_m','mobile_arm'} or type(geometry['mobile_arm']) is not bool:raise ValueError('Declare pipe geometry and passive-arm mode')
+    def point(p):
+        if not isinstance(p,list) or len(p)!=3 or any(type(v) not in (int,float) or not m.isfinite(v) or abs(v)>20 for v in p):raise ValueError('Invalid pipe point (body metres)')
+        return np.array(p,float)
+    n=len(model['nodes']);edges=model['edges'];rho=model['rho'];nodes=geometry['nodes_m'];bends=geometry['edge_bends_m']
+    if not isinstance(nodes,list) or len(nodes)!=n or not isinstance(bends,dict) or set(bends)!={e['id'] for e in edges}:raise ValueError('Declare every active node and edge path')
+    nodes=np.array([point(p) for p in nodes]);parcels=[];pipes=[];cross=[];delta=[];inc=np.zeros((n,len(edges)))
+    def parcel(p,mass,axis=(1.,0.,0.),half=0.):return {'origin_m':p.tolist(),'mass_kg':float(mass),'axis':list(axis),'half_length_m':float(half),'bounds_m':[-1.,1.],'drive_n':0.,'damping_ns_m':0.}
+    for r,a in zip(nodes,model['nodes']):parcels.append(parcel(r,rho*a['v0']))
+    for k,e in enumerate(edges):
+        i,j=e['i'],e['j'];bp=bends[e['id']]
+        if not isinstance(bp,list):raise ValueError('Invalid pipe bends')
+        path=np.array([nodes[i],*[point(p) for p in bp],nodes[j]]);ds=np.diff(path,axis=0);length=np.linalg.norm(ds,axis=1);ell=float(sum(length))
+        if min(length)<=1e-8:raise ValueError('Degenerate pipe segment')
+        area=rho*ell/e['inertance'];segments=[]
+        for a,b,l,d in zip(path[:-1],path[1:],length,ds):
+            mass=rho*area*l;center=(a+b)/2;axis=d/l;parcels.append(parcel(center,mass,axis,l/2));segments.append({'center_m':center.tolist(),'axis':axis.tolist(),'length_m':float(l),'mass_kg':float(mass)})
+        pipes.append({'id':e['id'],'path_m':path.tolist(),'area_m2':area,'length_m':ell,'mass_kg':rho*area*ell,'segments':segments});delta.append(rho*(nodes[j]-nodes[i]));cross.append(rho*np.cross(path[:-1],path[1:]).sum(axis=0));inc[i,k]=-1;inc[j,k]=1
+    st=[0.]*64;st[44:51]=np.radians(ARM_INITIAL).tolist();mass,I=R73_SHIPS['soyuz'];attached=[{'frame':'base','ship':'soyuz','mass':mass,'center_base_m':[-8.,0.,0.],'inertia_base':np.diag(I).tolist()}]
+    if reference_state is not None:
+        st=list(reference_state);st[17:20]=[0.]*3;attached=list(reference_attached or [])
+    ref=material_moving_prepare(st,attached,parcels,mobile_arm=geometry['mobile_arm'])
+    return {'geometry':geometry,'nodes_m':nodes.tolist(),'pipes':pipes,'incidence':inc.tolist(),'linear_flux_jacobian':np.array(delta).T.tolist(),'angular_flux_jacobian':np.array(cross).T.tolist(),'reference_state':st,'attached':attached,'dry_metric':ref['dry_metric'].tolist(),'reference_metric_subtract':ref['reference_metric_subtract'].tolist(),'dry_first':ref['dry_first'].tolist(),'dry_mass':ref['dry_mass'],'wet_mass':ref['wet_mass'],'reference_quadrature':[[[p.tolist(),float(mass)] for p,mass in row] for row in ref['quadrature']],'mobile_arm':geometry['mobile_arm']}
+
+
+def hydraulic_mobile_rates(y,model,*,stage=None):
+    """One coupled Lagrangian graph operator, not prescribed carrier motion.
+    Reservoir transfer coordinates have velocities Q; body twist equations
+    use body momentum transport. Same hydraulic constitutive RHS as fixture.
+    Lumped storage and plug flow, no moving pipe geometry or local wall stress."""
+    import numpy as np
+    c=model['carrier'];n=len(model['nodes']);ne=len(model['edges']);nh=2*n+ne+1;mobile=c['mobile_arm'];nb=13 if mobile else 6;x=np.asarray(y,float)
+    if x.shape!=(nh+14+14*mobile,) or not np.isfinite(x).all() or np.linalg.norm(x[nh+3:nh+7])<.5:raise ValueError('Invalid mobile hydraulic state')
+    if stage is None:hd,o=hydraulic_network_rates(x[:nh].tolist(),{k:v for k,v in model.items() if k!='carrier'})
+    else:
+        if not mobile:raise ValueError('Operational carrier requires mobile 7R')
+        hd=list(stage['hydraulic_rates']);o=stage['hydraulic_observations']
+    r=x[nh:nh+3];quat=x[nh+3:nh+7];v=x[nh+7:nh+10];w=x[nh+10:nh+13];Q=x[2*n:2*n+ne];rho=model['rho'];nodes=np.array(c['nodes_m']);B=np.array(c['incidence']);G=np.array(c['linear_flux_jacobian']);K=np.array(c['angular_flux_jacobian']);L=np.array([e['inertance'] for e in model['edges']]);D=np.array(c['dry_metric']);Dd=np.zeros_like(D);first=np.array(c['dry_first']);jv=np.zeros(7)
+    def skew(a):
+        i,j,k=a;return np.array([[0,-k,j],[k,0,-i],[-j,i,0]])
+    def jac(p):return np.c_[np.eye(3),-skew(p),np.zeros((3,7))]
+    if mobile:
+        qa=x[nh+13:nh+20];jv=x[nh+20:nh+27]
+        if max(abs(qa))>m.radians(ARM_LIMIT_DEG):raise ValueError('Joint limit impact not qualified')
+        st=c['reference_state'][:];st[14:17]=w.tolist();st[44:51]=qa.tolist();st[51:58]=jv.tolist();st[17:20]=stage['wheel_momentum'] if stage is not None else [0.]*3;wet=arm_spatial_state(st,{'attached':c['attached']},{},impulse_metric=True,material_kinematics=True)
+        if stage is not None:
+            # Zero internal linear momentum in the total COM frame. Only
+            # the mass variations and relative flow differ from wet reference.
+            dm=rho*(x[:n]-np.array([a['v0'] for a in model['nodes']]))
+            if abs(sum(dm))>1e-8:raise ValueError('Closed ring inventory mismatch')
+            v=-(wet['linear_jacobian_sum']@np.r_[w,jv]+np.cross(w,dm@nodes)+G@Q)/wet['mass_total']
+        D=wet['mass']-np.array(c['reference_metric_subtract']);Dd=wet['metric_rate'];first=wet['mass_total']*wet['center_of_mass_m']-sum((mass*np.array(p) for row in c['reference_quadrature'] for p,mass in row),np.zeros(3));a0=np.cross(w,v)
+        db=np.r_[wet['relative_linear_acceleration_sum']+wet['mass_total']*a0,wet['relative_bias']+wet['linear_jacobian_sum'].T@a0]
+        for row in c['reference_quadrature']:
+            for p,mass in row:p=np.array(p);db-=mass*jac(p).T@(a0+np.cross(w,np.cross(w,p)))
+        zb=np.r_[v,w,jv]
+    else:
+        D=D[:6,:6];Dd=Dd[:6,:6];zb=np.r_[v,w];mom=D@zb;db=np.r_[np.cross(w,mom[:3]),np.cross(w,mom[3:6])+np.cross(v,mom[:3])]
+    if np.linalg.eigvalsh(D)[0]<=0:raise ValueError('Nonpositive dry carrier metric')
+    z=np.r_[zb,Q];F=np.zeros((nb+ne,nb+ne));Fd=np.zeros_like(F);gradient=np.zeros(ne);sfluid=np.zeros(3);mf=rho*x[:n]
+    for i,(p,mass) in enumerate(zip(nodes,mf)):
+        j=jac(p)[:,:nb];g=j.T@j;F[:nb,:nb]+=mass*g;Fd[:nb,:nb]+=rho*hd[i]*g;gradient+=.5*rho*float(zb@g@zb)*B[i];sfluid+=mass*p
+    # Fixed pipe mass integrated over its actual line segments. Cross terms
+    # are rho * integral (dr, r cross dr), including every declared bend.
+    for pipe in c['pipes']:
+        for seg in pipe['segments']:
+            p=np.array(seg['center_m']);e=np.array(seg['axis']);mass=seg['mass_kg'];half=seg['length_m']/2;sfluid+=mass*p
+            for u in (-1,1):
+                j=jac(p+u*half/m.sqrt(3)*e)[:,:nb];F[:nb,:nb]+=.5*mass*j.T@j
+    F[:3,nb:]=G;F[3:6,nb:]=K;F[nb:,:nb]=F[:nb,nb:].T;F[nb:,nb:]=np.diag(L)
+    A=F.copy();A[:nb,:nb]+=D;Ad=Fd.copy();Ad[:nb,:nb]+=Dd
+    if np.linalg.eigvalsh(A)[0]<=0:raise ValueError('Nonpositive coupled hydraulic metric')
+    fluid_mom=F@z;bias=Fd@z;bias[:3]+=np.cross(w,fluid_mom[:3]);bias[3:6]+=np.cross(w,fluid_mom[3:6])+np.cross(v,fluid_mom[:3]);bias[nb:]-=gradient
+    bias[:nb]+=db;force=np.r_[np.zeros(6),-ARM_DAMPING*jv if mobile else np.empty(0),L*np.array(hd[2*n:2*n+ne])]
+    if stage is not None:force[:nb]=np.asarray(stage['carrier_force'],float)
+    acc=np.linalg.solve(A,force-bias)
+    hd[2*n:2*n+ne]=acc[nb:].tolist();rot=np.column_stack([attitude_quaternion_rotate(quat,np.eye(3)[i].tolist()) for i in range(3)]);qd=.5*np.array(attitude_quaternion_product(quat.tolist(),[0.]+w.tolist()));mom=A@z;pi=rot@mom[:3];ang=rot@(mom[3:6]+(np.array(stage['wheel_momentum']) if stage is not None else 0))+np.cross(r,pi);cm=r+rot@(first+sfluid)/c['wet_mass'];reaction=D@acc[:nb]+db
+    if stage is not None:reaction-=force[:nb]
+    armheat=float(ARM_DAMPING*(jv@jv)) if mobile else 0.;kin=.5*float(z@A@z);kd=float(z@A@acc+.5*z@Ad@z);pd=sum(a['pressure_pa']*d for a,d in zip(o['nodes'],hd[:n]));td=sum(hd[n:2*n]);power=kd+pd+td+armheat-hd[-1]
+    fluid_rate=F@acc+Fd@z;fluid_wrench=np.r_[fluid_rate[:3]+np.cross(w,fluid_mom[:3]),fluid_rate[3:6]+np.cross(w,fluid_mom[3:6])+np.cross(v,fluid_mom[:3])]
+    qextra=np.r_[rot@v,qd,acc[:6],jv if mobile else np.empty(0),acc[6:13] if mobile else np.empty(0),armheat]
+    o.update({'mechanical_energy_j':kin,'power_residual_w':power,'carrier':{'mount_position_m':r.tolist(),'quaternion':quat.tolist(),'mount_velocity_body_m_s':v.tolist(),'spin_body_rad_s':w.tolist(),'joint_rates_rad_s':jv.tolist(),'total_mass_kg':c['dry_mass']+float(sum(mf))+sum(p['mass_kg'] for p in c['pipes']),'fluid_mass_kg':float(sum(mf))+sum(p['mass_kg'] for p in c['pipes']),'center_of_mass_inertial_m':cm.tolist(),'center_of_mass_body_m':((first+sfluid)/c['wet_mass']).tolist(),'linear_momentum_inertial':pi.tolist(),'angular_momentum_origin_inertial':ang.tolist(),'relative_flow_momentum_body':(G@Q).tolist(),'relative_flow_angular_momentum_body':(K@Q).tolist(),'fluid_first_moment_rate_body':(rho*nodes.T@np.array(hd[:n])).tolist(),'first_moment_flux_residual':(rho*nodes.T@np.array(hd[:n])-G@Q).tolist(),'reaction_force_body_n':reaction[:3].tolist(),'reaction_torque_body_nm':reaction[3:6].tolist(),'reaction_balance_residual':(reaction[:6]+fluid_wrench).tolist(),'mount_acceleration_body_m_s2':(acc[:3]+np.cross(w,v)).tolist(),'angular_acceleration_rad_s2':acc[3:6].tolist(),'spatial_metric_min_eigenvalue':float(np.linalg.eigvalsh(A)[0]),'inertia_about_mount_kg_m2':A[3:6,3:6].tolist(),'inertia_rate_kg_m2_s':Ad[3:6,3:6].tolist(),'arm_heat_j':float(x[-1]),'kinetic_energy_j':kin,'scope':'Total closed fluid-to-dry carrier wrench; no local wall-load distribution. Ideal rigid geometry, point storage, uniform plug velocity, passive 7R or locked, no external force/wheel/servo.'}})
+    for i,e in enumerate(o['edges']):e['relative_momentum_rate_body_n']=(G[:,i]*acc[nb+i]).tolist();e['relative_angular_momentum_rate_nm']=(K[:,i]*acc[nb+i]).tolist()
+    if stage is not None:
+        o['carrier'].update({'generalized_acceleration':acc.tolist(),'generalized_velocity':z.tolist(),'kinetic_rate_w':kd,'body_momentum_with_wheels_nms':(mom[3:6]+np.array(stage['wheel_momentum'])).tolist(),'metric_reduced_si':(A[3:,3:]-A[3:,:3]@np.linalg.solve(A[:3,:3],A[:3,3:])).tolist(),'scope':'Closed rigid teaching ring in total COM frame, active station wheel torque and joint servo, imposed external torque about COM; balanced ideal pump rotor pairs; no contact or topology transition.'})
+    return hd+qextra.tolist(),o
+
+
+def hydraulic_network_rates(y, model):
+    """Finite directed hydraulic graph in a fixed fixture. SI.
+    Reservoir V,U; edge volume flow Q; cumulative signed pump work.
+    Same conservative material-face incidence as gas. Pipe fluid inventory
+    is fixed, pipe thermal residence omitted; pressure work is in the
+    compliance and inertance ledger, NOT counted again as sensible heat.
+    """
+    if 'carrier' in model:return hydraulic_mobile_rates(y,model)
+    rho,cp=model['rho'],model['cp'];nodes,edges=model['nodes'],model['edges'];n=len(nodes);ne=len(edges)
+    if len(y)!=2*n+ne+1 or not all(m.isfinite(v) for v in y):raise ValueError('Invalid hydraulic state')
+    volumes=y[:n];heat=y[n:2*n];flow=y[2*n:2*n+ne]
+    if min(volumes)<=0 or min(heat)<=0:raise ValueError('Hydraulic inventory depleted: reject trial, no clipping')
+    pressure=[a['p0']+(v-a['v0'])/a['compliance'] for a,v in zip(nodes,volumes)]
+    temperature=[u/(rho*cp*v) for u,v in zip(heat,volumes)]
+    if min(pressure)<=0 or min(temperature)<=0:raise ValueError('Outside liquid pressure / thermal domain')
+    rates=[[0.,0.] for _ in nodes];dq=[];rows=[];power=0.;diss=0.
+    for e,q in zip(edges,flow):
+        i,j=e['i'],e['j'];source=i if q>=0 else j;dest=j if q>=0 else i
+        # A finite opening is a resistive element, not an instantaneous reset.
+        loss=e['resistance']/(e['opening']**2)*q;pd=loss*q;head=e['head'];pw=head*q
+        flux=material_face_flux([rho*q/.01801528],[.01801528],rho*q*cp*temperature[source])
+        material_face_incidence(rates,i,j,[flux['mass_rate_kg_s']/rho,flux['enthalpy_w']]);rates[dest][1]+=pd
+        dq.append(hydraulic_edge_rate(pressure[i]-pressure[j],head,loss,e['inertance']));power+=pw;diss+=pd
+        rows.append({'id':e['id'],'from':i,'to':j,'flow_l_s':q*1000,'mass_rate_kg_s':flux['mass_rate_kg_s'],'sensible_enthalpy_w':flux['enthalpy_w'],'head_pa':head,'loss_pa':loss,'pump_work_w':pw,'friction_heat_w':pd,'opening':e['opening'],'momentum_rate_n':None})
+    ep=sum(.5*a['compliance']*p*p for a,p in zip(nodes,pressure));ek=sum(.5*e['inertance']*q*q for e,q in zip(edges,flow))
+    dE=sum(p*r[0] for p,r in zip(pressure,rates))+sum(e['inertance']*q*d for e,q,d in zip(edges,flow,dq))+sum(r[1] for r in rates)
+    return [r[0] for r in rates]+[r[1] for r in rates]+dq+[power],{'nodes':[{'id':a['id'],'volume_l':v*1000,'mass_kg':rho*v,'pressure_pa':p,'temperature_k':t,'sensible_energy_j':u,'mass_rate_kg_s':rho*r[0]} for a,v,p,t,u,r in zip(nodes,volumes,pressure,temperature,heat,rates)],'edges':rows,'mass_kg':rho*sum(volumes),'pressure_energy_j':ep,'flow_energy_j':ek,'sensible_energy_j':sum(heat),'pump_work_j':y[-1],'pump_power_w':power,'friction_heat_w':diss,'mass_rate_residual_kg_s':rho*sum(r[0] for r in rates),'power_residual_w':dE-power}
+
+def hydraulic_network_preview(req):
+    """Explicit teaching inputs; fixed or mobile three-volume loop and catch tank.
+    Edge flow is a genuine dynamic state, not quasi-steady algebraic head.
+    Zero leak setting removes the edge before the experiment. No live port.
+    """
+    limits={'volume_a_l':(1.,100.),'volume_b_l':(1.,100.),'volume_c_l':(1.,100.),'pressure_a_kpa':(20.,250.),'pressure_b_kpa':(20.,250.),'pressure_c_kpa':(20.,250.),'temperature_a_k':(280.,330.),'temperature_b_k':(280.,330.),'temperature_c_k':(280.,330.),'compliance_l_kpa':(.02,2.),'inertance_pa_s2_m3':(1e5,1e8),'resistance_pa_s_m3':(1e6,1e9),'pump_head_kpa':(0.,80.),'pump_speed':(0.,1.),'valve_opening':(.1,1.),'return_opening':(.1,1.),'leak_opening':(0.,1.),'leak_alarm_kg_s':(1e-6,1.),'duration_s':(.02,10.)}
+    if req.get('mode')!='study' or set(req)-set(limits)-{'mode','op','carrier_geometry'} or not set(limits)<=set(req) or any(type(req[k]) not in (int,float) or not m.isfinite(req[k]) or not a<=req[k]<=b for k,(a,b) in limits.items()):raise ValueError('Declare valid hydraulic teaching parameters')
+    v={k:float(req[k]) for k in limits}
+    if 0.<v['leak_opening']<.05:raise ValueError('Leak path opening below the declared teaching domain')
+    rho=1000.;cp=4180.;C=v['compliance_l_kpa']*1e-6;L=v['inertance_pa_s2_m3'];R=v['resistance_pa_s_m3'];nodes=[{'id':k.upper(),'v0':v['volume_'+k+'_l']/1000,'p0':v['pressure_'+k+'_kpa']*1000,'compliance':C} for k in 'abc'];edges=[{'id':'supply','i':0,'j':1,'opening':v['valve_opening'],'head':1000*v['pump_head_kpa']*v['pump_speed']**2,'inertance':L,'resistance':R},{'id':'return','i':1,'j':0,'opening':v['return_opening'],'head':0.,'inertance':L,'resistance':R}]
+    if v['leak_opening']>0:edges.append({'id':'leak','i':1,'j':2,'opening':v['leak_opening'],'head':0.,'inertance':L,'resistance':R})
+    model={'nodes':nodes,'edges':edges,'rho':rho,'cp':cp};initial=[a['v0'] for a in nodes]+[rho*cp*a['v0']*v['temperature_'+k+'_k'] for a,k in zip(nodes,'abc')]+[0.]*len(edges)+[0.]
+    if 'carrier_geometry' in req:
+        model['carrier']=hydraulic_mobile_prepare(model,req['carrier_geometry']);extra=[0.]*(14+14*model['carrier']['mobile_arm']);extra[3]=1.
+        if model['carrier']['mobile_arm']:extra[13:20]=model['carrier']['reference_state'][44:51]
+        initial+=extra
+    # Conservative numerical step guard based on the fastest damped edge and
+    # a graph degree bound; not a universal stability certificate.
+    rate=max(max(R/(L*e['opening']**2) for e in edges),m.sqrt(2*len(edges)/(L*C)))
+    steps=m.ceil(v['duration_s']/min(.02,.08/rate));
+    if steps>20000:raise ValueError('Requested stiffness exceeds this computational tranche; no state changed')
+    dt=v['duration_s']/steps;y=initial[:];_,o=hydraulic_network_rates(y,model);E0=o['pressure_energy_j']+o.get('mechanical_energy_j',o['flow_energy_j'])+o['sensible_energy_j']+o.get('carrier',{}).get('arm_heat_j',0.);M0=o['mass_kg'];reference=o.get('carrier');checks={k:0. for k in ('linear_momentum_inertial','angular_momentum_origin_inertial','center_of_mass_inertial_m','reaction_balance_residual','first_moment_flux_residual','total_mass_kg','quaternion_norm_error')} if reference else {};rows=[];me=ee=pe=0.;stride=max(1,m.ceil(steps/200))
+    for i in range(steps+1):
+        _,o=hydraulic_network_rates(y,model);e=o['pressure_energy_j']+o.get('mechanical_energy_j',o['flow_energy_j'])+o['sensible_energy_j']+o.get('carrier',{}).get('arm_heat_j',0.)-o['pump_work_j']-E0;mass=o['mass_kg']-M0;me=max(me,abs(mass));ee=max(ee,abs(e));pe=max(pe,abs(o['power_residual_w']))
+        if reference:
+            c=o['carrier']
+            for k in ('linear_momentum_inertial','angular_momentum_origin_inertial','center_of_mass_inertial_m'):checks[k]=max(checks[k],max(abs(a-b) for a,b in zip(c[k],reference[k])))
+            for k in ('reaction_balance_residual','first_moment_flux_residual'):checks[k]=max(checks[k],max(abs(a) for a in c[k]))
+            checks['total_mass_kg']=max(checks['total_mass_kg'],abs(c['total_mass_kg']-reference['total_mass_kg']));checks['quaternion_norm_error']=max(checks['quaternion_norm_error'],abs(norm(c['quaternion'])-1.))
+        if i%stride==0 or i==steps:
+            leak=next((x for x in o['edges'] if x['id']=='leak'),None);diagnosis={'status':'NO_PATH' if leak is None else 'ABOVE_THRESHOLD' if abs(leak['mass_rate_kg_s'])>v['leak_alarm_kg_s'] else 'BELOW_THRESHOLD','signed_flow_kg_s':None if leak is None else leak['mass_rate_kg_s'],'threshold_kg_s':v['leak_alarm_kg_s'],'scope':'Instantaneous calculated flow in closed catch branch, not a seal certificate'}
+            rows.append({'t_s':i*dt,**o,'energy_residual_j':e,'mass_residual_kg':mass,'leak_diagnostic':diagnosis})
+        if i<steps:y=rk4_step(lambda z,t:hydraulic_network_rates(z,model)[0],y,i*dt,dt)
+    return {'status':'OBSERVED_NUMERICAL_TRIAL','scope':('SIM closed mobile graph, declared geometry, passive/locked 7R, no external wrench, not operational admission or continuum CFD.' if 'carrier' in model else 'SIM fixed-fixture closed loop, captured leak, no intership valve or carrier force closure. Signed ideal pump, no real equipment calibration.'),'parameters':v,'samples':rows,'steps':steps,'step_s':dt,'max_mass_residual_kg':me,'max_energy_residual_j':ee,'max_power_residual_w':pe,**({'carrier_residuals':checks} if reference else {}),'model':model,'initial_state':initial,'final_state':y}
+
+def ship_gas_rates(state,gas):
+    if len(state)!=12 or not all(m.isfinite(v) for v in state):raise ValueError('Invalid gas fixture state')
+    if gas['mode'] not in ('isolated','test','equalize'):raise ValueError('Invalid gas fixture mode')
+    obs=[]
+    for i,vol in enumerate(gas['volumes_m3']):
+        n=state[4*i:4*i+3];u=state[4*i+3];total=sum(n);cv=sum(a*c for a,c in zip(n,SHIP_GAS_CV))
+        if min(n)<0 or total<=0 or cv<=0:raise ValueError('Nonpositive gas inventory')
+        t=u/cv;p=total*SHIP_GAS_R*t/vol
+        if not 200<t<400 or not 0<p<250000:raise ValueError('Gas fixture outside ideal-gas teaching domain')
+        obs.append({'name':SHIP_GAS_NAMES[i],'moles':list(n),'temperature_k':t,'pressure_pa':p,'internal_energy_j':u,'mass_kg':sum(a*b for a,b in zip(n,SHIP_GAS_MOLAR_MASS))})
+    rates=[[0.]*4 for _ in range(3)]
+    def edge(i,j,conductance):
+        a,b=obs[i],obs[j];f=conductance*(a['pressure_pa']-b['pressure_pa']);up=a if f>=0 else b
+        flux=[f*n/sum(up['moles']) for n in up['moles']];enthalpy=sum(x*(c+SHIP_GAS_R)*up['temperature_k'] for x,c in zip(flux,SHIP_GAS_CV))
+        face=material_face_flux(flux,SHIP_GAS_MOLAR_MASS,enthalpy)
+        material_face_incidence(rates,i,j,flux+[enthalpy])
+        return {'molar_rate_mol_s':f,**face}
+    valve=edge(0,1,gas['valve_mol_s_pa'] if gas['mode']=='equalize' else 0.)
+    leak=edge(1,2,gas['leak_mol_s_pa'])
+    return [x for row in rates for x in row],{'mode':gas['mode'],'volumes':obs,'valve':valve,'leak':leak,'test':gas['test'],'total_species_mol':[sum(state[4*i+j] for i in range(3)) for j in range(3)],'total_internal_energy_j':sum(state[4*i+3] for i in range(3)),'total_mass_kg':sum(a['mass_kg'] for a in obs),'volume_mass_rates_kg_s':[sum(row[k]*SHIP_GAS_MOLAR_MASS[k] for k in range(3)) for row in rates],'scope':'Замкнутый учебный стенд на корабле; контрольная камера, не утечка в космос; клапан станции и люки закрыты. Постоянная инерция, без физики крюков.'}
+
+def ship_gas_command(services,action,parameters,elapsed,ship_mass):
+    if services is None:raise ValueError('First register ship energy inventories')
+    gas=services.get('gas');state=list(services['state'])
+    if action=='register':
+        if gas is not None:raise ValueError('Cannot reinitialize gas inventory')
+        gas,extra=ship_gas_initial(parameters,ship_mass);state+=extra
+    else:
+        if gas is None or parameters is not None:raise ValueError('Register gas fixture once; no parameter reset')
+        gas=dict(gas);_,o=ship_gas_rates(state[2:],gas);v,w=o['volumes'][1:]
+        if action=='test_start':
+            if gas['mode']!='isolated' or v['pressure_pa']<=w['pressure_pa']:raise ValueError('Isolate valve and provide positive test pressure differential')
+            gas.update(mode='test',test={'status':'IN_PROGRESS','start_s':elapsed,'witness_moles':sum(w['moles']),'vestibule_moles':sum(v['moles']),'start_dp_pa':v['pressure_pa']-w['pressure_pa']})
+        elif action=='test_finish':
+            if gas['mode']!='test' or elapsed-gas['test']['start_s']<gas['test_duration_s']:raise ValueError('Leak test interval incomplete')
+            test=dict(gas['test']);duration=elapsed-test['start_s'];rate=(sum(w['moles'])-test['witness_moles'])/duration;dp=v['pressure_pa']-w['pressure_pa']
+            # A zero differential is not evidence of a good seal.
+            passed=0<=rate<=gas['limit_mol_s'] and dp>=.5*test['start_dp_pa'] and abs((test['vestibule_moles']-sum(v['moles']))-rate*duration)<1e-8
+            test.update(status='PASS_SCOPED' if passed else 'FAIL_SCOPED',duration_s=duration,mean_leak_mol_s=rate,end_dp_pa=dp,end_s=elapsed)
+            gas.update(mode='isolated',test=test)
+        elif action=='equalize':
+            if gas['mode']!='isolated' or not gas['test'] or gas['test']['status']!='PASS_SCOPED':raise ValueError('Closed fixture test must pass before internal valve opens')
+            gas.update(mode='equalize',test={**gas['test'],'status':'CONSUMED_SCOPED'})
+        elif action=='isolate':
+            gas.update(mode='isolated',test=({**gas['test'],'status':'ABORTED'} if gas['mode']=='test' else gas['test']))
+        else:raise ValueError('Unknown gas fixture command')
+    ship_gas_rates(state[2:],gas)
+    return {**services,'gas':gas,'state':state}
+
+def ship_service_rates(y,state,services):
+    """One ideal current-limited charge port and one conductive thermal port.
+    Disconnected teaching ship inventory is isolated, not a full ship ECLSS.
+    Optional closed internal gas fixture shares this same state; no flow
+    between spacecraft or claim of gas seal/hardware parameters.
+    Link power is an actual load of the station feeder.
+    """
+    p=services['parameters'];e,t=state[:2]
+    if not (0.<e<=p['capacity_j']+1e-8 and 200.<t<400.):raise ValueError('Ship service inventory outside teaching domain')
+    enabled=services['enabled'];power=p['charge_limit_w']*max(0.,1-e/p['capacity_j']) if enabled else 0.
+    heat=p['conductance_w_k']*(t-y[7]) if enabled else 0.
+    rates=[power,-heat/p['thermal_capacity_j_k']];report={'enabled':enabled,'energy_j':e,'temperature_k':t,'power_export_w':power,'heat_to_station_w':heat,'parameters':p,'scope':'Учебные тепло- и электропорты; межкорабельный газовый/водный обмен не разрешён'}
+    if services.get('gas'):
+        extra,gas_report=ship_gas_rates(state[2:],services['gas']);rates+=extra
+        # Observe the real station molar state, never duplicate it or pass its
+        # derived gas energy into the existing thermal ledger a second time.
+        n=y[22:25];temperature=y[7];volume=float(COUPLED_PARAMETERS['volume'])
+        gas_report['station_observation']={'moles':list(n),'temperature_k':temperature,'volume_m3':volume,'pressure_pa':sum(n)*SHIP_GAS_R*temperature/volume,'derived_internal_energy_j':sum(a*c for a,c in zip(n,SHIP_GAS_CV))*temperature,'water_mol':y[25],'gas_mass_kg':sum(a*b for a,b in zip(n,SHIP_GAS_MOLAR_MASS)),'station_valve':'BLOCKED_VARIABLE_MASS'}
+        report['gas_fixture']=gas_report
+    elif len(state)!=2:raise ValueError('Invalid energy inventory dimension')
+    return rates,report
+
+def ship_free_release(body,env,fixture):
+    import numpy as np
+    # R73 release exports station axes; R74 locks only nearly aligned and
+    # explicitly stores relative ship rotation for exact restoration.
+    B=np.asarray(body.get('ship_axes_base',np.eye(3)));R=np.asarray(body['body_axes_inertial'])@B
+    L=np.asarray(env['attitude_basis'])@R
+    from scipy.spatial.transform import Rotation
+    q=Rotation.from_matrix(L).as_quat();q=[float(q[3]),*q[:3].tolist()]
+    spin=R.T@np.asarray(body['spin_inertial_rad_s'])
+    return {**fixture,'state':[*body['position_km'],*body['velocity_km_s'],*q,*spin.tolist(),float(fixture.get('dissipated_j',0.)),*([R73_SHIPS[fixture['ship']][0]-body['mass']] if fixture.get('powered') else [])]}
 
 def equipment_rates(factors,temperature,radiated,*,thermal_duty=1.):
     a=EQUIPMENT_PARAMETERS
@@ -2038,7 +3139,126 @@ R61_EXCHANGER_UA=(600.,600.,600.)
 R61_CONVERTER_EFF=.95
 R61_BUS_VOLTAGES=(28.,120.)
 
-def r61_hydraulics(duty,thermal,water=1.,ammonia=1.,*,topology=None):
+# Teaching parameters, not ISS component identification. The closed ring has
+# fixed coolant inventory; rotor/flow reaction on the carrier is not closed.
+WATER_DRIVE={'inertance_pa_s2_m3':2e8,'rotor_inertia_kg_m2':.002,'rated_speed_rad_s':100.,
+             'bearing_ns_m':.0001,'motor_efficiency':.85,'motor_torque_limit_nm':2.,
+             'speed_time_s':.5,'valve_time_s':.4,'min_total_opening':.25,'rho':1000.}
+
+
+WATER_PRESSURE={'nodes':4,'reference_pa':100000.,'total_compliance_m3_pa':2e-8,'max_abs_pressure_pa':250000.,'min_abs_pressure_pa':20000.,'warn_low_pa':50000.,'warn_high_pa':150000.}
+
+
+def water_pressure_refine(x):
+    """Explicit refinement of a lumped checkpoint. Equal flows and zero
+    incremental pressure preserve flow/rotor energy; not measured pressure.
+    No reset of rotor speeds, valves or integrated work/heat."""
+    if len(x)!=7:raise ValueError('Pressure refinement requires a seven-coordinate water drive')
+    n=WATER_PRESSURE['nodes'];return list(x)+[0.]*n+[x[0]]*(n-1)
+
+
+def hydraulic_pressure_ring(flows,pressure,head,losses,inertance,compliance):
+    """Oriented finite cycle, edge i enters node i from node i-1. Equal
+    inertance/compliance per element. Pressure is deviation from reference.
+    Algebraic material incidence, not a second time integrator."""
+    n=len(flows)
+    if n<2 or len(pressure)!=n or len(losses)!=n or not all(m.isfinite(v) for v in [*flows,*pressure,*losses,head,inertance,compliance]) or min(inertance,compliance)<=0:raise ValueError('Invalid pressure graph')
+    dp=[(flows[i]-flows[(i+1)%n])/compliance for i in range(n)]
+    dq=[hydraulic_edge_rate(pressure[i-1]-pressure[i],head if i==0 else 0.,losses[i],inertance) for i in range(n)]
+    pe=.5*compliance*sum(p*p for p in pressure);ke=.5*inertance*sum(q*q for q in flows)
+    pr=compliance*sum(p*d for p,d in zip(pressure,dp));kr=inertance*sum(q*d for q,d in zip(flows,dq));loss=sum(q*d for q,d in zip(flows,losses))
+    return dq,dp,{'pressure_energy_j':pe,'flow_energy_j':ke,'pressure_rate_w':pr,'flow_rate_w':kr,'friction_heat_w':loss,'volume_rate_residual_m3_s':compliance*sum(dp),'fluid_power_residual_w':head*flows[0]-loss-pr-kr}
+
+
+def water_drive_initial(faults):
+    a=float(faults.get('eq_water_valve',1.));b=float(faults.get('eq_water_bypass',0.))
+    if not (0<=a<=1 and 0<=b<=1 and a+b>=WATER_DRIVE['min_total_opening']):raise ValueError('Water drive: open main or bypass before activation')
+    return [0.,0.,0.,a,b,0.,0.] # Q, two rotor speeds, two valve positions, electricity/heat integrals
+
+
+def water_drive_rates(x,station,faults):
+    """Fixed total inventory, concentrated or finite pressure ring; two rotors, ideal exclusive
+    hydraulic selector, inertance, quadratic losses and finite valve travel.
+    Stored rotor and flow energy is not instantaneous cabin heat. No spatial
+    momentum closure, intership transfer, calibrated water hammer or pump identification.
+    """
+    d=WATER_DRIVE;Q,w1,w2,a,b,work,heat=x[:7]
+    distributed=len(x)>7;n=WATER_PRESSURE['nodes'];ring_size=7+2*n-1
+    Qn=R61_WATER_FLOW/d['rho'];L=d['inertance_pa_s2_m3'];J=d['rotor_inertia_kg_m2'];wn=d['rated_speed_rad_s'];B=d['bearing_ns_m']
+    if len(x) not in (7,ring_size) or not all(m.isfinite(v) for v in x) or not ((-3*Qn if distributed else 0.)<=Q<=(3 if distributed else 2)*Qn and 0<=w1<=1.05*wn and 0<=w2<=1.05*wn and 0<=a<=1 and 0<=b<=1 and a+b>=d['min_total_opening']-1e-12 and work>=0 and heat>=0):raise ValueError('Water drive: outside qualified local state domain')
+    f=faults or {};at=float(f.get('eq_water_valve',1.));bt=float(f.get('eq_water_bypass',0.));primary=float(f.get('eq_loop_water',1.));reserve=float(f.get('eq_water_reserve',0.));thermal=float(f.get('eq_thermal',1.))
+    if not all(m.isfinite(v) and 0<=v<=1 for v in (at,bt,primary,reserve,thermal)) or at+bt<d['min_total_opening']:raise ValueError('Water drive: keep main or bypass open (sum >= .25)')
+    if f.get('eq_power_isolated',0.) or not f.get('eq_destiny_connected',1.):thermal=0.
+    duty=max(0.,min(1.,(station[7]-R59_CABIN_CONTROL_LOW)/(R60_CABIN_SETPOINT-R59_CABIN_CONTROL_LOW)))
+    selected=1 if primary==0 and reserve>0 else 0
+    speeds=[w1,w2];target=[0.,0.];target[selected]=wn*duty*thermal*(primary if selected==0 else reserve)
+    H=80000.*(speeds[selected]/wn)**2
+    k=40000./Qn**2;loss_pump=k*Q*Q;loss_branch=k*Q*Q/(a+b)**2
+    tail=[];ring=None;pressure_energy=0.;pressure_rate=0.;Qout=Q
+    if distributed:
+        pressure=x[7:7+n];flows=[Q]+x[7+n:];Qout=flows[-1];C=WATER_PRESSURE['total_compliance_m3_pa']/n;Le=L/n
+        absolute=[WATER_PRESSURE['reference_pa']+v for v in pressure]
+        if not (min(absolute)>WATER_PRESSURE['min_abs_pressure_pa'] and max(absolute)<WATER_PRESSURE['max_abs_pressure_pa'] and max(abs(v) for v in flows)<=3*Qn):raise ValueError('Pressure ring: outside teaching pressure/flow domain, no clipping')
+        # Split the former upstream resistance among series elements; the
+        # old terminal valve/bypass equivalent remains, with signed flow.
+        losses=[k/(n-1)*v*abs(v) for v in flows[:-1]]+[k*Qout*abs(Qout)/(a+b)**2]
+        dq,dp,ring=hydraulic_pressure_ring(flows,pressure,H,losses,Le,C)
+        qdot=dq[0];tail=dp+dq[1:];loss_pump=sum(losses[:-1]);loss_branch=losses[-1];pressure_energy=ring['pressure_energy_j'];pressure_rate=ring['pressure_rate_w']
+        ring.update({'node_pressure_pa':absolute,'node_pressure_rate_pa_s':dp,'edge_flow_m3_s':flows,'edge_flow_rate_m3_s2':dq,'edge_loss_pa':losses,'compliance_m3_pa':C,'inertance_pa_s2_m3':Le,'node_volume_delta_m3':[C*p for p in pressure],'total_volume_delta_m3':C*sum(pressure),'pump_flow_kg_s':Q*d['rho'],'terminal_flow_kg_s':Qout*d['rho'],'inventory_rate_kg_s':d['rho']*(Q-Qout),'pressure_span_pa':max(absolute)-min(absolute),'sample_pressure_min_pa':min(absolute),'sample_pressure_max_pa':max(absolute),'carrier_force_n':None})
+    else:qdot=hydraulic_edge_rate(0.,H,loss_pump+loss_branch,L)
+    shaft=[80000.*w*Q/wn**2 if i==selected else 0. for i,w in enumerate(speeds)]
+    motor=[max(0.,min(d['motor_torque_limit_nm'],J*(u-w)/d['speed_time_s']+(B*w+load if u>0 else 0.))) for u,w,load in zip(target,speeds,shaft)]
+    wd=[(t-B*w-load)/J for t,w,load in zip(motor,speeds,shaft)]
+    mechanical=sum(t*w for t,w in zip(motor,speeds));electric=mechanical/d['motor_efficiency'];bearing=B*(w1*w1+w2*w2);friction=ring['friction_heat_w'] if distributed else (loss_pump+loss_branch)*Q;motor_heat=electric-mechanical;loss=bearing+friction+motor_heat
+    stored=(ring['flow_energy_j']+pressure_energy if distributed else .5*L*Q*Q)+.5*J*(w1*w1+w2*w2);stored_rate=(ring['flow_rate_w']+pressure_rate if distributed else L*Q*qdot)+J*(w1*wd[0]+w2*wd[1]);main=Qout*a/(a+b)*d['rho'];bypass=Qout*b/(a+b)*d['rho'];mass_flow=Qout*d['rho']
+    return [qdot,*wd,(at-a)/d['valve_time_s'],(bt-b)/d['valve_time_s'],electric,loss]+tail,{
+        'status':'DYNAMIC_PRESSURE_RING_ENERGY_COUPLING' if distributed else 'DYNAMIC_FIXED_INVENTORY_ENERGY_COUPLING','pressure_ring':ring,'selected_pump':'primary' if selected==0 else 'reserve','primary_speed_rad_s':w1,'reserve_speed_rad_s':w2,'target_speed_rad_s':target,'motor_torque_nm':motor,'electric_power_w':electric,'shaft_power_w':mechanical,'pump_head_pa':H,'branch_pressure_drop_pa':loss_branch,'pump_internal_loss_pa':ring['edge_loss_pa'][0] if distributed else loss_pump,'upstream_total_loss_pa':loss_pump,'flow_m3_s':Q,'flow_rate_m3_s2':qdot,'main_kg_s':main,'bypass_kg_s':bypass,'total_kg_s':mass_flow,'valve':a,'bypass_open':b,'valve_target':at,'bypass_target':bt,'primary_command':primary,'reserve_command':reserve,'speed_fraction':speeds[selected]/wn,'stored_energy_j':stored,'stored_rate_w':stored_rate,'heat_w':loss,'bearing_heat_w':bearing,'friction_heat_w':friction,'motor_heat_w':motor_heat,'work_j':work,'heat_j':heat,'power_residual_w':electric-loss-stored_rate,'mass_flow_residual_kg_s':mass_flow-main-bypass,'carrier_force_n':None,'carrier_torque_nm':None,'scope':('Finite four-node compliant pressure ring; signed local flows, ideal pump selector and terminal parallel split. No calibrated wave speed, mobile-carrier reaction, or valve-actuator power.' if distributed else 'Fixed-inventory lumped ring; ideal exclusive pump selector. Energy and flow coupling only; pressure wave, spatial reaction, variable reservoir mass and valve-actuator power OPEN.')}
+
+
+# R85: explicitly declared teaching geometry, not an ISS registration.
+# Balanced contra-rotating pump pairs: effective scalar J and speed are the
+# R82 motor model, with zero net relative rotor angular momentum. Locked rotor
+# inertia is included in the existing wet carrier reference. No extra mass.
+WATER_SPATIAL_GEOMETRY={'nodes_m':[[1.,0.,0.],[1.,1.,0.],[0.,1.,0.],[0.,0.,0.]],'edge_bends_m':{'e0':[],'e1':[],'e2':[],'e3':[]},'mobile_arm':True}
+WATER_SPATIAL_V0_M3=.005
+
+def water_spatial_descriptor():
+    from copy import deepcopy
+    return {'id':'R85_RIGID_SPATIAL_RING_V1','geometry':deepcopy(WATER_SPATIAL_GEOMETRY),'reference_node_volume_m3':WATER_SPATIAL_V0_M3,'pressure':dict(WATER_PRESSURE),'drive':dict(WATER_DRIVE),'rotor_model':'balanced_counterrotating_ideal_pairs'}
+
+def water_spatial_prepare(station):
+    n=WATER_PRESSURE['nodes'];L=WATER_DRIVE['inertance_pa_s2_m3']/n
+    model={'rho':WATER_DRIVE['rho'],'nodes':[{'v0':WATER_SPATIAL_V0_M3} for _ in range(n)],'edges':[{'id':'e'+str(i),'i':(i-1)%n,'j':i,'inertance':L} for i in range(n)]}
+    model['carrier']=hydraulic_mobile_prepare(model,WATER_SPATIAL_GEOMETRY,reference_state=station,reference_attached=[])
+    return model
+
+def water_spatial_stage(station,water,wr,report,command,wheel,engineering,model):
+    """Use R84 spatial graph solve for the existing R83 pressure ring.
+    Partition kinetic energy into pure flow (water ledger) and carrier plus
+    cross terms (station ledger); book the reciprocal power exactly once.
+    Station position/velocity remain total COM, not a second trajectory.
+    """
+    import numpy as np
+    if not command['free_cm'] or command.get('attached') or command.get('external_contact') is not None or command.get('contact') or len(water)!=14:raise ValueError('Spatial water requires undocked, contact-free COM apparatus')
+    ring=report['pressure_ring'];n=len(model['nodes']);C=ring['compliance_m3_pa'];L=ring['inertance_pa_s2_m3'];Q=np.asarray(ring['edge_flow_m3_s']);p=np.asarray(water[7:7+n]);V=WATER_SPATIAL_V0_M3+C*p
+    if min(V)<=0:raise ValueError('Spatial water: nonpositive storage')
+    hd=[C*v for v in ring['node_pressure_rate_pa_s']]+[0.]*n+list(ring['edge_flow_rate_m3_s2'])+[0.]
+    w=np.asarray(station[14:17]);jv=np.asarray(station[51:58]);wt=np.array([wheel['tau_'+a] for a in 'xyz']);ext=np.array([wheel['external_'+a] for a in 'xyz']);tau=np.asarray(engineering['joint_torque_nm']);drive=tau-ARM_DAMPING*jv
+    stage={'hydraulic_rates':hd,'hydraulic_observations':{'nodes':[{'pressure_pa':v} for v in ring['node_pressure_pa']],'edges':[{} for _ in range(n)]},'wheel_momentum':list(station[17:20]),'carrier_force':np.r_[np.zeros(3),wt+ext,drive]}
+    x=np.r_[V,np.zeros(n),Q,0.,np.zeros(3),station[10:14],np.zeros(3),w,station[44:51],jv,0.]
+    _,o=hydraulic_mobile_rates(x,model,stage=stage);c=o['carrier'];acc=np.asarray(c['generalized_acceleration']);qd=acc[13:];kdot=c['kinetic_rate_w'];flow_rate=float(L*(Q@qd));flow_old=ring['flow_rate_w'];transfer=flow_old-flow_rate;I=np.asarray(COUPLED_INERTIA,float);base_rate=float((I*w)@acc[3:6]);base_energy=.5*float((I*w)@w)
+    kd=kdot-base_rate-flow_rate;kc=c['kinetic_energy_j']-base_energy-ring['flow_energy_j'];correction=base_rate-float(w@(wt+ext))-transfer
+    # The generalized power identity is independent of the thermal ledger.
+    mech_residual=kdot-float(w@(wt+ext)+jv@drive)-flow_old
+    if abs(mech_residual)>1e-6:raise ValueError('Spatial water mechanical power residual')
+    engineering.update({'base_acceleration_rad_s2':acc[3:6].tolist(),'acceleration_rad_s2':acc[6:13].tolist(),'state_rates':np.r_[jv,acc[6:13]].tolist(),'kinetic_j':None,'kinetic_rate_w':kd,'base_energy_correction_w':correction,'heat_w':engineering['electrical_w']-kd-correction,'base_offset_from_com_m':(-np.asarray(c['center_of_mass_body_m'])).tolist(),'base_velocity_from_com_m_s':c['mount_velocity_body_m_s'],'base_recoil_acceleration_m_s2':c['mount_acceleration_body_m_s2'],'body_momentum_nms':c['body_momentum_with_wheels_nms'],'body_base_momentum_nms':None,'body_arm_momentum_nms':None,'base_linear_momentum_kg_m_s':None,'arm_linear_momentum_kg_m_s':None,'support_moment_nm':None,'mass_matrix_si':np.asarray(c['metric_reduced_si'])[:10,:10].tolist(),'mass_min_eigenvalue':c['spatial_metric_min_eigenvalue'],'spatial_water_kinetic_correction_j':kc})
+    wr=list(wr);wr[0]=float(qd[0]);wr[11:14]=qd[1:].tolist();ring.update({'edge_flow_rate_m3_s2':qd.tolist(),'flow_rate_w':flow_rate,'fluid_power_residual_w':report['pump_head_pa']*float(Q[0])-ring['friction_heat_w']-ring['pressure_rate_w']-flow_rate-transfer,'carrier_force_n':c['reaction_force_body_n']})
+    c['frame']='body vectors, and local inertial axes fixed at session initialization; origin is instantaneous total COM for momentum (zero internal P)';c['center_of_mass_offset_local_m']=c.pop('center_of_mass_inertial_m')
+    c['carrier_kinetic_correction_j']=kc
+    report.update({'status':'SPATIAL_WATER_COM_COUPLING','flow_rate_m3_s2':float(qd[0]),'stored_rate_w':report['stored_rate_w']-transfer,'power_residual_w':report['electric_power_w']-report['heat_w']-(report['stored_rate_w']-transfer)-transfer,'carrier_force_n':c['reaction_force_body_n'],'carrier_torque_nm':c['reaction_torque_body_nm'],'carrier_power_w':transfer,'spatial_mechanical_power_residual_w':mech_residual,'spatial_state_rates':wr,'carrier':c,'geometry':model['carrier']['geometry'],'node_mass_kg':(model['rho']*V).tolist(),'scope':'Spatial closed water ring: explicit rigid teaching geometry, compliant storage, balanced ideal pump pairs, active 7R and wheels. No contact/topology, local wall stress or intership transfer.'})
+    return engineering,report
+
+def r61_hydraulics(duty,thermal,water=1.,ammonia=1.,*,topology=None,water_dynamic=None):
     """Two quasi-steady closed circuits; head curve and quadratic loss.
     Rated head 40 kPa at nominal flow; shutoff head 80 kPa. Speed ratio
     scales the pump curve, never invents pressure/flow when stopped.
@@ -2075,7 +3295,11 @@ def r61_hydraulics(duty,thermal,water=1.,ammonia=1.,*,topology=None):
         qp,qr,qm,qb=flows(h);residual=qp+qr-qm-qb
         if abs(residual)>1e-10:raise ValueError('R65: невязка непрерывности расхода')
         return qm,h,h*(qp+qr)/rho/.65,qm*cp,{'main':qm,'bypass':qb,'primary':qp,'reserve':qr,'balance':residual,'valve':valve,'bypass_open':bypass,'reserve_command':reserve}
-    w,hw,pw,cw,wn=network('water',R61_WATER_FLOW,1000.,4180.,water)
+    if water_dynamic is None:w,hw,pw,cw,wn=network('water',R61_WATER_FLOW,1000.,4180.,water)
+    else:
+        h=water_dynamic;w=h['main_kg_s'];hw=h['branch_pressure_drop_pa'];pw=h['electric_power_w'];cw=abs(w)*4180.
+        pump=(h.get('pressure_ring') or {}).get('pump_flow_kg_s',h['total_kg_s']);accum=(h.get('pressure_ring') or {}).get('inventory_rate_kg_s',0.)
+        wn={'main':w,'bypass':h['bypass_kg_s'],'primary':pump if h['selected_pump']=='primary' else 0.,'reserve':pump if h['selected_pump']=='reserve' else 0.,'inventory_rate_kg_s':accum,'balance':pump-w-h['bypass_kg_s']-accum,'valve':h['valve'],'bypass_open':h['bypass_open'],'reserve_command':h['reserve_command']}
     a,ha,pa,ca,an=network('ammonia',R61_AMMONIA_FLOW,650.,4700.,ammonia)
     def conductance(c,ua):return -c*m.expm1(-ua/c) if c else 0.
     # Counterflow effectiveness for the two finite-capacity streams.
@@ -2088,7 +3312,7 @@ def r61_hydraulics(duty,thermal,water=1.,ammonia=1.,*,topology=None):
         gw=cmin*eps
     else:gw=0.
     gs=[conductance(cw,R61_EXCHANGER_UA[0]),gw,conductance(ca,R61_EXCHANGER_UA[2])]
-    return {'water_coolant_flow_kg_s':w,'ammonia_coolant_flow_kg_s':a,'water_coolant_head_pa':hw,'ammonia_coolant_head_pa':ha,'water_coolant_pump_w':pw,'ammonia_coolant_pump_w':pa,'water_capacity_rate_w_k':cw,'ammonia_capacity_rate_w_k':ca,'hydraulic_conductance_w_k':gs,'hydraulic_speed_fraction':speed,'water_speed_fraction':speed*water,'ammonia_speed_fraction':speed*ammonia,'water_hydraulic_network':wn,'ammonia_hydraulic_network':an}
+    return {'water_coolant_flow_kg_s':w,'ammonia_coolant_flow_kg_s':a,'water_coolant_head_pa':hw,'ammonia_coolant_head_pa':ha,'water_coolant_pump_w':pw,'ammonia_coolant_pump_w':pa,'water_capacity_rate_w_k':cw,'ammonia_capacity_rate_w_k':ca,'hydraulic_conductance_w_k':gs,'hydraulic_speed_fraction':speed,'water_speed_fraction':speed*water if water_dynamic is None else water_dynamic['speed_fraction'],'ammonia_speed_fraction':speed*ammonia,'water_hydraulic_network':wn,'ammonia_hydraulic_network':an}
 
 def r61_bus(gen,loads,energies,branches,capacity,remaining=2,*,feeders=(True,True)):
     """Two regulated load buses behind a common PV distribution source.
@@ -2152,7 +3376,7 @@ def r61_earth_radiation(q,normal,sun,flux,p):
     ir_iso=2*(1-mu0)*R60_EARTH_IR;ar=p['radiator_coefficient']/R59_SIGMA
     return {'earth_panel_ir_w':R59_PANEL_EMISSIVITY*p['panel_area']*ir,'earth_panel_albedo_w':p['alpha']*p['panel_area']*alb_panel,'earth_shell_ir_w':R59_SHELL_EMISSIVITY*p['body_area']/4*ir_iso,'earth_shell_albedo_w':.2*p['body_area']/4*alb_iso,'earth_radiator_ir_w':ar/4*ir_iso,'earth_radiator_albedo_w':.2*ar/4*alb_iso}
 
-def coupled_rates(y,environment,angle,fan,parameters=None,*,torque=None,control=None,resource_faults=None,engineering=None,spatial_command=None):
+def coupled_rates(y,environment,angle,fan,parameters=None,*,torque=None,control=None,resource_faults=None,engineering=None,spatial_command=None,ship_link=None,water_dynamic=None,water_spatial=None,water_state=None):
     """State (r km,v km/s,E J,T K,C ppm,external J); explicit SI rates.
     Constrained normal or planar inertial attitude with internal reaction wheel.
     Motor electrical power minus mechanical work becomes heat.
@@ -2163,6 +3387,7 @@ def coupled_rates(y,environment,angle,fan,parameters=None,*,torque=None,control=
     distributed=environment.get('distributed_network',False)
     physical_network=environment.get('physical_network',False)
     if physical_network and not distributed:raise ValueError('R61 requires R60')
+    if water_dynamic is not None and not (physical_network and len(y)==64 and spatial_command is not None):raise ValueError('Dynamic water requires common 64D plant')
     isolation=(resource_faults or {}).get('eq_power_isolated',0.)
     if isolation not in (0.,1.):raise ValueError('R65: дискретная команда изоляции питания')
     blackout=bool(isolation)
@@ -2174,6 +3399,11 @@ def coupled_rates(y,environment,angle,fan,parameters=None,*,torque=None,control=
     solar_connected,zvezda_connected,destiny_connected=[bool(v) and not blackout for v in switches]
     if (not destiny_connected or blackout) and (not physical_network or spatial_command is not None or len(y)!=50 or engineering is None or any(abs(engineering.get(k,0.))>1e-12 for k in ('electrical_w','kinetic_rate_w','elastic_rate_w'))):raise ValueError('R65: отключение фидера оборудования только в 50D без активного 7R')
     if not destiny_connected:fan=0.
+    export=0.;ship_heat=0.
+    if ship_link is not None:
+        if not (physical_network and destiny_connected and spatial_command is not None and any(c.get('frame')=='base' for c in spatial_command.get('attached',[]))):raise ValueError('Ship service port requires attached physical network and enabled feeder')
+        export=ship_link['power_export_w'];ship_heat=ship_link['heat_to_station_w']
+        if not (m.isfinite(export) and m.isfinite(ship_heat) and 0<=export<=500.):raise ValueError('Invalid ship service flux')
     tail=6 if distributed else 2
     if distributed and (not thermal_network or len(y) not in (50,64) or not all(200<x<400 for x in y[-4:-2]) or not 273.15<y[-2]<373.15 or not 195.4<y[-1]<350):raise ValueError('R60: модуль или однофазный теплоноситель вне учебной области')
     if thermal_network and (len(y) not in ((50,64) if distributed else (46,60)) or not 3<y[-tail]<500 or not 3<y[1-tail]<500):raise ValueError('R59: наружный тепловой узел вне области модели')
@@ -2188,7 +3418,11 @@ def coupled_rates(y,environment,angle,fan,parameters=None,*,torque=None,control=
     if control is not None:
         normal,mechanical,motor,extra,wheel_obs=coupled_wheel3(y,environment,p,control,powered=destiny_connected)
         if spatial_command is not None:
-            engineering=arm_spatial_state(y,spatial_command,wheel_obs);extra[4:7]=engineering['base_acceleration_rad_s2']
+            engineering=arm_spatial_state(y,spatial_command,wheel_obs)
+            if water_spatial is not None:
+                wr,water_dynamic=water_drive_rates(water_state,y,resource_faults)
+                engineering,water_dynamic=water_spatial_stage(y,water_state,wr,water_dynamic,spatial_command,wheel_obs,engineering,water_spatial)
+            extra[4:7]=engineering['base_acceleration_rad_s2']
             for i,n in enumerate('xyz'):wheel_obs['wdot_'+n]=extra[4+i]
         extra += [p['flow_per_watt']*fan*gas,motor]
         wheel_obs['removed_rate']=extra[-2]
@@ -2242,7 +3476,7 @@ def coupled_rates(y,environment,angle,fan,parameters=None,*,torque=None,control=
         resp=0.0014; electro=0.001; draw=.003; recovery=.0024
         faults=resource_faults or {}
         resp+=faults.get('f_resp',0.);electro+=faults.get('f_electro',0.);draw+=faults.get('f_draw',0.);recovery+=faults.get('f_recovery',0.)
-        extra_load=0. if not destiny_connected else faults.get('f_load',0.);extra_radiation=faults.get('f_radiator',0.)
+        extra_load=0. if not destiny_connected else faults.get('f_load',0.)+export;extra_radiation=faults.get('f_radiator',0.)
         equipment=None
         if blackout or any(k in faults for k in EQUIPMENT_FACTORS+('eq_arm_power','eq_filter')):
             duty=max(0.,min(1.,(temp-R59_CABIN_CONTROL_LOW)/((R60_CABIN_SETPOINT if distributed else R59_CABIN_CONTROL_HIGH)-R59_CABIN_CONTROL_LOW))) if thermal_network else 1.
@@ -2255,7 +3489,7 @@ def coupled_rates(y,environment,angle,fan,parameters=None,*,torque=None,control=
             if not 0<=arm_power<=(2500 if engineering is not None else 500):raise ValueError('Недопустимая мощность учебного привода')
             equipment['equipment_arm_power_w']=arm_power
             if physical_network:
-                hyd=r61_hydraulics(duty,effective_faults.get('eq_thermal',1.),faults.get('eq_loop_water',1.),faults.get('eq_loop_ammonia',1.),topology=faults)
+                hyd=r61_hydraulics(duty,effective_faults.get('eq_thermal',1.),faults.get('eq_loop_water',1.),faults.get('eq_loop_ammonia',1.),topology=faults,water_dynamic=water_dynamic)
                 previous_pump=equipment['coolant_head_pa']*equipment['coolant_flow_kg_s']/EQUIPMENT_PARAMETERS['coolant_density']/EQUIPMENT_PARAMETERS['coolant_efficiency']
                 equipment['equipment_pump_power_w']+=hyd['water_coolant_pump_w']+hyd['ammonia_coolant_pump_w']-previous_pump
                 equipment.update(hyd)
@@ -2276,11 +3510,14 @@ def coupled_rates(y,environment,angle,fan,parameters=None,*,torque=None,control=
         chem_rate=480000*electro; electrical=chem_rate/.7
         pressure=total*8.314462618*temp/p['volume']
         cdot=1e6*(gd*total-co2*(od+nd+gd))/total**2
-        ext_body=[obs['external_'+n] for n in 'xyz']; ext_local=attitude_quaternion_rotate(y[10:14],ext_body)
+        ext_body=[obs['external_'+n] for n in 'xyz'];
+        if engineering is not None and spatial_command is not None and spatial_command.get('external_contact') is not None:ext_body=add(ext_body,engineering['external_contact_torque_body_nm'])
+        ext_local=attitude_quaternion_rotate(y[10:14],ext_body)
         fuel_rate=-obs['unload_torque']/2000. # ideal 1 m effective moment arm, 2000 m/s exhaust
         ballistic=(p['mass']-10+fuel+(engineering.get('attached_mass_kg',0.) if engineering else 0.))/(p['drag_cd']*area)
         # Electrical electrolysis load and chemical energy exported/stored in separate ledger.
         edot-=electrical+extra_load; tdot+=(electrical-chem_rate+extra_load-extra_radiation)/p['heat_capacity'];outside+=obs['external_work']-extra_radiation
+        if water_dynamic is not None and equipment is None:raise ValueError('Dynamic water requires active equipment ledger')
         if equipment is not None:
             if thermal_network:
                 if physical_network:
@@ -2335,6 +3572,12 @@ def coupled_rates(y,environment,angle,fan,parameters=None,*,torque=None,control=
                 extra[27]=(qar-emission+er)/R46_RADIATOR_CAPACITY
                 extra[-2]+=ep/R59_PANEL_CAPACITY;extra[-1]+=es/R59_SHELL_CAPACITY
                 extra.extend([(lz-qz)/cz,(ld-qd)/cd,(qcw-qwa)/cw,(qwa-qar)/ca]);outside+=ep+es+er
+                if water_dynamic is not None:
+                    # The prior bus load booked electricity as cabin heat.
+                    # Replace it by actual heat to the water loop; the rest
+                    # resides in the two rotor and fluid kinetic states.
+                    tdot-=water_dynamic['electric_power_w']/p['heat_capacity'];extra[-2]+=water_dynamic['heat_w']/cw
+                    obs['water_drive']=water_dynamic
                 obs.update(earth);obs.update({'earth_absorbed_w':ep+es+er,'module_zvezda_k':tz,'module_destiny_k':td,'module_zvezda_load_w':lz,'module_destiny_load_w':ld,'module_zvezda_cabin_w':qz,'module_destiny_cabin_w':qd,'water_loop_k':tw,'ammonia_loop_k':ta,'cabin_water_w':qcw,'water_ammonia_w':qwa,'ammonia_radiator_w':qar,'radiator_transfer_w':qar,'radiator_rate_k_s':extra[27],'radiator_net_rejection_w':emission-er})
 
         if physical_network:obs.update(power_isolated=blackout,thermal_priority_enabled=bool(thermal_priority),thermal_priority_shed_w=thermal_shed,solar_connected=solar_connected,zvezda_connected=zvezda_connected,destiny_connected=destiny_connected,base_unserved_w=base_requested-z_base-d_base if not (zvezda_connected and destiny_connected) else 0.)
@@ -2342,10 +3585,20 @@ def coupled_rates(y,environment,angle,fan,parameters=None,*,torque=None,control=
                     'o2':o2,'n2':n2,'co2':co2,'water':water,'waste':waste,'h2':h2,'captured':captured,'respired':respired,'chemical':chemical,'fuel':fuel,
                     'o2_rate':od,'n2_rate':nd,'co2_rate':gd,'water_rate':wd,'waste_rate':waste_d,'h2_rate':h2d,'capture_rate':capture,'resp_rate':resp,'electro_rate':electro,
                     'chemical_rate':chem_rate,'electro_power':electrical,'draw_rate':draw,'recovery_rate':recovery,'pressure_pa':pressure,'oxygen_pa':o2*8.314462618*temp/p['volume'],'fuel_rate':fuel_rate})
-    return u+orbital_force(q,u,rho,ballistic)+[edot,tdot,cdot,outside]+extra,obs
+    if ship_link is not None:
+        # Export was charged as actual feeder load; it does not heat the cabin.
+        tdot+=(ship_heat-export)/p['heat_capacity'];outside+=ship_heat-export
+        obs.update(tdot=tdot,outside=outside)
+    acceleration=orbital_force(q,u,rho,ballistic)
+    if spatial_command is not None and spatial_command.get('external_contact') is not None:
+        contact=spatial_command['external_contact'];mass=engineering['composite_mass_kg'];heat=contact['dissipation_w'];power=engineering['external_contact_power_w']
+        acceleration=add(acceleration,scale(contact['force_inertial'],1./(1000.*mass)))
+        tdot+=heat/p['heat_capacity'];outside+=power+heat
+        obs.update(tdot=tdot,outside=outside)
+    return u+acceleration+[edot,tdot,cdot,outside]+extra,obs
 
-def coupled_preview(t,angle=0.,fan=100.,duration=120.,step=2.,*,torque=None,initial_delta=None,reduction=None,control=None,sample_times=None,fault_plan=None,engineering_path=None,spatial_path=None,spatial_checkpoint=None,resource_checkpoint=None,live_environment=False,thermal_network=False,priority_load=False,distributed_network=False,physical_network=False):
-    if not all(m.isfinite(x) for x in (t,angle,fan,duration,step)) or not (-360<=angle<=360 and 0<=fan<=500 and 1<=duration<=300 and (.01 if spatial_path is not None else .25)<=step<=4):raise ValueError('Недопустимые параметры учебного связанного опыта')
+def coupled_preview(t,angle=0.,fan=100.,duration=120.,step=2.,*,torque=None,initial_delta=None,reduction=None,control=None,sample_times=None,fault_plan=None,engineering_path=None,spatial_path=None,spatial_checkpoint=None,resource_checkpoint=None,live_environment=False,thermal_network=False,priority_load=False,distributed_network=False,physical_network=False,free_ship=None,ship_services=None,water_drive=None,water_spatial=False):
+    if not all(m.isfinite(x) for x in (t,angle,fan,duration,step)) or not (-360<=angle<=360 and 0<=fan<=500 and (.25 if free_ship is not None else 1)<=duration<=300 and (.01 if spatial_path is not None else .25)<=step<=4):raise ValueError('Недопустимые параметры учебного связанного опыта')
     env=coupled_environment(t);params=coupled_parameters();y=env['initial'][:];dt=0.;samples=[]
     if control is not None:
         if torque is not None or (reduction and not isinstance(reduction,dict)):raise ValueError('Не смешивайте одноосное управление, его редукцию и трёхосный опыт')
@@ -2468,13 +3721,61 @@ def coupled_preview(t,angle=0.,fan=100.,duration=120.,step=2.,*,torque=None,init
         return full
     def stage_environment(full,offset):
         return {**env,**solar_environment_at(t+offset,full[:3])} if live_environment else env
-    def rhs(v,offset):
+    def rhs(v,offset,water_dynamic=None):
         full=lift(v,offset)
-        return project(coupled_rates(full,stage_environment(full,offset),angle,fan,params,torque=torque,control=control,resource_faults=active_faults,engineering=engineering_path(offset) if engineering_path else None,spatial_command=spatial_at(offset))[0])
-    y=project(y)
+        return project(coupled_rates(full,stage_environment(full,offset),angle,fan,params,torque=torque,control=control,resource_faults=active_faults,engineering=engineering_path(offset) if engineering_path else None,spatial_command=spatial_at(offset),water_dynamic=water_dynamic)[0])
+    if free_ship is not None:
+        if free_ship.get('pulse') and (len(free_ship['state'])!=15 or abs(free_ship['pulse']['duration_s']-duration)>1e-10):raise ValueError('DPO pulse must occupy its exact integration interval')
+        if len(y)!=64 or not free_cm or reduction or not physical_network or any(c.get('frame')=='base' for c in attached_initial):raise ValueError('Free spacecraft requires undocked 64D resource state')
+        if len(free_ship['state']) not in (14,15) or not all(m.isfinite(x) for x in free_ship['state']):raise ValueError('Invalid free spacecraft checkpoint')
+    base_rhs=rhs
+    def evaluate_ship(full,offset,water_dynamic=None):
+        station=full[:64];k=full[64:];env_at=stage_environment(station,offset);command=spatial_at(offset)
+        ship_rates,contact,report=ship_contact_rates(station,k,env_at,command,free_ship)
+        rates,obs=coupled_rates(station,env_at,angle,fan,params,torque=torque,control=control,resource_faults=active_faults,engineering=None,spatial_command={**command,'external_contact':contact},water_dynamic=water_dynamic)
+        obs['free_ship']=report
+        return rates+ship_rates,obs
+    if ship_services is not None:
+        if len(y)!=64 or not physical_network or not free_cm or reduction or (ship_services['enabled'] and (free_ship is not None or not any(c.get('frame')=='base' for c in attached_initial))):raise ValueError('Ship service state needs common 64D plant and locked vessel for connection')
+        if len(ship_services['state'])!=(14 if ship_services.get('gas') else 2):raise ValueError('Invalid ship service state')
+    service_size=len(ship_services['state']) if ship_services is not None else 0
+    def evaluate_services(full,offset,water_dynamic=None):
+        plant=full[:-service_size];ss=full[-service_size:]
+        if free_ship is not None:
+            station=plant[:64];sr,report=ship_service_rates(station,ss,ship_services);rates,obs=evaluate_ship(plant,offset,water_dynamic)
+        else:
+            station=lift(plant,offset);sr,report=ship_service_rates(station,ss,ship_services)
+            rates,obs=coupled_rates(station,stage_environment(station,offset),angle,fan,params,torque=torque,control=control,resource_faults=active_faults,engineering=None,spatial_command=spatial_at(offset),ship_link=report if ship_services['enabled'] else None,water_dynamic=water_dynamic)
+            rates=project(rates)
+        obs['ship_services']=report
+        return rates+sr,obs
+    if water_drive is not None and not (physical_network and len(y)==64 and free_cm and not reduction and step<=.0125):raise ValueError('Dynamic water requires common 64D and step <= .0125 s')
+    if type(water_spatial) is not bool:raise ValueError('Invalid spatial water configuration')
+    if water_spatial and (not physical_network or len(y)!=64 or reduction or step>.0125 or water_drive is None or len(water_drive)!=14 or free_ship is not None or ship_services is not None or attached_initial or not free_cm):raise ValueError('Spatial water requires standalone free COM station and distributed water')
+    water_geometry=water_spatial_prepare(y) if water_spatial else None
+    def split_water(v):
+        return (v[:-len(water_drive)],v[-len(water_drive):]) if water_drive is not None else (v,None)
+    def rhs(v,offset):
+        plant,water=split_water(v)
+        if water_geometry is not None:
+            rates,obs=coupled_rates(plant,stage_environment(plant,offset),angle,fan,params,torque=torque,control=control,resource_faults=active_faults,spatial_command=spatial_at(offset),water_spatial=water_geometry,water_state=water)
+            return rates+obs['water_drive']['spatial_state_rates']
+        wr,report=water_drive_rates(water,plant[:64],active_faults) if water is not None else ([],None)
+        if ship_services is not None:rates=evaluate_services(plant,offset,report)[0]
+        elif free_ship is not None:rates=evaluate_ship(plant,offset,report)[0]
+        else:rates=base_rhs(plant,offset,report)
+        return rates+wr
+    y=project(y)+(list(free_ship['state']) if free_ship is not None else [])+(list(ship_services['state']) if ship_services is not None else [])+(list(water_drive) if water_drive is not None else [])
     def sample():
-        full=lift(y,dt);_,obs=coupled_rates(full,stage_environment(full,dt),angle,fan,params,torque=torque,control=control,resource_faults=active_faults,engineering=engineering_path(dt) if engineering_path else None,spatial_command=spatial_at(dt));lon,lat,h=geodetic(to_fixed(full[:3],t+dt))
-        return {'dt':dt,'state':full,'lon':lon,'lat':lat,'alt_km':h,'observations':obs}
+        combined,water=split_water(y);report=water_drive_rates(water,combined[:64],active_faults)[1] if water is not None else None
+        plant=combined[:-service_size] if ship_services is not None else combined
+        full=plant[:64] if free_ship is not None else lift(plant,dt)
+        if water_geometry is not None:_,obs=coupled_rates(full,stage_environment(full,dt),angle,fan,params,torque=torque,control=control,resource_faults=active_faults,spatial_command=spatial_at(dt),water_spatial=water_geometry,water_state=water)
+        elif ship_services is not None:_,obs=evaluate_services(combined,dt,report)
+        elif free_ship is not None:_,obs=evaluate_ship(plant,dt,report)
+        else:_,obs=coupled_rates(full,stage_environment(full,dt),angle,fan,params,torque=torque,control=control,resource_faults=active_faults,engineering=engineering_path(dt) if engineering_path else None,spatial_command=spatial_at(dt),water_dynamic=report)
+        lon,lat,h=geodetic(to_fixed(full[:3],t+dt))
+        return {'dt':dt,'state':full,'lon':lon,'lat':lat,'alt_km':h,'observations':obs,**({'free_ship_state':plant[64:]} if free_ship is not None else {}),**({'ship_services_state':combined[-service_size:]} if ship_services is not None else {}),**({'water_drive_state':water} if water is not None else {})}
     # All stages of one RK4 step use the same physical flux regime. Split
     # exactly at the command epoch; never integrate across a discontinuity.
     plan=fault_plan or [(0.,{})]
@@ -3166,18 +4467,11 @@ def _workspace_replay(api,seal):
 
 @lru_cache(maxsize=1)
 def workspace_certificate():
-    import os,subprocess,json
     with WORKSPACE_LOCK:
-        ready=atlas_readiness()
-        if ready['status']!='INPUT_READY':raise ValueError(ready['detail'])
-        root,python=atlas_location();env=dict(os.environ);env.pop('PYTHONPATH',None);env.pop('PYTHONHOME',None)
-        if not env.get('PHI_STATE_DIR'):env['PHI_STATE_DIR']=str(root.parent/'research_state')
-        with ATLAS_LOCK:
-            result=subprocess.run([python,'-I','-B',str(Path(__file__).resolve()),'--atlas-worker',str(root)],input=json.dumps({'task':'workspace_replay'}),text=True,capture_output=True,timeout=180,cwd=str(root),env=env)
-        if result.returncode:raise ValueError('Replay Atlas: '+result.stderr.strip().splitlines()[-1][:500])
-        out=json.loads(result.stdout)
+        out=atlas_worker_call({'task':'workspace_replay'},180)
         if out.get('status')!='PASS_WORKSPACE_REPLAY':raise ValueError('Нет нативного разрешения на исполнение')
         return out
+
 
 def workspace_terms(terms,values):
     from fractions import Fraction
@@ -3205,6 +4499,8 @@ def workspace_run(req):
     if not isinstance(req,dict) or req.get('mode')!='study':raise ValueError('Только учебный физический контур')
     op=req.get('op');t=float(req.get('t',WORKSPACE_EPOCH))
     if not m.isfinite(t):raise ValueError('Некорректная эпоха')
+    if op=='material_pressure':return material_pressure_preview(req)
+    if op=='hydraulic_network':return hydraulic_network_preview(req)
     if op=='catalog':return {'catalog':workspace_catalog()[0],'atlas':atlas_readiness(),'scope':'Инвентаризация приложений; не все результаты имеют физический runtime.'}
     if atlas_readiness()['status']!='INPUT_READY':raise ValueError('Atlas недоступен; исполнение сертификата остановлено')
     cert=workspace_certificate();provenance={'seal':cert['seal'],'digests':cert['digests'],'status':cert['status']}
@@ -3452,15 +4748,8 @@ def _traffic_replay(api,seal):
 
 @lru_cache(maxsize=1)
 def traffic_certificate():
-    import os,subprocess,json
-    root,python=atlas_location();ready=atlas_readiness()
-    if ready['status']!='INPUT_READY':raise ValueError(ready['detail'])
-    env=dict(os.environ);env.pop('PYTHONPATH',None);env.pop('PYTHONHOME',None);env.setdefault('PHI_STATE_DIR',str(root.parent/'research_state'))
-    with ATLAS_LOCK:
-        r=subprocess.run([python,'-I','-B',str(Path(__file__).resolve()),'--atlas-worker',str(root)],input=json.dumps({'task':'traffic_replay'}),text=True,capture_output=True,timeout=90,cwd=str(root),env=env)
-    if r.returncode:raise ValueError('Atlas: '+(r.stderr.strip().splitlines()[-1] if r.stderr.strip() else 'worker failed')[:400])
-    z=json.loads(r.stdout)
-    if z['status']!='PASS_TRAFFIC_KINEMATIC_REPLAY':raise ValueError('Atlas replay failed')
+    z=atlas_worker_call({'task':'traffic_replay'},90)
+    if z.get('status')!='PASS_TRAFFIC_KINEMATIC_REPLAY':raise ValueError('Atlas replay failed')
     return z
 
 def _traffic_continuous_replay(api,seal):
@@ -3496,15 +4785,8 @@ def _traffic_continuous_replay(api,seal):
 
 @lru_cache(maxsize=1)
 def traffic_continuous_certificate():
-    import os,subprocess,json
-    root,python=atlas_location();ready=atlas_readiness()
-    if ready['status']!='INPUT_READY':raise ValueError(ready['detail'])
-    env=dict(os.environ);env.pop('PYTHONPATH',None);env.pop('PYTHONHOME',None);env.setdefault('PHI_STATE_DIR',str(root.parent/'research_state'))
-    with ATLAS_LOCK:
-        r=subprocess.run([python,'-I','-B',str(Path(__file__).resolve()),'--atlas-worker',str(root)],input=json.dumps({'task':'traffic_continuous_replay'}),text=True,capture_output=True,timeout=90,cwd=str(root),env=env)
-    if r.returncode:raise ValueError('Atlas: '+(r.stderr.strip().splitlines()[-1] if r.stderr.strip() else 'worker failed')[:400])
-    z=json.loads(r.stdout)
-    if z['status']!='PASS_NATIVE_CUBIC_CONTROLS':raise ValueError('Atlas continuous replay failed')
+    z=atlas_worker_call({'task':'traffic_continuous_replay'},90)
+    if z.get('status')!='PASS_NATIVE_CUBIC_CONTROLS':raise ValueError('Atlas continuous replay failed')
     return z
 
 
@@ -3797,15 +5079,8 @@ def _traffic_rank(api,seal,req):
     return {'status':'PASS_FINITE_GEOMETRY_RANK','certificate':cert,'replay':replay,'support':selected,'costs':[str(x) for x in costs],'seal':seal['status']}
 
 def traffic_rank(costs):
-    import os,subprocess,json
-    root,python=atlas_location();ready=atlas_readiness()
-    if ready['status']!='INPUT_READY':raise ValueError(ready['detail'])
-    env=dict(os.environ);env.pop('PYTHONPATH',None);env.pop('PYTHONHOME',None);env.setdefault('PHI_STATE_DIR',str(root.parent/'research_state'))
-    with ATLAS_LOCK:
-        r=subprocess.run([python,'-I','-B',str(Path(__file__).resolve()),'--atlas-worker',str(root)],input=json.dumps({'task':'traffic_rank','costs':costs}),text=True,capture_output=True,timeout=90,cwd=str(root),env=env)
-    if r.returncode:raise ValueError('Atlas: '+(r.stderr.strip().splitlines()[-1] if r.stderr.strip() else 'worker failed')[:400])
-    z=json.loads(r.stdout)
-    if z['status']!='PASS_FINITE_GEOMETRY_RANK':raise ValueError('Atlas comparison failed')
+    z=atlas_worker_call({'task':'traffic_rank','costs':costs},90)
+    if z.get('status')!='PASS_FINITE_GEOMETRY_RANK':raise ValueError('Atlas comparison failed')
     return z
 
 def traffic_plan_set(obj,catalog=None,gate_km=10.,step=60.,progress=None):
@@ -3936,4 +5211,10 @@ def traffic_pc_linear(req):
 
 if __name__=='__main__':
     import sys,json
-    if len(sys.argv)==3 and sys.argv[1]=='--atlas-worker':print(json.dumps(_atlas_worker(sys.argv[2]),ensure_ascii=False,allow_nan=False))
+    if len(sys.argv)==3 and sys.argv[1]=='--atlas-worker':
+        import os
+        state_root=Path(os.environ.get('PHI_STATE_DIR') or (Path(os.environ.get('XDG_STATE_HOME') or Path.home()/'.local/state')/'phi-compiler')).expanduser().resolve()
+        state_root.mkdir(parents=True,exist_ok=True)
+        os.environ['PHI_STATE_DIR']=str(state_root)
+        with runtime_lease(state_root,'Atlas / научная память RSO'):
+            print(json.dumps(_atlas_worker(sys.argv[2]),ensure_ascii=False,allow_nan=False))

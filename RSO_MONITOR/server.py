@@ -4,6 +4,7 @@ from pathlib import Path
 import json,sys,math,core,threading,webbrowser,hashlib,time,gzip,sqlite3,os,struct,functools,queue,socket,ssl
 from datetime import datetime,timezone,timedelta
 from contextlib import closing
+from copy import deepcopy
 from urllib.parse import urlsplit
 from fetch_assets import valid_tle
 ROOT=Path(__file__).resolve().parent
@@ -160,12 +161,7 @@ def spatial_session(req, path=None):
             z['dt']+=elapsed;z['arm']=z['observations']['spatial_arm']
         last=samples[-1];new={'schema':'rso-spatial-checkpoint-v1','release':'R50','attached':cmd['attached'],'last_topology_event':old.get('last_topology_event') if old else None,'released':old.get('released',[]) if old else [],'revision':uuid.uuid4().hex,'elapsed':elapsed+4,'contact':contact,'free_cm':free_cm,'target':target,'state':last['state'],'environment':r['environment'],'last':last}
         # Commit only after the complete successful integration; one atomic file.
-        tmp=path.with_suffix('.tmp')
-        try:
-            with tmp.open('w') as f:json.dump(new,f,ensure_ascii=False,allow_nan=False);f.flush();os.fsync(f.fileno())
-            os.replace(tmp,path)
-        finally:
-            if tmp.exists():tmp.unlink()
+        resource_save(path,new)
         return result(new,samples)
 
 # R58: one checkpoint, optional server-owned simulation clock, same integrator.
@@ -239,6 +235,14 @@ def resource_fdir(row,physical=False,thermal=False):
     if o.get('equipment_battery_branches',2)<2:alarm('battery','АКБ: отсутствует резервная ветвь','warning')
     if o.get('thermal_priority_shed_w',0.)>0:alarm('thermal_priority','Термоконтроль: тепловое ограничение неприоритетной нагрузки','warning')
     if o.get('shed_w',0.)>0:alarm('shed','Электроснабжение: ограничение неприоритетной нагрузки','warning')
+    h=o.get('water_drive')
+    if h is not None:
+        if h['primary_command']==0 and h['reserve_command']>0:alarm('water_reserve_active','Водяной контур: основной насос отключён, резерв выбран','warning')
+        elif h['primary_command']==0 and h['reserve_command']==0:alarm('water_drive_off','Водяной контур: обе команды насосов отключены; выбег продолжается','warning')
+        ring=h.get('pressure_ring')
+        if ring:
+            for i,p in enumerate(ring['node_pressure_pa']):
+                if p<core.WATER_PRESSURE['warn_low_pa'] or p>core.WATER_PRESSURE['warn_high_pa']:alarm('water_pressure_node_'+str(i+1),'Водяной контур: узел '+str(i+1)+' вне учебного диапазона давления 50–150 кПа на отсчёте','warning')
     if o.get('thermal_control_fraction',1.)>0 and 'equipment_thermal_fraction' in o:
         d=o.get('thermal_control_fraction',1.)
         if physical:
@@ -266,6 +270,13 @@ def resource_migrate(z):
         z['maintenance_evidence']={}
         z['maintenance']={k:min(v,6) for k,v in z.get('maintenance',{}).items()}
     if 'alarms' not in z:z['alarms']=resource_alarm_update({},[z['last']],z.get('physical_network',False),z.get('thermal_network',False))
+    # R74 checkpoints predate DPO and the expanded navigation report. Rebuild
+    # only the derived observation, not the physical state or epoch.
+    ship=z.get('free_ship');report=z.get('last',{}).get('observations',{}).get('free_ship',{})
+    if ship and ('dpo' not in report or 'ship_center_body_m' not in report or 'capture_ready' not in report):
+        cmd={'attached':z.get('attached',[])}
+        _,_,derived=core.ship_contact_rates(z['state'],ship['state'],z['environment'],cmd,ship)
+        z['last']={**z['last'],'observations':{**z['last']['observations'],'free_ship':derived}}
     return z
 
 def resource_save(path,new):
@@ -277,11 +288,12 @@ def resource_save(path,new):
     finally:
         if os.path.exists(tmp):os.unlink(tmp)
 
-def resource_session(req,path=None,*,_clock_worker=False):
+def resource_session(req,path=None,*,_clock_worker=False,_qualification_fixture=False):
     import os,uuid,tempfile
     path=Path(path or RESOURCE_STATE).resolve()
     if not isinstance(req,dict) or req.get('mode')!='study':raise ValueError('Только учебный аппарат')
     op=req.get('op')
+    if op=='session_dock_ship' and not _qualification_fixture:raise ValueError('Используйте свободный корабль и подтверждённую геометрию; идеальный ввод оставлен только для квалификации')
     if op=='session_pause':
         if set(req)!={'mode','op'}:raise ValueError('Некорректная пауза')
         with RESOURCE_CLOCK_LOCK:
@@ -304,23 +316,142 @@ def resource_session(req,path=None,*,_clock_worker=False):
     if op=='session_status':
         if set(req)!={'mode','op'}:raise ValueError('Некорректный запрос часов')
         op='session_load'
-    allowed={'mode','op','revision','alarm'} if op=='session_ack' else {'mode','op'} if op=='session_load'  else {'mode','op','revision','faults','maintenance','cancel_maintenance','arm_target','fan','target','torque_limit'} if op=='session_advance' else {'mode','op','revision','t','angle','fan','target','torque_limit','faults','live_equipment','live_arm','arm_target','thermal_network','priority_load','practical_exam','distributed_network','physical_network'}
-    if op not in ('session_load','session_start','session_reset','session_advance','session_ack') or set(req)-allowed:raise ValueError('Некорректная команда связанного сеанса')
+    ship_event=op in ('session_dock_ship','session_undock_ship','session_stage_ship','session_soft_capture','session_lock_ship','session_ship_services','session_ship_gas')
+    topology=ship_event or op in ('session_capture_cargos','session_release_cargos')
+    allowed=({'mode','op','revision'} | ({'mass','mass2','approach','tangent'} if op=='session_capture_cargos' else {'enabled','parameters'} if op=='session_ship_services' else {'action','parameters'} if op=='session_ship_gas' else {'ship','port','offset','relative_velocity','relative_spin'} if op=='session_dock_ship' else {'ship','port','offset','relative_velocity','relative_spin','gap'} if op=='session_stage_ship' else set())) if topology else {'mode','op','revision','alarm'} if op=='session_ack' else {'mode','op'} if op=='session_load'  else {'mode','op','revision','faults','maintenance','cancel_maintenance','arm_target','fan','target','torque_limit','water_drive','math_guard'} if op=='session_advance' else {'mode','op','revision','duration'} if op=='session_ship_coast' else {'mode','op','revision','axes','failed','duration'} if op=='session_ship_pulse' else {'mode','op','revision','t','angle','fan','target','torque_limit','faults','live_equipment','live_arm','arm_target','thermal_network','priority_load','practical_exam','distributed_network','physical_network','water_drive','math_guard'}
+    if op not in ('session_load','session_start','session_reset','session_advance','session_ack','session_capture_cargos','session_release_cargos','session_dock_ship','session_undock_ship','session_stage_ship','session_soft_capture','session_lock_ship','session_ship_services','session_ship_gas','session_ship_pulse','session_ship_coast') or set(req)-allowed:raise ValueError('Некорректная команда связанного сеанса')
     with RESOURCE_LOCK:
         if op!='session_load' and not _clock_worker and resource_clock_info(path)['running']:raise ValueError('Сначала поставьте серверные часы на паузу')
         prior=resource_migrate(json.loads(path.read_text())) if path.exists() else None
         if prior and (prior.get('schema') not in ('rso-resource-checkpoint-v1','rso-resource-checkpoint-v2','rso-resource-checkpoint-v3','rso-resource-checkpoint-v4','rso-resource-checkpoint-v5') or len(prior.get('state',[]))!=((58 if prior.get('live_arm',False) else 44 if prior.get('live_equipment',False) else 35)+(2 if prior.get('thermal_network',False) else 0)+(4 if prior.get('distributed_network',False) else 0))):raise ValueError('Несовместимое сохранённое состояние')
         def result(z,rows):
-            return {'case':'resource_session','clock':resource_clock_info(path),'title':'Связанный аппарат · R61' if z.get('physical_network') else 'Связанный аппарат · R60' if z.get('distributed_network') else 'Связанный аппарат · R59' if z.get('thermal_network') else 'Связанный аппарат · R58' if z.get('live_equipment') else 'Связанный аппарат · R57','revision':z['revision'],'epoch':z['epoch'],'elapsed':z['elapsed'],'dimensions':len(z['state']),'observed':rows,'faults':z['faults'],'live_equipment':z.get('live_equipment',False),'live_arm':z.get('live_arm',False),'thermal_network':z.get('thermal_network',False),'distributed_network':z.get('distributed_network',False),'physical_network':z.get('physical_network',False),'priority_load':z.get('priority_load',False),'assessment':z.get('assessment'),'arm_target':z.get('arm_target'),'step_duration':4 if z.get('live_arm') else 10,'maintenance':z.get('maintenance',{}),'maintenance_evidence':z.get('maintenance_evidence',{}),'alarms':z.get('alarms',{}),'config':z.get('config',{}),'last_action':z.get('last_action'),'scope':('Учебный аппарат; динамическая полутень, оборудование, шаг '+('0,0125 с' if z.get('live_arm') else '1 с')+'; остановка при выходе из области модели; не ТМИ, не полётный допуск' if z.get('live_equipment') else 'Учебный аппарат; фиксированное Солнце/режим тени; до 300 с; шаг 1 с; не ТМИ, не полётный допуск'),'certified':False}
+            return {'case':'resource_session','clock':resource_clock_info(path),'title':'Единый физический аппарат · '+core.RELEASE if z.get('physical_network') else 'Связанный аппарат · R60' if z.get('distributed_network') else 'Связанный аппарат · R59' if z.get('thermal_network') else 'Связанный аппарат · R58' if z.get('live_equipment') else 'Связанный аппарат · R57','revision':z['revision'],'epoch':z['epoch'],'elapsed':z['elapsed'],'state_epoch':z['epoch']+z['elapsed'],'attached':z.get('attached',[]),'released':z.get('released',[]),'last_topology_event':z.get('last_topology_event'),'dimensions':len(z['state'])+(len(z['free_ship']['state']) if z.get('free_ship') else 0)+(len(z['ship_services']['state']) if z.get('ship_services') else 0)+(len(z['water_drive']) if z.get('water_drive') is not None else 0),'free_ship':z.get('free_ship'),'ship_fixture':z.get('ship_fixture'),'ship_services':z.get('ship_services'),'water_drive':z.get('water_drive'),'water_spatial':z.get('water_spatial',False),'water_spatial_model':z.get('water_spatial_model'),'math_guard':z.get('math_guard'),'observed':rows,'faults':z['faults'],'live_equipment':z.get('live_equipment',False),'live_arm':z.get('live_arm',False),'thermal_network':z.get('thermal_network',False),'distributed_network':z.get('distributed_network',False),'physical_network':z.get('physical_network',False),'priority_load':z.get('priority_load',False),'assessment':z.get('assessment'),'arm_target':z.get('arm_target'),'step_duration':4 if z.get('live_arm') else 10,'maintenance':z.get('maintenance',{}),'maintenance_evidence':z.get('maintenance_evidence',{}),'alarms':z.get('alarms',{}),'config':z.get('config',{}),'last_action':z.get('last_action'),'scope':('Учебный аппарат; динамическая полутень, оборудование, шаг '+('0,0125 с' if z.get('live_arm') else '1 с')+'; остановка при выходе из области модели; не ТМИ, не полётный допуск' if z.get('live_equipment') else 'Учебный аппарат; фиксированное Солнце/режим тени; до 300 с; шаг 1 с; не ТМИ, не полётный допуск'),'certified':False}
+        if prior and prior.get('water_spatial') and prior.get('water_spatial_model')!=core.water_spatial_descriptor():raise ValueError('Spatial water model descriptor mismatch; no silent state migration')
         if op=='session_load':return result(prior,[prior['last']]) if prior else {'empty':True,'clock':resource_clock_info(path)}
         if op=='session_start' and prior:raise ValueError('Состояние уже существует: загрузите или сбросьте явно')
-        if op in ('session_reset','session_advance','session_ack') and (not prior or req.get('revision')!=prior['revision']):raise ValueError('Устаревшая ревизия; загрузите актуальное состояние')
+        if (topology or op in ('session_reset','session_advance','session_ack','session_ship_pulse','session_ship_coast')) and (not prior or req.get('revision')!=prior['revision']):raise ValueError('Устаревшая ревизия; загрузите актуальное состояние')
+        if topology:
+            if prior.get('water_spatial'):raise ValueError('Spatial water: contact and topology changes are not qualified; existing session unchanged')
+            if not (prior.get('physical_network') and prior.get('live_arm') and prior.get('free_cm') and len(prior['state'])==64):raise ValueError('R72: требуется свободный ресурсный аппарат R61 64D')
+            if prior.get('assessment') or any(0<c<7 for c in prior.get('maintenance',{}).values()):raise ValueError('R72: переход структуры недоступен при обслуживании/зачёте')
+            release=op in ('session_release_cargos','session_undock_ship');attached=prior.get('attached',[])
+            y=prior['state'];env=prior['environment']
+            free_ship=prior.get('free_ship');fixture=prior.get('ship_fixture')
+            at=prior['epoch']+prior['elapsed'];cfg=prior['config']
+            cmd={'target_rad':[math.radians(a) for a in prior['arm_target']],'normal':[0.,1.,0.],'plane_m':0.,'contact':False,'free_cm':True,'attached':attached}
+            services=prior.get('ship_services')
+            def water_report(state):return core.water_drive_rates(prior['water_drive'],state,prior['faults'])[1] if prior.get('water_drive') is not None else None
+            if op=='session_ship_gas':
+                if free_ship or not fixture or not fixture.get('retained') or not any(c.get('frame')=='base' for c in attached):raise ValueError('Gas fixture requires a retained locked vessel')
+                mass=next(c['mass'] for c in attached if c.get('frame')=='base')
+                services=core.ship_gas_command(services,req.get('action'),req.get('parameters'),prior['elapsed'],mass)
+                _,report=core.ship_service_rates(y,services['state'],services)
+                e={**env,**core.solar_environment_at(at,y[:3])};ctrl=core.coupled_control(cfg['control'],4.)
+                _,obs=core.coupled_rates(y,e,cfg['angle'],cfg['fan'],control=ctrl,resource_faults=prior['faults'],spatial_command=cmd,ship_link=report if services['enabled'] else None,water_dynamic=water_report(y))
+                obs['ship_services']=report
+                last={**prior['last'],'observations':obs,'ship_services_state':services['state']}
+                new={**prior,'revision':uuid.uuid4().hex,'ship_services':services,'last':last}
+                resource_save(path,new);return result(new,[last])
+            if op=='session_ship_services':
+                if free_ship or not fixture or not fixture.get('retained') or not any(c.get('frame')=='base' for c in attached):raise ValueError('Тепло- и электропорты требуют замкнутой механической связи общего аппарата')
+                enabled=req.get('enabled')
+                if type(enabled) is not bool:raise ValueError('Команда порта должна быть дискретной')
+                if services is None:
+                    if not enabled or not isinstance(req.get('parameters'),dict):raise ValueError('Сначала задайте исходный учебный запас корабля')
+                    services=core.ship_service_initial(req['parameters'])
+                else:
+                    if 'parameters' in req:raise ValueError('Нельзя сбрасывать существующий физический запас при переключении')
+                    services={**services,'enabled':enabled}
+                _,report=core.ship_service_rates(y,services['state'],services)
+                e={**env,**core.solar_environment_at(at,y[:3])};ctrl=core.coupled_control(cfg['control'],4.)
+                _,obs=core.coupled_rates(y,e,cfg['angle'],cfg['fan'],control=ctrl,resource_faults=prior['faults'],spatial_command=cmd,ship_link=report if enabled else None,water_dynamic=water_report(y))
+                obs['ship_services']=report
+                last={**prior['last'],'observations':obs,'ship_services_state':services['state']}
+                new={**prior,'revision':uuid.uuid4().hex,'ship_services':services,'last':last}
+                resource_save(path,new);return result(new,[last])
+            if services and services['enabled']:raise ValueError('Перед изменением механической структуры отключите тепло- и электропорты')
+            if release and ship_event and services and services.get('gas',{}).get('mode') not in (None,'isolated'):raise ValueError('Сначала изолируйте внутренний газовый клапан и завершите испытание')
+            if op=='session_stage_ship':
+                if free_ship or any(c.get('frame')=='base' for c in attached):raise ValueError('Корабль уже существует')
+                free_ship=core.ship_free_initial(y,env,attached,**{k:req.get(k) for k in ('ship','port','offset','relative_velocity','relative_spin','gap')})
+                _,contact,report=core.ship_contact_rates(y,free_ship['state'],env,cmd,free_ship)
+                e={**env,**core.solar_environment_at(at,y[:3])};ctrl=core.coupled_control(cfg['control'],4.)
+                _,obs=core.coupled_rates(y,e,cfg['angle'],cfg['fan'],control=ctrl,resource_faults=prior['faults'],spatial_command={**cmd,'external_contact':contact},water_dynamic=water_report(y));obs['free_ship']=report
+                last={**prior['last'],'observations':obs,'free_ship_state':free_ship['state']}
+                new={**prior,'revision':uuid.uuid4().hex,'free_ship':free_ship,'last':last,'ship_fixture':None}
+                resource_save(path,new);return result(new,[last])
+            if op=='session_soft_capture':
+                if not free_ship:raise ValueError('Нет свободного корабля')
+                free_ship=core.ship_latch_engage(y,env,cmd,free_ship)
+                _,contact,report=core.ship_contact_rates(y,free_ship['state'],env,cmd,free_ship)
+                e={**env,**core.solar_environment_at(at,y[:3])};ctrl=core.coupled_control(cfg['control'],4.)
+                _,obs=core.coupled_rates(y,e,cfg['angle'],cfg['fan'],control=ctrl,resource_faults=prior['faults'],spatial_command={**cmd,'external_contact':contact},water_dynamic=water_report(y));obs['free_ship']=report
+                if services:_,obs['ship_services']=core.ship_service_rates(y,services['state'],services)
+                last={**prior['last'],'observations':obs}
+                new={**prior,'revision':uuid.uuid4().hex,'free_ship':free_ship,'last':last,'last_topology_event':{'kind':'ship_soft_capture','epoch':at,'elapsed':prior['elapsed'],'pre_revision':prior['revision'],'geometry_evidence':report}}
+                resource_save(path,new);return result(new,[last])
+            if free_ship and op not in ('session_lock_ship',):raise ValueError('Сначала завершите взаимодействие свободного корабля; топология не меняется в обход контакта')
+            if op=='session_undock_ship' and fixture is None and not _qualification_fixture:
+                # Migrate an older ideal-lock checkpoint only when its saved
+                # port is still available. No guessed mount geometry.
+                body=next((c for c in attached if c.get('frame')=='base'),None);ev=prior.get('last_topology_event') or {}
+                port=ev.get('port_body_m') if ev.get('kind')=='ship_ideal_lock' else None
+                if not body or not port:raise ValueError('Историческое состояние без паспорта порта: продолжите отдельный опыт или явно начните новый общий сеанс')
+                offset=core.sub(port,body['center_base_m']);length=core.norm(offset)
+                if length<.1:raise ValueError('Нет подтверждённой геометрии старого порта')
+                fixture={'ship':body['ship'],'port':port,'offset':offset,'normal':core.scale(offset,-1./length)}
+            if op=='session_lock_ship':
+                if not free_ship:raise ValueError('Нет свободного корабля')
+                if not free_ship.get('latch') and not _qualification_fixture:raise ValueError('Сначала мягкий захват на фактическом контакте')
+                change=core.ship_lock_from_free(y,env,attached,cmd,free_ship)
+                fixture={k:free_ship[k] for k in ('ship','port','offset','normal')};fixture['powered']=len(free_ship['state'])==15;fixture['failed']=free_ship.get('failed',[]);fixture['dissipated_j']=free_ship['state'][13]+change['event'].get('retained_spring_heat_j',0.);fixture['locked_elastic_j']=change['event'].get('locked_elastic_j',0.);fixture['retained']=bool(free_ship.get('latch'));free_ship=None
+            elif ship_event:
+                change=core.station_ship_transition(y,env,attached,req.get('ship'),release=release,port=req.get('port'),offset=req.get('offset'),relative_velocity=req.get('relative_velocity'),relative_spin=req.get('relative_spin'))
+                if release:change['event']['kind']='ship_ideal_release'
+                if release and fixture:
+                    body=change['released'][-1];free_ship=core.ship_free_release(body,env,fixture)
+                    if 'locked_elastic_j' in fixture:
+                        _,_,o=core.ship_contact_rates(change['state'],free_ship['state'],env,{'attached':change['attached']},free_ship)
+                        if abs(o['elastic_j']-fixture['locked_elastic_j'])>1e-7:raise ValueError('Энергия восстановленной контактной геометрии не совпадает с сохранённой')
+                        change['event']['released_elastic_j']=o['elastic_j']
+                        free_ship.pop('locked_elastic_j',None)
+                    fixture=None
+            else:
+                if not release and any(c.get('frame','tool')=='tool' for c in attached):raise ValueError('R72: сначала освободите ранее закреплённые учебные грузы')
+                cargos=_topology_cargos(req,prior,release)
+                change=core.arm_topology_transition(y,env,attached,cargos,release=release)
+            at=prior['epoch']+prior['elapsed'];state=change['state'];cfg=prior['config']
+            cmd={'target_rad':[math.radians(a) for a in prior['arm_target']],'normal':[0.,1.,0.],'plane_m':0.,'contact':False,'free_cm':True,'attached':change['attached']}
+            # Post-event rate evaluation in the ACTUAL current environment and switched network.
+            e={**env,**core.solar_environment_at(at,state[:3])}
+            ctrl=core.coupled_control(cfg['control'],4.)
+            _,obs=core.coupled_rates(state,e,cfg['angle'],cfg['fan'],control=ctrl,resource_faults=prior['faults'],spatial_command=cmd,water_dynamic=water_report(state))
+            if free_ship:
+                _,_,obs['free_ship']=core.ship_contact_rates(state,free_ship['state'],env,cmd,free_ship)
+            if services:_,obs['ship_services']=core.ship_service_rates(state,services['state'],services)
+            lon,lat,h=core.geodetic(core.to_fixed(state[:3],at))
+            last={'dt':prior['elapsed'],'state':state,'lon':lon,'lat':lat,'alt_km':h,'observations':obs,**({'free_ship_state':free_ship['state']} if free_ship else {}),**({'ship_services_state':services['state']} if services else {}),**({'water_drive_state':prior['water_drive']} if prior.get('water_drive') is not None else {})}
+            event={k:v for k,v in change['event'].items() if k!='impulse'};event.update(epoch=at,elapsed=prior['elapsed'],pre_revision=prior['revision'])
+            for c in change['released']:c['epoch']=at
+            new={**prior,'revision':uuid.uuid4().hex,'state':state,'last':last,'attached':change['attached'],'free_ship':free_ship,'ship_fixture':fixture,'last_topology_event':event,'released':prior.get('released',[])+change['released'],'alarms':resource_alarm_update(prior.get('alarms',{}),[last],True,True)}
+            resource_save(path,new);return result(new,[last])
         if op=='session_ack':
             key=req.get('alarm');alarm=prior['alarms'].get(key) if isinstance(key,str) else None
             if not alarm or not alarm['active']:raise ValueError('Нет активного предупреждения')
             alarm.update(acknowledged=True,ack_s=prior['elapsed']);prior['revision']=uuid.uuid4().hex
             resource_save(path,prior);return result(prior,[prior['last']])
-        old=prior if op=='session_advance' else None
+        old=prior if op in ('session_advance','session_ship_pulse','session_ship_coast') else None
+        coast=None
+        if op=='session_ship_coast':
+            coast=req.get('duration')
+            if not old.get('free_ship') or type(coast) not in (int,float) or not .25<=coast<=4 or old.get('assessment') or any(0<c<7 for c in old.get('maintenance',{}).values()):raise ValueError('Свободный корабль: шаг .25–4 с вне обслуживания/зачёта')
+        pulse=None
+        if op=='session_ship_pulse':
+            if not old.get('free_ship') or old['free_ship'].get('latch') or old.get('assessment') or any(0<c<7 for c in old.get('maintenance',{}).values()):raise ValueError('DPO requires free ship, outside maintenance/exam')
+            import copy
+            old=copy.deepcopy(old);ship=old['free_ship'];pulse=core.ship_dpo_allocate(ship,req.get('axes'),req.get('failed'),req.get('duration'))
+            if len(ship['state'])==14:ship['state'].append(0.)
+            ship['failed']=pulse['failed'];ship['pulse']=pulse
         live=old.get('live_equipment',False) if old else req.get('live_equipment',False)
         arm=old.get('live_arm',False) if old else req.get('live_arm',False)
         thermal=old.get('thermal_network',False) if old else req.get('thermal_network',False)
@@ -385,9 +516,32 @@ def resource_session(req,path=None,*,_clock_worker=False):
         if not live and elapsed+10>300:raise ValueError('Конец учебного интервала 300 с; необходимо отдельное исследование смены среды')
         # The established R46 equipment path at rest; no independent resource solver.
         idle=core.engineering_motion(core.ARM_INITIAL,core.ARM_INITIAL,0.) if live and not arm else None
-        segment=4. if arm else 10.
-        cmd={'target_rad':[math.radians(a) for a in target_arm],'normal':[0.,1.,0.],'plane_m':0.,'contact':False,'free_cm':True,'attached':[]} if arm else None
-        r=core.coupled_preview(epoch+elapsed,config['angle'],config['fan'],segment,step=.0125 if arm else 1.,control=config['control'],sample_times=list(range(1,int(segment))),fault_plan=[(0.,faults)],resource_checkpoint=old if not arm else None,engineering_path=(lambda t:idle) if idle is not None else None,spatial_path=(lambda t:cmd) if arm else None,spatial_checkpoint=old if arm else None,live_environment=live,thermal_network=thermal,priority_load=priority,distributed_network=distributed,physical_network=physical)
+        segment=pulse['duration_s'] if pulse else coast if coast is not None else 4. if arm else 10.
+        cmd={'target_rad':[math.radians(a) for a in target_arm],'normal':[0.,1.,0.],'plane_m':0.,'contact':False,'free_cm':True,'attached':old.get('attached',[]) if old else []} if arm else None
+        water_drive=old.get('water_drive') if old else None
+        water_spatial=old.get('water_spatial',False) if old else False
+        if 'water_drive' in req:
+            if req['water_drive'] is not True and req['water_drive'] not in ('distributed','spatial'):raise ValueError('Dynamic water: invalid configuration')
+            if req['water_drive']=='spatial':
+                if old:raise ValueError('Spatial water requires explicit new session; migration of moving momentum not qualified')
+                water_spatial=True
+            refine=req['water_drive'] in ('distributed','spatial')
+            if water_drive is not None and (not refine or len(water_drive)!=7):raise ValueError('Dynamic water already initialized in requested configuration')
+            if not (physical and arm and not exam) or any(0<c<7 for c in counts.values()):raise ValueError('Dynamic water requires physical 64D outside maintenance/exam')
+            if water_drive is not None:
+                water_drive=core.water_pressure_refine(water_drive)
+            elif old:
+                o=old['last']['observations'];n=o.get('water_hydraulic_network',{})
+                if any(o.get(k) != 0. for k in ('water_coolant_flow_kg_s','water_coolant_pump_w')) or any(n.get(k)!=0. for k in ('primary','reserve','bypass')):raise ValueError('Stop both water pumps before enabling dynamic drive; no kinetic energy reset')
+                # Preserve actual old valve positions, not targets of new command.
+                water_drive=core.water_drive_initial(old['faults'])
+            else:water_drive=core.water_drive_initial(faults)
+            if refine and len(water_drive)==7:water_drive=core.water_pressure_refine(water_drive)
+        guard=bool(old and old.get('math_guard')) or req.get('math_guard',False)
+        if 'math_guard' in req and req['math_guard'] is not True:raise ValueError('R87 guard opt-in must be true; explicit reset to remove')
+        if guard and (not water_spatial or not physical or not arm or (old and (old.get('attached') or old.get('free_ship') or old.get('ship_services')))):raise ValueError('R87 guard requires undocked 78D spatial water')
+        if guard:core.physical_binding()
+        r=core.coupled_preview(epoch+elapsed,config['angle'],config['fan'],segment,step=.0125 if arm else 1.,control=config['control'],sample_times=list(range(1,int(segment))),fault_plan=[(0.,faults)],resource_checkpoint=old if not arm else None,engineering_path=(lambda t:idle) if idle is not None else None,spatial_path=(lambda t:cmd) if arm else None,spatial_checkpoint=old if arm else None,live_environment=live,thermal_network=thermal,priority_load=priority,distributed_network=distributed,physical_network=physical,free_ship=old.get('free_ship') if old else None,ship_services=old.get('ship_services') if old else None,water_drive=water_drive,water_spatial=water_spatial)
         if 'maintenance' in req and last_action['op']=='verify':
             k=last_action['device'];checks=[resource_evidence(k,row['observations'],physical,thermal) for row in r['samples']]
             if not all(c['verified'] for c in checks):raise ValueError('Расчётная проверка восстановленного потока не пройдена: '+json.dumps(checks[-1]['values'],ensure_ascii=False))
@@ -411,7 +565,15 @@ def resource_session(req,path=None,*,_clock_worker=False):
             exam.update(violations=sorted(violations),completed_actions=sum(counts.values()))
             if violations:exam.update(status='FAIL_SCOPED',finished_s=elapsed+segment)
             elif all(counts.get(k)==len(WORKSHOP_MAINTENANCE) for k in LINKED_DEVICES):exam.update(status='PASS_SCOPED',finished_s=elapsed+segment)
-        last=rows[-1];new={'schema':'rso-resource-checkpoint-v5' if physical else 'rso-resource-checkpoint-v4' if distributed else 'rso-resource-checkpoint-v3' if thermal else 'rso-resource-checkpoint-v2' if live else 'rso-resource-checkpoint-v1','live_equipment':live,'live_arm':arm,'thermal_network':thermal,'distributed_network':distributed,'physical_network':physical,'priority_load':priority,'assessment':exam,'arm_target':target_arm if arm else None,'free_cm':arm,'attached':[],'maintenance':counts,'maintenance_evidence':evidence,'alarms':resource_alarm_update(old.get('alarms',{}) if old else {},rows,physical,thermal),'last_action':last_action,'revision':uuid.uuid4().hex,'epoch':epoch,'elapsed':elapsed+segment,'config':config,'faults':faults,'state':last['state'],'environment':r['environment'],'last':last}
+        last=rows[-1];new={'schema':'rso-resource-checkpoint-v5' if physical else 'rso-resource-checkpoint-v4' if distributed else 'rso-resource-checkpoint-v3' if thermal else 'rso-resource-checkpoint-v2' if live else 'rso-resource-checkpoint-v1','live_equipment':live,'live_arm':arm,'thermal_network':thermal,'distributed_network':distributed,'physical_network':physical,'priority_load':priority,'assessment':exam,'arm_target':target_arm if arm else None,'free_cm':arm,'attached':cmd['attached'] if arm else [],'last_topology_event':old.get('last_topology_event') if old else None,'released':old.get('released',[]) if old else [],'maintenance':counts,'maintenance_evidence':evidence,'alarms':resource_alarm_update(old.get('alarms',{}) if old else {},rows,physical,thermal),'last_action':last_action,'revision':uuid.uuid4().hex,'epoch':epoch,'elapsed':elapsed+segment,'config':config,'faults':faults,'state':last['state'],'environment':r['environment'],'last':last,'free_ship':({**old['free_ship'],'state':last['free_ship_state']} if old and old.get('free_ship') else None),'ship_fixture':old.get('ship_fixture') if old else None,'ship_services':({**old['ship_services'],'state':last['ship_services_state']} if old and old.get('ship_services') else None)}
+        if water_drive is not None:new['water_drive']=last['water_drive_state']
+        if water_spatial:new.update(water_spatial=True,water_spatial_model=core.water_spatial_descriptor())
+        if guard:new['math_guard']=core.physical_binding_check(rows,old,faults=faults,expected_times=[elapsed]+[elapsed+i for i in range(1,int(segment))]+[elapsed+segment])
+        if pulse:
+            new['free_ship'].pop('pulse',None);new['free_ship']['last_pulse']=pulse
+            # End-of-pulse observation must show zero thrust; preserve the executed command separately.
+            new['last']['observations']['free_ship']['last_pulse']=pulse
+            new['last']['observations']['free_ship']['dpo']=core.ship_dpo_allocate(new['free_ship'],[0.]*6,new['free_ship']['failed'],1.)
         resource_save(path,new)
         if op in ('session_start','session_reset'):
             with RESOURCE_CLOCK_LOCK:
@@ -424,8 +586,24 @@ def _spatial_weld_cargos(model,v,attached,mass,mass2,approach,tangent):
     import numpy as np
     cargos=[]
     for i,mm in enumerate([mass]+([mass2] if mass2 else [])):
-        shift=2.*len(attached);tool=np.array([0.,shift+(.8*(-1 if i==0 else 1) if mass2 else 0.),0.]);r=np.array([-.4,.1,.2]);spin=np.array([.03,-.01,.04]);cv=model['tip_linear']@v+np.cross(model['tip_angular']@v,tool)+np.array([-approach,tangent,.04])-np.cross(spin,r)
+        shift=2.*sum(c.get('frame','tool')=='tool' for c in attached);tool=np.array([0.,shift+(.8*(-1 if i==0 else 1) if mass2 else 0.),0.]);r=np.array([-.4,.1,.2]);spin=np.array([.03,-.01,.04]);cv=model['tip_linear']@v+np.cross(model['tip_angular']@v,tool)+np.array([-approach,tangent,.04])-np.cross(spin,r)
         cargos.append({'mass':mm,'inertia':np.diag([.1*mm,.1125*mm,.125*mm]),'offset':r,'tool_offset':tool,'velocity':cv,'spin':spin})
+    return cargos
+
+def _topology_cargos(req,old,release):
+    """Existing R50 fixture premises, shared by resource and workshop events."""
+    import numpy as np
+    def scalar(key,default,lo,hi):
+        x=req.get(key,default)
+        if type(x) not in (int,float) or not math.isfinite(x) or not lo<=x<=hi:raise ValueError('Учебный диапазон: '+key)
+        return float(x)
+
+    y=old['state'];attached=old.get('attached',[]);cargos=None
+    if not release:
+        mass=scalar('mass',80,1,1000);mass2=scalar('mass2',0,0,1000);approach=scalar('approach',.12,0,1);tangent=scalar('tangent',.08,-1,1)
+        if 0<mass2<1:raise ValueError('Масса второго груза не менее 1 кг')
+        model=core.arm_spatial_state(y,{'attached':attached},{},impulse_metric=True);A=model['mass'];z=np.r_[y[14:17],y[51:58]];v=np.r_[-A[:3,3:]@z/model['mass_total'],z]
+        cargos=_spatial_weld_cargos(model,v,attached,mass,mass2,approach,tangent)
     return cargos
 
 def spatial_topology_event(req,path):
@@ -434,20 +612,11 @@ def spatial_topology_event(req,path):
     release=req['op']=='release_cargos'
     allowed={'mode','op','revision'} if release else {'mode','op','revision','mass','mass2','approach','tangent'}
     if req.get('mode')!='study' or set(req)-allowed:raise ValueError('Недопустимая команда R50')
-    def scalar(key,default,lo,hi):
-        x=req.get(key,default)
-        if type(x) not in (int,float) or not math.isfinite(x) or not lo<=x<=hi:raise ValueError('Учебный диапазон: '+key)
-        return float(x)
     with SPATIAL_LOCK:
         if not path.exists():raise ValueError('Начните свободную сессию')
         old=json.loads(path.read_text());attached=old.get('attached',[])
         if old.get('schema')!='rso-spatial-checkpoint-v1' or old.get('revision')!=req.get('revision') or not old.get('free_cm'):raise ValueError('Нужна актуальная свободная сессия')
-        y=old['state'];env=old['environment'];cargos=None
-        if not release:
-            mass=scalar('mass',80,1,1000);mass2=scalar('mass2',0,0,1000);approach=scalar('approach',.12,0,1);tangent=scalar('tangent',.08,-1,1)
-            if 0<mass2<1:raise ValueError('Масса второго груза не менее 1 кг')
-            model=core.arm_spatial_state(y,{'attached':attached},{},impulse_metric=True);A=model['mass'];z=np.r_[y[14:17],y[51:58]];v=np.r_[-A[:3,3:]@z/model['mass_total'],z]
-            cargos=_spatial_weld_cargos(model,v,attached,mass,mass2,approach,tangent)
+        y=old['state'];env=old['environment'];cargos=_topology_cargos(req,old,release)
         change=core.arm_topology_transition(y,env,attached,cargos,release=release);
         for c in change['released']:c['epoch']=core.EPOCH+old['elapsed']
         state=change['state'];tip=core.arm_fk(core.ARM_INITIAL)['tip_m']
@@ -458,12 +627,7 @@ def spatial_topology_event(req,path):
         last={'dt':old['elapsed'],'state':state,'lon':lon,'lat':lat,'alt_km':h,'observations':obs,'arm':obs['spatial_arm']}
         event={k:v for k,v in change['event'].items() if k!='impulse'}
         new={**old,'release':'R50','revision':uuid.uuid4().hex,'state':state,'last':last,'attached':change['attached'],'last_topology_event':event,'released':old.get('released',[])+change['released']}
-        tmp=path.with_suffix('.tmp')
-        try:
-            with tmp.open('w') as f:json.dump(new,f,ensure_ascii=False,allow_nan=False);f.flush();os.fsync(f.fileno())
-            os.replace(tmp,path)
-        finally:
-            if tmp.exists():tmp.unlink()
+        resource_save(path,new)
         return {'case':'spatial_dynamics','dimensions':58,'epoch':core.EPOCH,'elapsed':new['elapsed'],'revision':new['revision'],'observed':[last],'contact':new['contact'],'free_cm':True,'target':new['target'],'attached':new['attached'],'last_topology_event':event,'released':new['released'],'certified':False,'scope':'R50: идеальное крепление в заданной точке, дальнейшее движение с инерцией груза; освобождённые тела экспортируются, отдельно не интегрируются.'}
 
 def spatial_capture_preview(req,path=None):
@@ -794,8 +958,9 @@ def live_snapshot(now=None):
         coherent=all(r['quality']=='SOURCE_CLOCK_ALIGNED' and r['numeric'] is not None for r in q) and max(r['source_epoch'] for r in q)-min(r['source_epoch'] for r in q)<=1
         norm=math.hypot(*(r['numeric'] for r in q)) if coherent else None
         attitude={'components':[r['numeric'] for r in q] if coherent else None,'norm':norm if norm is not None and math.isfinite(norm) else None,'status':'COHERENT_UNREGISTERED' if norm is not None and abs(norm-1)<=.001 else 'UNAVAILABLE_OR_INVALID','frame':'LVLH; component order/GLB registration not qualified'}
-        acq=dict(LIVE_ACQUISITION);diag=dict(LIVE_DIAGNOSTICS);subs={k:dict(v) for k,v in LIVE_SUBSCRIPTIONS.items()}
-    z={'source':'NASA ISSLIVE / Lightstreamer','server_utc':now,'link':link,'clock_aligned':anchor is not None,'channels':rows,'attitude':attitude,'history_error':LIVE_HISTORY_ERROR,'acquisition':acq,'diagnostics':diag,'subscriptions':subs,'archive_queue':{'pending':LIVE_ARCHIVE_QUEUE.qsize(),'dropped':LIVE_ARCHIVE_DROPPED},'scope':'Read-only public subset. Source clock consistency is not sensor calibration or flight telemetry certification.'}
+        rows=deepcopy(rows);acq=deepcopy(LIVE_ACQUISITION);diag=deepcopy(LIVE_DIAGNOSTICS);subs=deepcopy(LIVE_SUBSCRIPTIONS)
+        archive={'pending':LIVE_ARCHIVE_QUEUE.qsize(),'dropped':LIVE_ARCHIVE_DROPPED};history_error=LIVE_HISTORY_ERROR
+    z={'source':'NASA ISSLIVE / Lightstreamer','server_utc':now,'link':link,'clock_aligned':anchor is not None,'channels':rows,'attitude':attitude,'history_error':history_error,'acquisition':acq,'diagnostics':diag,'subscriptions':subs,'archive_queue':archive,'scope':'Read-only public subset. Source clock consistency is not sensor calibration or flight telemetry certification.'}
     z['geometry_attitude']=live_attitude_geometry(z)
     return z
 
@@ -982,20 +1147,26 @@ def live_atlas_research():
     if comparison['status']!='SAME_NOMINAL_FRAME_ESTIMATES':
         return {'status':'OPEN_OBSERVATION_EVIDENCE','comparison':comparison,'scope':'No native discovery invoked without a qualified observation and common OEM epoch.'}
     evidence={r['id']:{k:r.get(k) for k in ('numeric','source_epoch','received','quality','status','value','calibrated')} for r in z['channels'] if r['id'] in [f'USLAB0000{i}' for i in range(32,38)]+['USLAB000102']}
+    frozen={'snapshot_utc':z['server_utc'],'source':z['source'],'comparison':comparison,'channels':evidence}
+    digest=hashlib.sha256(json.dumps(frozen,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()).hexdigest()
     receipt=core.atlas_execute(comparison['epoch'],'engineering_research',{'live_pair_geometry':True,'action_budget':8,'monomial_budget':150})
     # Native receipt is conditional geometry; observations are retained solely for independent comparison, not discovery or fitting.
-    return {'status':'PASS_SCOPED_OBSERVATION_COMPARISON','comparison':comparison,'observation_evidence':evidence,'native':receipt,'scope':'Rotation-only invariant research; independent observed/OEM comparison, no fitted physical laws, no commit.'}
+    return {'status':'PASS_SCOPED_OBSERVATION_COMPARISON','comparison':comparison,'observation_evidence':evidence,'evidence_snapshot':frozen,'evidence_sha256':digest,'native':receipt,'scope':'Rotation-only invariant research; independent observed/OEM comparison, no fitted physical laws, no commit.'}
 
 def live_network_diagnostics():
     host='push.lightstreamer.com'
     try:
-        socket.getaddrinfo(host,443,type=socket.SOCK_STREAM);LIVE_DIAGNOSTICS['dns']={'status':'PASS'}
+        socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)
+        with LIVE_LOCK:LIVE_DIAGNOSTICS['dns']={'status':'PASS'}
     except OSError as e:
-        LIVE_DIAGNOSTICS['dns']={'status':'FAIL','detail':str(e)[:200]};LIVE_DIAGNOSTICS['tls']={'status':'NOT_TESTED'};return
+        with LIVE_LOCK:LIVE_DIAGNOSTICS['dns']={'status':'FAIL','detail':str(e)[:200]};LIVE_DIAGNOSTICS['tls']={'status':'NOT_TESTED'}
+        return
     try:
         with socket.create_connection((host,443),timeout=5) as conn:
-            with ssl.create_default_context().wrap_socket(conn,server_hostname=host) as tls:LIVE_DIAGNOSTICS['tls']={'status':'PASS','protocol':tls.version()}
-    except (OSError,ssl.SSLError) as e:LIVE_DIAGNOSTICS['tls']={'status':'FAIL','detail':str(e)[:200]}
+            with ssl.create_default_context().wrap_socket(conn,server_hostname=host) as tls:
+                with LIVE_LOCK:LIVE_DIAGNOSTICS['tls']={'status':'PASS','protocol':tls.version()}
+    except (OSError,ssl.SSLError) as e:
+        with LIVE_LOCK:LIVE_DIAGNOSTICS['tls']={'status':'FAIL','detail':str(e)[:200]}
 
 def live_start():
     global LIVE_CLIENT,LIVE_DIAGNOSTIC_THREAD
@@ -1003,9 +1174,9 @@ def live_start():
     try:
         from lightstreamer.client import LightstreamerClient, Subscription, ClientListener, SubscriptionListener
     except (ImportError,OSError) as e:
-        LIVE_DIAGNOSTICS['sdk']={'status':'MISSING_OR_UNLOADABLE','detail':str(e),'python':sys.executable,'version':sys.version.split()[0]}
+        with LIVE_LOCK:LIVE_DIAGNOSTICS['sdk']={'status':'MISSING_OR_UNLOADABLE','detail':str(e),'python':sys.executable,'version':sys.version.split()[0]}
         live_set_link('SDK_MISSING',error='bash START_RSO.command --setup-live');return
-    LIVE_DIAGNOSTICS['sdk']={'status':'READY','python':sys.executable,'version':sys.version.split()[0]}
+    with LIVE_LOCK:LIVE_DIAGNOSTICS['sdk']={'status':'READY','python':sys.executable,'version':sys.version.split()[0]}
     class CL(ClientListener):
         def onStatusChange(self,status):
             live_set_link(str(status))
@@ -1054,7 +1225,7 @@ def live_start():
         transport=os.environ.get('RSO_LIVE_TRANSPORT','AUTO').upper()
         if transport not in ('AUTO','WS-STREAMING','HTTP-STREAMING','HTTP-POLLING','WS-POLLING'):raise ValueError('Unknown RSO_LIVE_TRANSPORT')
         if transport!='AUTO':c.connectionOptions.setForcedTransport(transport)
-        LIVE_DIAGNOSTICS['transport']={'status':'CONFIGURED','preference':transport}
+        with LIVE_LOCK:LIVE_DIAGNOSTICS['transport']={'status':'CONFIGURED','preference':transport}
         # Isolate each PUI: one rejected identifier cannot block the others.
         def subscribe(key,fields):
             with LIVE_LOCK:
@@ -1091,6 +1262,33 @@ def live_acquisition():
                     with LIVE_LOCK:LIVE_ACQUISITION[keys[0]+'_cache']={'status':'UNAVAILABLE','detail':str(e)[:240]}
         LIVE_STOP.wait(600)
 
+# R71: runtime ownership map. These domains are intentionally distinct until
+# the coupling obligations are qualified. A checkpoint is not a live measurement.
+def runtime_ownership():
+    def checkpoint(path,lock,clock=None):
+        if not lock.acquire(blocking=False):return {'status':'BUSY'}
+        try:
+            if not path.exists():return {'status':'EMPTY',**({'clock':clock(path.resolve())} if clock else {})}
+            z=json.loads(path.read_text())
+            return {'status':'CHECKPOINT','schema':z.get('schema'),'revision':z.get('revision'),'epoch':z.get('epoch',core.EPOCH),'elapsed_s':z.get('elapsed'),'state_epoch':z.get('epoch',core.EPOCH)+z['elapsed'],'attached_count':len(z.get('attached',[])),'dimensions':len(z.get('state',[]))+(len(z['free_ship']['state']) if z.get('free_ship') else 0)+(len(z['ship_services']['state']) if z.get('ship_services') else 0)+(len(z['water_drive']) if z.get('water_drive') is not None else 0),**({'clock':clock(path.resolve())} if clock else {})}
+        except (OSError,ValueError,TypeError) as e:return {'status':'ERROR','detail':str(e)[:160]}
+        finally:lock.release()
+    z=live_snapshot()
+    return {'release':core.RELEASE,'server_utc':z['server_utc'],'domains':{
+        'observations':{'owner':'server.LIVE_RX','mode':'REAL','link':z['link'],'display_channels':sum(r['display_numeric'] is not None for r in z['channels']),'math_channels':sum(r['usable_for_math'] for r in z['channels']),'consumers':['ЦУП','Телеметрия','Управление МКС','Стыковка REAL','Геометрия','Atlas comparison']},
+        'observation_history':{'owner':'server.LIVE_ARCHIVE_QUEUE → SQLite','mode':'REPLAY','queue':z['archive_queue'],'status':'ERROR' if z['history_error'] else 'ACTIVE' if LIVE_ARCHIVE_ASYNC else 'INACTIVE'},
+        'resource':{'owner':'server.resource_session → core.coupled_preview','mode':'SIM','consumers':['Управление МКС','Стыковка (общий пульт РУД/РУО)','Сценарии','ЦУП publication','Телеметрия publication','Обучение publication'],**checkpoint(RESOURCE_STATE,RESOURCE_LOCK,resource_clock_info)},
+        'spatial':{'owner':'server.spatial_session → core.coupled_preview','mode':'SIM isolated experiment',**checkpoint(SPATIAL_STATE,SPATIAL_LOCK)},
+        'water_drive':{'owner':'server.resource_session → core.coupled_preview → core.water_drive_rates','mode':'SIM shared 64D + 7 or 14','status':'SPATIAL_WATER_OPT_IN_PASS_SCOPED','state_owner':'resource_session','carrier_reaction':'computed only in explicitly selected rigid spatial teaching ring; otherwise UNKNOWN','reservoir_exchange':'BLOCKED_INTERSHIP'},
+        'hydraulic_network':{'owner':'core.workspace_run → core.hydraulic_network_preview → core.hydraulic_network_rates','mode':'SIM stateless fixed or mobile fixture trial','status':'PASS_SCOPED_MOBILE_GEOMETRIC_GRAPH','state_owner':None,'publish_to_resource':False,'station_material_valve':'BLOCKED_VARIABLE_MASS'},
+        'material_pressure':{'owner':'core.workspace_run → core.material_pressure_preview → core.material_moving_rates','mode':'SIM stateless research trial','status':'PASS_SCOPED_DISTRIBUTED_LINE_PRESSURE_WORK','state_owner':None,'publish_to_resource':False,'station_material_valve':'BLOCKED_VARIABLE_MASS'},
+        'docking':{'owner':'server.resource_session → core.coupled_preview','mode':'SIM shared session','status':'PASS_SCOPED_MECHANICS_ENERGY_CLOSED_GAS_FIXTURE; OPEN_OPTICS_REAL_SEAL_STATION_MATERIAL_TRANSFER'},
+        'orbit':{'owner':'core.state / traffic_state / traffic_snapshot','mode':'calculated','status':'DISTINCT_FROM_OBSERVATIONS'},
+        'sources':{'owner':'fetch_assets / GP_UPDATE_LOCK','mode':'external cache','acquisition':z['acquisition']},
+        'atlas':{'owner':'core.atlas_worker_call → signed LawSpaceAPI','mode':'research','readiness':core.atlas_readiness(),'commit':'explicit native transaction only','control_release':core.MATH_CONTROL_RELEASE,'physical_binding':'optional native energy sample guard + exact valve boundary; 78D only','control_route':'/api/science/math-control'}},
+        'open_couplings':['resource ↔ optical/automatic docking (common manual cockpit and retained axial capture; no CW operating switch; GLB/SSVP registration not qualified)','resource ↔ spatial workshop session (cargo topology available inside resource owner)','station ↔ ship material transfer (local moving geometric hydraulic graph qualified; blocked pending operational geometry, compressible gas/water interface, external wrenches and resource state admission)','REAL measurement ↔ physical identification','mobile geometry calibration'],
+        'scope':'Read-only inventory; no claim of global atomicity across independent experiments.'}
+
 class Handler(SimpleHTTPRequestHandler):
     extensions_map={**SimpleHTTPRequestHandler.extensions_map,".webp":"image/webp",".jpg":"image/jpeg",".glb":"model/gltf-binary"}
     def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(ROOT/'web'),**kwargs)
@@ -1100,7 +1298,7 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
     def do_POST(self):
         path=urlparse(self.path).path
-        if path not in ('/api/orbits/update','/api/science/soniks/update','/api/science/weather/update','/api/science/nasa/update','/api/science/cdm','/api/science/atlas','/api/live/research','/api/science/workspace','/api/science/workshop','/api/traffic/load','/api/traffic/import','/api/traffic/scan','/api/traffic/pc-linear'):return self.send_error(404)
+        if path not in ('/api/orbits/update','/api/science/soniks/update','/api/science/weather/update','/api/science/nasa/update','/api/science/cdm','/api/science/atlas','/api/science/math-control','/api/live/research','/api/science/workspace','/api/science/workshop','/api/traffic/load','/api/traffic/import','/api/traffic/scan','/api/traffic/pc-linear'):return self.send_error(404)
         origin=self.headers.get('Origin');host=self.headers.get('Host','')
         if not host.startswith('127.0.0.1:') or origin!='http://'+host:return self.send_error(403)
         try:
@@ -1131,6 +1329,10 @@ class Handler(SimpleHTTPRequestHandler):
                 n=int(self.headers.get('Content-Length','0'))
                 if not 0<n<=32 or json.loads(self.rfile.read(n))!={}:raise ValueError('Expected empty observation research request')
                 data=live_atlas_research();code=200
+            elif path=='/api/science/math-control':
+                n=int(self.headers.get('Content-Length','0'))
+                if not 0<n<=2*1024*1024:raise ValueError('Размер математического запроса')
+                data=core.math_control(json.loads(self.rfile.read(n)));code=200
             elif path=='/api/science/atlas':
                 n=int(self.headers.get('Content-Length','0'))
                 if not 0<n<=16384:raise ValueError('Atlas request size')
@@ -1156,7 +1358,8 @@ class Handler(SimpleHTTPRequestHandler):
         u=urlparse(self.path);q=parse_qs(u.query)
         if not u.path.startswith('/api/'):return super().do_GET()
         try:
-            if u.path=='/api/live/iss':data=live_snapshot()
+            if u.path=='/api/runtime/ownership':data=runtime_ownership()
+            elif u.path=='/api/live/iss':data=live_snapshot()
             elif u.path=='/api/live/comparison':data=live_orbit_comparison()
             elif u.path=='/api/live/vector':data=live_vector_comparison()
             elif u.path=='/api/live/frame':data=live_frame(float(q.get('t',[time.time()])[0]))
@@ -1263,7 +1466,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header('Content-Length',str(len(raw)));self.end_headers()
         try:self.wfile.write(raw)
         except (BrokenPipeError,ConnectionResetError):pass
-if __name__=='__main__':
+def serve():
     port=int(sys.argv[1]) if len(sys.argv)>1 else 8787
     try: http=ThreadingHTTPServer(('127.0.0.1',port),Handler)
     except OSError as e:
@@ -1279,8 +1482,19 @@ if __name__=='__main__':
     try:http.serve_forever()
     except KeyboardInterrupt:pass
     finally:
+        with RESOURCE_CLOCK_LOCK:
+            clock_thread=RESOURCE_CLOCK['thread']
+            if clock_thread and clock_thread.is_alive():RESOURCE_CLOCK['stop'].set()
+        if clock_thread and clock_thread.is_alive():clock_thread.join()
         if LIVE_CLIENT is not None:LIVE_CLIENT.disconnect()
         if '--live' in sys.argv[2:] and '--offline' not in sys.argv[2:]:live_set_link('STOPPED')
         LIVE_STOP.set()
         if LIVE_ARCHIVE_THREAD:LIVE_ARCHIVE_THREAD.join(timeout=8)
         http.server_close()
+
+if __name__=='__main__':
+    try:
+        with core.runtime_lease(ROOT/'data','RSO / сохранённые состояния'):
+            serve()
+    except (OSError,ValueError) as e:
+        print(str(e),file=sys.stderr,flush=True);sys.exit(1)

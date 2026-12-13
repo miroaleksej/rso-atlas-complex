@@ -13,10 +13,7 @@
     "path": "data/soniks_iss.tle",
     "sha256": "cf4a10bee9eaec5dd24783d0ee1ba1b160e400b44e5720c5dcf16c663bc9bef6",
     "retrieved_utc_date": "2026-12-06",
-    "status": "Historical portal snapshot, page reported CelesTrak upstream; no independent observations; not active GP",
-    "last_attempt_utc": "2026-12-13T13:27:00.174040+00:00",
-    "last_result": "UNAVAILABLE",
-    "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>"
+    "status": "Historical portal snapshot, page reported CelesTrak upstream; no independent observations; not active GP"
   },
   "stations_current_tle": {
     "asset": "stations_current_tle",
@@ -44,47 +41,5 @@
     "sha256": "288b83b211792afc9cfb9695e2b1137051b8072afa01ba852bebdf4c30315e20",
     "retrieved_utc": "2026-12-13T08:55:52.703420+00:00",
     "status": "CelesTrak public TLE from web retrieval 2026-12-13; 11 records, checksums verified; not live telemetry; original R52/R56 snapshot retained for exact replay"
-  },
-  "stations": {
-    "last_attempt_utc": "2026-12-13T13:26:59.075208+00:00",
-    "last_result": "UNAVAILABLE",
-    "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>"
-  },
-  "_provider_state": {
-    "celestrak.org": {
-      "not_before": 1797169319.5886788,
-      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>"
-    },
-    "nasa-public-data.s3.amazonaws.com": {
-      "not_before": 1797169320.152247,
-      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>"
-    },
-    "sonik.space": {
-      "not_before": 1797169320.318063,
-      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>"
-    },
-    "services.swpc.noaa.gov": {
-      "not_before": 1797169320.497036,
-      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>"
-    },
-    "ll.thespacedevs.com": {
-      "not_before": 1797169320.674187,
-      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>"
-    }
-  },
-  "nasa_oem": {
-    "last_attempt_utc": "2026-12-13T13:26:59.599892+00:00",
-    "last_result": "UNAVAILABLE",
-    "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>"
-  },
-  "kp": {
-    "last_attempt_utc": "2026-12-13T13:27:00.323764+00:00",
-    "last_result": "UNAVAILABLE",
-    "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>"
-  },
-  "launches": {
-    "last_attempt_utc": "2026-12-13T13:27:00.498921+00:00",
-    "last_result": "UNAVAILABLE",
-    "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>"
   }
 }

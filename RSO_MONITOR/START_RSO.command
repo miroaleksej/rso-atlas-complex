@@ -71,15 +71,21 @@ if [ "${1:-}" = "--atlas-check" ]; then
   if [ -x .venv/bin/python ]; then PYTHON_BIN=.venv/bin/python; fi
   exec "$PYTHON_BIN" -c 'import core,json; print(json.dumps(core.atlas_execute(core.EPOCH),ensure_ascii=False,indent=2))'
 fi
+# Frozen scientific campaign, same R85 core; no implicit network or installation.
+case "${1:-}" in
+  --scientific-*)
+    if [ -x .venv/bin/python ]; then PYTHON_BIN=.venv/bin/python; fi
+    exec "$PYTHON_BIN" audit.py "$@" ;;
+esac
 # R69: prepare the public telemetry SDK at normal online launch; never require it for offline use.
 if { [ "$#" -eq 0 ] || [ "${1:-}" = "--live-probe" ]; } && [ "${RSO_NO_AUTO_SETUP:-0}" != 1 ]; then
   SDK_PY="$PYTHON_BIN"; if [ -x .venv/bin/python ]; then SDK_PY=.venv/bin/python; fi
   if ! "$SDK_PY" -c 'from lightstreamer.client import LightstreamerClient' >/dev/null 2>&1; then
-    echo 'R70: подготовка NASA ISSLIVE SDK…'
+    echo 'R85: подготовка NASA ISSLIVE SDK…'
     if { [ -x .venv/bin/python ] || "$PYTHON_BIN" -m venv --system-site-packages .venv; } && .venv/bin/python -m pip install --disable-pip-version-check --timeout 8 --retries 1 "${PIP_ARGS[@]}" 'lightstreamer-client-lib==2.2.1'; then
-      echo 'R70: SDK установлен.'
+      echo 'R85: SDK установлен.'
     else
-      echo 'R70: SDK не установлен; ЦУП запустится с явной диагностикой. Проверьте сеть / Python.' >&2
+      echo 'R85: SDK не установлен; ЦУП запустится с явной диагностикой. Проверьте сеть / Python.' >&2
     fi
   fi
 fi
@@ -101,6 +107,26 @@ elif [ "${1:-}" = "--qualification" ]; then
   RSO_RUN=(audit.py --r50-qualification)
 elif [ "${1:-}" = "--live-probe" ]; then
   RSO_RUN=(audit.py --live-upstream-probe "${2:-60}")
+elif [ "${1:-}" = "--spatial-water-qualification" ]; then
+  RSO_RUN=(audit.py --spatial-water-qualification)
+elif [ "${1:-}" = "--hydraulic-transient-qualification" ]; then
+  RSO_RUN=(audit.py --hydraulic-transient-qualification)
+elif [ "${1:-}" = "--material-transport-qualification" ]; then
+  RSO_RUN=(audit.py --material-transport-qualification)
+elif [ "${1:-}" = "--gas-fixture-qualification" ]; then
+  RSO_RUN=(audit.py --gas-fixture-qualification)
+elif [ "${1:-}" = "--docking-sequence-qualification" ]; then
+  RSO_RUN=(audit.py --docking-sequence-qualification)
+elif [ "${1:-}" = "--ship-propulsion-qualification" ]; then
+  RSO_RUN=(audit.py --ship-propulsion-qualification)
+elif [ "${1:-}" = "--continuous-contact-qualification" ]; then
+  RSO_RUN=(audit.py --continuous-contact-qualification)
+elif [ "${1:-}" = "--ship-coupling-qualification" ]; then
+  RSO_RUN=(audit.py --r73-ship-coupling)
+elif [ "${1:-}" = "--coupling-qualification" ]; then
+  RSO_RUN=(audit.py --r72-coupling)
+elif [ "${1:-}" = "--architecture-qualification" ]; then
+  RSO_RUN=(audit.py --r71-architecture)
 elif [ "${1:-}" = "--live-qualification" ]; then
   RSO_RUN=(audit.py --r69-live-qualification)
 elif [ "${1:-}" = "--live-qualification-r67" ]; then

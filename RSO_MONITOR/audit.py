@@ -3303,7 +3303,7 @@ def r60_context():
 def r60_energy_values(row):
     y=row['state'];rot=sum(.5*float(I)*w*w for I,w in zip(core.COUPLED_INERTIA,y[14:17]))+sum(.5*h*h/float(I) for I,h in zip(core.COUPLED_WHEEL_INERTIA,y[17:20]))
     cz,cd,cw,ca=core.R60_CAPACITIES;tp,ts,tz,td,tw,ta=y[-6:]
-    return {'c':200000*y[7]+y[30]+y[40]+y[41]+rot,'e':y[6],'p':core.R59_PANEL_CAPACITY*tp,'s':core.R59_SHELL_CAPACITY*ts,'r':core.R46_RADIATOR_CAPACITY*y[37],'z':cz*tz,'d':cd*td,'h':cw*tw,'a':ca*ta,'w':y[9]}
+    return {'c':200000*y[7]+y[30]+y[40]+y[41]+rot+row['observations'].get('water_drive',{}).get('stored_energy_j',0.),'e':y[6],'p':core.R59_PANEL_CAPACITY*tp,'s':core.R59_SHELL_CAPACITY*ts,'r':core.R46_RADIATOR_CAPACITY*y[37],'z':cz*tz,'d':cd*td,'h':cw*tw,'a':ca*ta,'w':y[9]}
 
 
 def r60_validate_rows(rows,receipt):
@@ -3749,8 +3749,1046 @@ def r53_interior_geometry():
         print('R53 source raw',raw,'vertices',verts,'declared Draco',compressed,'mode',info['mode'],'candidate RMS m',r['rms_m'],'heldout max m',r['heldout_max_m'])
     check('R53 source provenance, exact raw attributes/UV, original textures, topology and candidate registration',source_contract)
 
+def r71_architecture():
+    """One ownership/dispatch qualification; reuse all live contracts, no synthetic laws."""
+    import os,subprocess,tempfile
+    from unittest.mock import patch
+    def ownership_contract():
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td);code="import core,sys;\nwith core.runtime_lease(sys.argv[1],'test'): pass"
+            with core.runtime_lease(path,'test'):
+                x=subprocess.run([sys.executable,'-c',code,td],capture_output=True,text=True,timeout=10)
+                require(x.returncode!=0 and 'владелец уже активен' in x.stderr)
+                env={**os.environ,'PHI_STATE_DIR':td}
+                x=subprocess.run([sys.executable,'-I','-B',str(ROOT/'core.py'),'--atlas-worker',str(ROOT.parent/'atlas')],input='{}',capture_output=True,text=True,env=env,timeout=10)
+                require(x.returncode!=0 and 'владелец уже активен' in x.stderr)
+            x=subprocess.run([sys.executable,'-c',code,td],capture_output=True,text=True,timeout=10);require(x.returncode==0,x.stderr)
+            with patch.object(server,'RESOURCE_STATE',path/'resource.json'),patch.object(server,'SPATIAL_STATE',path/'spatial.json'):
+                http=server.ThreadingHTTPServer(('127.0.0.1',0),server.Handler);threading.Thread(target=http.serve_forever,daemon=True).start()
+                try:
+                    with urllib.request.urlopen(f'http://127.0.0.1:{http.server_port}/api/runtime/ownership',timeout=5) as r:z=json.load(r)
+                    require(z['domains']['resource']['status']==z['domains']['spatial']['status']=='EMPTY' and z['domains']['docking']['owner']=='server.resource_session → core.coupled_preview')
+                    require(not (path/'resource.json').exists() and not (path/'spatial.json').exists())
+                finally:http.shutdown();http.server_close()
+        with patch.dict(server.LIVE_SUBSCRIPTIONS,{'USLAB000059':{'attempts':[{'schema':['Value']}]}}):
+            snapshot=server.live_snapshot();snapshot['subscriptions']['USLAB000059']['attempts'][0]['schema'].append('mutated')
+            require(server.LIVE_SUBSCRIPTIONS['USLAB000059']['attempts'][0]['schema']==['Value'])
+    check('R71 process ownership, child Atlas gate, read-only API and detached snapshot',ownership_contract)
+    r69_live_qualification();r67_live_qualification()
+    def replay_contract():
+        require(core.traffic_certificate()['status']=='PASS_TRAFFIC_KINEMATIC_REPLAY')
+        require(core.traffic_continuous_certificate()['status']=='PASS_NATIVE_CUBIC_CONTROLS')
+        require(core.traffic_rank(['1','2'])['status']=='PASS_FINITE_GEOMETRY_RANK')
+        require(core.workspace_certificate()['status']=='PASS_WORKSPACE_REPLAY')
+    check('R71 all four retained native replay/ranking routes through shared dispatcher',replay_contract)
+    def physical_contract():
+        receipt=core.atlas_execute(core.EPOCH,'engineering_research',{'distributed_full':True,'action_budget':1,'monomial_budget':90})
+        r61_local_contract(receipt);r65_local_contract(receipt)
+    check('R71 retained R61/R65 local physical contracts',physical_contract)
+
+def r72_coupling():
+    """One persistent 64D plant, zero-duration events, native balances, independent integrator.
+    No browser docking acquisition or external flight telemetry implied."""
+    def contract():
+        import tempfile,numpy as np,sympy as sp
+        from scipy.integrate import solve_ivp
+        energy=core.atlas_execute(core.EPOCH,'engineering_research',{'distributed_full':True,'action_budget':1,'monomial_budget':90})
+        hybrid=core.atlas_execute(core.EPOCH,'engineering_research',{'hybrid_contact':True,'action_budget':3,'monomial_budget':90})
+        material=core.atlas_execute(core.EPOCH,'engineering_research',{'material_switching':True,'action_budget':3,'monomial_budget':90})
+        laws={z['id']:z['arbitrary_input_invariants'] for z in hybrid['results']+material['results']};require(all(laws.values()))
+        def native(field,x,y):
+            errors=[]
+            for pr in laws[field]:
+                require(pr['formal_check']['verified']);expr=sp.sympify(pr['expression']);a=sorted(expr.free_symbols,key=str);f=sp.lambdify(a,expr,modules='numpy')
+                errors.append(float(np.max(np.abs(f(*(x[str(k)] for k in a))-f(*(y[str(k)] for k in a))))))
+            return max(errors)
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/'state.json'
+            req={'mode':'study','op':'session_start','live_equipment':True,'live_arm':True,'thermal_network':True,'priority_load':True,'distributed_network':True,'physical_network':True,'target':[0.,0.,0.],'angle':0.,'torque_limit':.25,'t':core.EPOCH+123.,'faults':{'eq_thermal_priority':1}}
+            z=server.resource_session(req,path);require(z['dimensions']==64);rows=list(z['observed']);events=[]
+            def op(name,**kw):
+                nonlocal z
+                prev=z;z=server.resource_session({'mode':'study','op':'session_'+name,'revision':z['revision'],**kw},path)
+                require(z['state_epoch']==z['epoch']+z['elapsed']);rows.extend(z['observed']);return prev,z
+            a,b=op('capture_cargos',mass=80,mass2=40);require(a['elapsed']==b['elapsed'] and a['state_epoch']==b['state_epoch'] and len(b['attached'])==2 and b['last_topology_event']['mass_after_kg']==10120.)
+            events.append((a,b));before=path.read_bytes()
+            for bad in ({'mode':'catalog','op':'session_release_cargos','revision':b['revision']},{'mode':'study','op':'session_release_cargos','revision':a['revision']},{'mode':'study','op':'session_capture_cargos','revision':b['revision']}):
+                try:server.resource_session(bad,path)
+                except ValueError:pass
+                else:raise AssertionError('unsafe event accepted')
+                require(path.read_bytes()==before)
+            snap=json.loads(path.read_text());target=[.1,-20,0,40,0,-20,0];cfg=snap['config'];ctrl=core.coupled_control(cfg['control'],4.)
+            cmd={'target_rad':list(np.radians(target)),'normal':[0.,1.,0.],'plane_m':0.,'contact':False,'free_cm':True,'attached':snap['attached']}
+            at=snap['epoch']+snap['elapsed'];ref=solve_ivp(lambda t,y:core.coupled_rates(y.tolist(),{**snap['environment'],**core.solar_environment_at(at+t,y[:3])},cfg['angle'],cfg['fan'],control=ctrl,resource_faults=snap['faults'],spatial_command=cmd)[0],(0.,4.),snap['state'],method='DOP853',rtol=1e-8,atol=1e-9,max_step=.025)
+            require(ref.success);a,b=op('advance',arm_target=target);require(a['observed'][-1]['state']==b['observed'][0]['state'] and len(b['attached'])==2)
+            yy=np.array(b['observed'][-1]['state']);dq=float(np.max(np.abs(yy[44:51]-ref.y[44:51,-1])));de=abs(yy[6]-ref.y[6,-1]);dt=float(np.max(np.abs(yy[[7,37,58,59,60,61,62,63]]-ref.y[[7,37,58,59,60,61,62,63],-1])));require(dq<1e-5 and de<1. and dt<1e-3)
+            # Switch a feeder-independent pump while loaded, without resetting geometry.
+            a,b=op('advance',faults={**z['faults'],'eq_loop_water':0.,'eq_water_reserve':1.});require(a['observed'][-1]['state']==b['observed'][0]['state'] and b['observed'][-1]['observations']['water_hydraulic_network']['reserve']>0 and len(b['attached'])==2)
+            a,b=op('release_cargos');events.append((a,b));require(a['elapsed']==b['elapsed'] and not b['attached'] and len(b['released'])==2 and all(c['epoch']==b['state_epoch'] for c in b['released']))
+            a,b=op('advance');require(a['observed'][-1]['state']==b['observed'][0]['state'] and not b['attached'] and len(b['released'])==2)
+            require(server.resource_session({'mode':'study','op':'session_load'},path)['last_topology_event']==b['last_topology_event'])
+            er,br=r60_validate_rows(rows,energy);h0=None;he=0.;ne=0.;me=0.
+            for row in rows:
+                y=row['state'];o=row['observations'];H=np.array(core.attitude_quaternion_rotate(y[10:14],o['spatial_arm']['body_momentum_nms']))-np.array(y[32:35]);h0=H if h0 is None else h0;he=max(he,float(np.max(np.abs(H-h0))))
+                a=rows[0]['state'];me=max(me,native('material_atmosphere',dict(o=a[22],c=a[24],r=a[29],s=a[28],h=a[27]),dict(o=y[22],c=y[24],r=y[29],s=y[28],h=y[27])),native('material_water',dict(w=a[25],v=a[26],h=a[27]),dict(w=y[25],v=y[26],h=y[27])))
+            for a,b in events:
+                e=b['last_topology_event'];ne=max(ne,native('hybrid_energy_transfer',{'k':e['kinetic_before_j'],'t':0.,'w':0.},{'k':e['kinetic_after_j'],'t':e['heat_j'],'w':e['boundary_energy_j']}),native('hybrid_center_transfer',{'m':e['mass_before_kg'],'p':np.zeros(3),'v':np.zeros(3)},{'m':e['mass_after_kg'],'p':np.array(e['post_relative_momentum']),'v':np.array(e['com_velocity_change_m_s'])}))
+            require(ne<1e-6 and he<1e-3 and me<1e-7)
+            o=rows[-1]['observations'];print('R72 energy J',er,'branch J',br,'angular Nms',he,'native event residual',ne,'native material residual mol',me,'DOP853 q rad',dq,'E J',de,'thermal K',dt,'nominal O2/water rates mol/s',o['o2_rate'],o['water_rate'],flush=True)
+            print('R72 native material candidates',[(k,[(v['expression'],v['candidate_digest']) for v in laws[k]]) for k in ('material_atmosphere','material_water')],flush=True)
+        # Reuse preceding production contracts, not parallel acceptance harnesses.
+        r61_local_contract(energy);r65_local_contract(energy)
+    check('R72 64D topology, switched physical resources, native and independent numerical replay',contract)
+
+def r73_ship_coupling():
+    """Existing resource state and mass-metric projection; ideal prealigned event only."""
+    def contract():
+        import tempfile,numpy as np,sympy as sp
+        from scipy.integrate import solve_ivp
+        energy=core.atlas_execute(core.EPOCH,'engineering_research',{'distributed_full':True,'action_budget':1,'monomial_budget':90})
+        hybrid=core.atlas_execute(core.EPOCH,'engineering_research',{'hybrid_contact':True,'action_budget':3,'monomial_budget':90})
+        proofs={z['id']:z['arbitrary_input_invariants'] for z in hybrid['results']};require(all(proofs.values()))
+        def native_energy(e):
+            v0={'k':e['kinetic_before_j'],'t':0.,'w':0.};v1={'k':e['kinetic_after_j'],'t':e['heat_j'],'w':e['boundary_energy_j']};errors=[]
+            for pr in proofs['hybrid_energy_transfer']:
+                require(pr['formal_check']['verified']);expr=sp.sympify(pr['expression']);a=sorted(expr.free_symbols,key=str);f=sp.lambdify(a,expr,modules='numpy');errors.append(abs(float(f(*(v1[str(k)] for k in a))-f(*(v0[str(k)] for k in a)))))
+            return max(errors)
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/'state.json'
+            z=server.resource_session({'mode':'study','op':'session_start','live_equipment':True,'live_arm':True,'thermal_network':True,'priority_load':True,'distributed_network':True,'physical_network':True,'target':[0.,0.,0.],'angle':0.,'torque_limit':.25,'t':core.EPOCH+123.,'faults':{'eq_thermal_priority':1}},path)
+            rows=list(z['observed']);events=[]
+            params={'ship':'soyuz','port':[-5.,0.,0.],'offset':[3.,0.,0.],'relative_velocity':[.04,0.,0.],'relative_spin':[.001,0.,0.]}
+            old=json.loads(path.read_text());before=path.read_bytes()
+            # Independently solve the full saddle system, rather than the Schur projection.
+            kkt=[]
+            for ship in core.R73_SHIPS:
+                cp=core.station_ship_transition(old['state'],old['environment'],old['attached'],**{**params,'ship':ship});ev=cp['event']['impulse'];D=np.asarray(ev['mass_metric']);G=np.asarray(ev['contact_jacobian']);v=np.asarray(ev['pre_velocity']);n=G.shape[0]
+                exact=np.linalg.solve(np.block([[D,-G.T],[G,np.zeros((n,n))]]),np.r_[D@v,np.zeros(n)])
+                kerr=float(np.max(np.abs(exact[:len(v)]-ev['post_velocity'])));jerr=float(np.max(np.abs(exact[len(v):]-ev['impulse'])));require(kerr<1e-10 and jerr<1e-7 and cp['event']['constraint_residual']<1e-10 and cp['event']['linear_balance_residual_ns']<1e-8 and cp['event']['angular_balance_residual_nms']<1e-7 and cp['event']['heat_j']>=0.)
+                kkt.append((ship,kerr,jerr))
+            def op(name,**kw):
+                nonlocal z
+                prev=z;z=server.resource_session({'mode':'study','op':'session_'+name,'revision':z['revision'],**kw},path,_qualification_fixture=True);rows.extend(z['observed']);return prev,z
+            for invalid in ({'mode':'catalog','op':'session_dock_ship','revision':z['revision'],**params},{'mode':'study','op':'session_dock_ship','revision':'wrong',**params},{'mode':'study','op':'session_dock_ship','revision':z['revision'],**{**params,'relative_velocity':[1.,0.,0.]}}):
+                try:server.resource_session(invalid,path,_qualification_fixture=True)
+                except ValueError:pass
+                else:raise AssertionError('unsafe docking transition accepted')
+                require(path.read_bytes()==before)
+            a,b=op('dock_ship',**params);e=b['last_topology_event'];events.append(e);require(a['state_epoch']==b['state_epoch'] and e['mass_after_kg']==17200. and b['attached'][0]['frame']=='base')
+            require(np.max(np.abs(np.asarray(e['station_contact_impulse_ns'])+e['ship_contact_impulse_ns']))<1e-12)
+            snap=json.loads(path.read_text());cfg=snap['config'];ctrl=core.coupled_control(cfg['control'],4.);target=[.1,-20,0,40,0,-20,0]
+            cmd={'target_rad':list(np.radians(target)),'normal':[0.,1.,0.],'plane_m':0.,'contact':False,'free_cm':True,'attached':snap['attached']};at=snap['epoch']+snap['elapsed']
+            ref=solve_ivp(lambda t,y:core.coupled_rates(y.tolist(),{**snap['environment'],**core.solar_environment_at(at+t,y[:3])},cfg['angle'],cfg['fan'],control=ctrl,resource_faults=snap['faults'],spatial_command=cmd)[0],(0.,4.),snap['state'],method='DOP853',rtol=1e-8,atol=1e-9,max_step=.025);require(ref.success)
+            a,b=op('advance',arm_target=target);require(a['observed'][-1]['state']==b['observed'][0]['state']);yy=np.array(b['observed'][-1]['state']);dq=float(np.max(np.abs(yy[44:51]-ref.y[44:51,-1])));de=abs(yy[6]-ref.y[6,-1]);dt=float(np.max(np.abs(yy[[7,37,58,59,60,61,62,63]]-ref.y[[7,37,58,59,60,61,62,63],-1])));require(dq<1e-5 and de<1. and dt<1e-3)
+            o=b['observed'][-1]['observations']['spatial_arm'];require(o['docked_mass_kg']==7200. and o['composite_mass_kg']==17200. and o['mass_min_eigenvalue']>0.)
+            require(np.linalg.norm(np.asarray(o['base_linear_momentum_kg_m_s'])+o['arm_linear_momentum_kg_m_s'])<1e-7)
+            a,b=op('capture_cargos',mass=80,mass2=40);events.append(b['last_topology_event']);require(b['last_topology_event']['mass_after_kg']==17320. and len(b['attached'])==3)
+            a,b=op('release_cargos');events.append(b['last_topology_event']);require(len(b['attached'])==1 and b['attached'][0]['frame']=='base' and len(b['released'])==2)
+            a,b=op('undock_ship');events.append(b['last_topology_event']);require(not b['attached'] and len(b['released'])==3 and b['released'][-1]['frame']=='base' and b['released'][-1]['epoch']==b['state_epoch'] and b['last_topology_event']['mass_after_kg']==10000.)
+            a,b=op('advance');require(a['observed'][-1]['state']==b['observed'][0]['state'] and not b['attached']);require(server.resource_session({'mode':'study','op':'session_load'},path)['last_topology_event']==b['last_topology_event'])
+            er,br=r60_validate_rows(rows,energy);ne=max(native_energy(e) for e in events);require(ne<1e-6)
+            h0=None;he=0.
+            for row in rows:
+                y=row['state'];o=row['observations'];H=np.array(core.attitude_quaternion_rotate(y[10:14],o['spatial_arm']['body_momentum_nms']))-np.array(y[32:35]);h0=H if h0 is None else h0;he=max(he,float(np.max(np.abs(H-h0))))
+            require(he<1e-3)
+            print('R73 KKT errors',kkt,'constraint',events[0]['constraint_residual'],'linear',events[0]['linear_balance_residual_ns'],'angular',events[0]['angular_balance_residual_nms'],'station impulse',events[0]['station_contact_impulse_ns'],'heat J',events[0]['heat_j'],'energy J',er,'branch J',br,'angular Nms',he,'native event residual J',ne,'DOP853 q rad',dq,'E J',de,'thermal K',dt,flush=True)
+            print('R73 native energy candidates',[(p['expression'],p['candidate_digest']) for p in proofs['hybrid_energy_transfer']],flush=True)
+    check('R73 ideal ship/base constraint, continued coupled dynamics, release and native replay',contract)
+
+def r74_continuous_contact():
+    """Existing RK4 and resource owner, finite force at each shared stage."""
+    def contract():
+        import tempfile,numpy as np
+        from scipy.integrate import solve_ivp
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/'state.json'
+            request={'mode':'study','op':'session_start','live_equipment':True,'live_arm':True,'thermal_network':True,'priority_load':True,'distributed_network':True,'physical_network':True,'target':[0.,0.,0.],'angle':0.,'torque_limit':.25,'t':core.EPOCH+123.,'faults':{'eq_thermal_priority':1}}
+            z=server.resource_session(request,path)
+            def op(name,**kw):
+                nonlocal z
+                z=server.resource_session({'mode':'study','op':'session_'+name,'revision':z['revision'],**kw},path);return z
+            params={'ship':'soyuz','port':[-5.,0.,0.],'offset':[3.,0.,0.],'relative_velocity':[.008,0.,0.],'relative_spin':[0.,0.,0.],'gap':.005}
+            original=path.read_bytes()
+            try:server.resource_session({'mode':'study','op':'session_dock_ship','revision':z['revision'],**{k:v for k,v in params.items() if k!='gap'}},path)
+            except ValueError:pass
+            else:raise AssertionError('Old fixture exposed')
+            require(path.read_bytes()==original)
+            z=op('stage_ship',**params);snap=json.loads(path.read_text());require(z['dimensions']==78 and len(z['free_ship']['state'])==14)
+            old=path.read_bytes()
+            try:op('lock_ship')
+            except ValueError:pass
+            else:raise AssertionError('Lock before contact')
+            require(path.read_bytes()==old)
+            rows=[z['observed'][-1]]
+            z=op('advance');rows+=z['observed'][1:];require(z['elapsed']==8. and z['free_ship']['state']==z['observed'][-1]['free_ship_state'])
+            o=[r['observations']['free_ship'] for r in rows];require(any(a['force_n']>0 for a in o) and o[-1]['gap_m']>0 and o[-1]['dissipated_j']>0.)
+            require(max(abs(a['contact_power_residual_w']) for a in o)<1e-10)
+            require(max(np.linalg.norm(np.array(a['station_force_inertial_n'])+a['ship_force_inertial_n']) for a in o)<1e-10)
+            require(server.resource_session({'mode':'study','op':'session_load'},path)['free_ship']==z['free_ship'])
+            # Independently integrate the identical right-hand side with DOP853.
+            cfg=snap['config'];ctrl=core.coupled_control(cfg['control'],4.);env=snap['environment'];ship=snap['free_ship'];cmd={'target_rad':list(np.radians(snap['arm_target'])),'normal':[0.,1.,0.],'plane_m':0.,'contact':False,'free_cm':True,'attached':snap['attached']};epoch=snap['epoch']+snap['elapsed']
+            def rhs(t,x):
+                y=x[:64].tolist();k=x[64:];e={**env,**core.solar_environment_at(epoch+t,y[:3])};sk,c,_=core.ship_contact_rates(y,k,e,cmd,ship)
+                r,_=core.coupled_rates(y,e,cfg['angle'],cfg['fan'],control=ctrl,resource_faults=snap['faults'],spatial_command={**cmd,'external_contact':c});return r+sk
+            ref=solve_ivp(rhs,(0.,4.),snap['state']+ship['state'],method='DOP853',rtol=1e-9,atol=1e-10,max_step=.025);require(ref.success)
+            yy=np.asarray(z['observed'][-1]['state']+z['free_ship']['state']);diff=abs(yy-ref.y[:,-1]);require(max(diff[64:67])*1000<.001 and max(diff[67:70])*1000<.001)
+            # Prepared near-coincident test is not a continuous acquisition trajectory.
+            # Test the actual geometry gate and the subsequent release at its own epoch.
+            z=server.resource_session({**request,'op':'session_reset','revision':z['revision']},path)
+            z=op('stage_ship',**{**params,'gap':.00005,'relative_velocity':[0.,0.,0.]});z=server.resource_session({'mode':'study','op':'session_lock_ship','revision':z['revision']},path,_qualification_fixture=True);require(z['dimensions']==64 and not z['free_ship'] and z['attached'][0]['frame']=='base')
+            z=op('undock_ship');require(z['dimensions']==78 and z['free_ship'] and not z['attached']);require(server.resource_session({'mode':'study','op':'session_load'},path)['free_ship']==z['free_ship'])
+            print('R74 contact samples',[(r['dt'],a['gap_m'],a['force_n'],a['dissipated_j']) for r,a in zip(rows,o)],'DOP853 ship position m',max(diff[64:67])*1000,'velocity m/s',max(diff[67:70])*1000,'gate/release PASS',flush=True)
+            receipt=core.atlas_execute(core.EPOCH,'engineering_research',{'distributed_full':True,'action_budget':1,'monomial_budget':90});er,br=r60_validate_rows(rows,receipt)
+            print('R74 station ledger J',er,br,flush=True)
+        native=core.atlas_execute(core.EPOCH,'engineering_research',{'continuous_contact':True,'action_budget':3,'monomial_budget':90});require(native['seal']['status']=='PASS_SIGNED_RELEASE');require(all(a['arbitrary_input_invariants'] for a in native['results']))
+        print('R74 native candidates',[(a['id'],[(p['expression'],p['candidate_digest']) for p in a['arbitrary_input_invariants']]) for a in native['results']],flush=True)
+    check('Continuous common spacecraft RK4/contact, native energy and geometry gate',contract)
+
+def r75_ship_propulsion():
+    def contract():
+        import tempfile,numpy as np
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/'state.json'
+            request={'mode':'study','op':'session_start','live_equipment':True,'live_arm':True,'thermal_network':True,'priority_load':True,'distributed_network':True,'physical_network':True,'target':[0.,0.,0.],'angle':0.,'torque_limit':.25,'t':core.EPOCH+123.,'faults':{'eq_thermal_priority':1}}
+            z=server.resource_session(request,path)
+            def op(name,**kw):
+                nonlocal z
+                z=server.resource_session({'mode':'study','op':'session_'+name,'revision':z['revision'],**kw},path);return z
+            z=op('stage_ship',ship='soyuz',port=[-5.,0.,0.],offset=[3.,0.,0.],relative_velocity=[0.,0.,0.],relative_spin=[0.,0.,0.],gap=.5)
+            require(z['dimensions']==78);old=z;raw=path.read_bytes()
+            for patch in ({'mode':'catalog'},{'revision':'stale'},{'axes':[2,0,0,0,0,0]},{'failed':['unknown']},{'duration':0}):
+                invalid={'mode':'study','op':'session_ship_pulse','revision':z['revision'],'axes':[1,0,0,0,0,0],'failed':[],'duration':.25,**patch}
+                try:server.resource_session(invalid,path)
+                except ValueError:pass
+                else:raise AssertionError('Invalid pulse admitted')
+                require(path.read_bytes()==raw)
+            z=op('ship_pulse',axes=[1,0,0,0,0,0],failed=[],duration=.25);v=z['observed'][-1]['observations']['free_ship'];a=v['last_pulse']
+            require(z['elapsed']==old['elapsed']+.25 and z['dimensions']==79 and len(a['jets'])==24 and len({j['id'] for j in a['jets']})==24)
+            require(a['force_body_n']==[180.,0.,0.] and max(map(abs,a['moment_body_nm']))<1e-12 and abs(v['propellant_used_kg']-a['flow_kg_s']*.25)<1e-12)
+            require(sum(j['thrust_n'] for j in v['dpo']['jets'])==0 and 'pulse' not in z['free_ship'] and v['gap_m']<.5)
+            print('R75 axial',z['elapsed'],z['dimensions'],v['propellant_used_kg'],v['gap_m'],a['force_body_n'],flush=True)
+            old=z;z=op('ship_pulse',axes=[1,0,0,0,0,0],failed=['F3PA'],duration=.25);v=z['observed'][-1]['observations']['free_ship'];a=v['last_pulse'];require(a['flow_kg_s']==0 and z['free_ship']['state'][14]==old['free_ship']['state'][14] and sum(j['pair_off'] for j in a['jets'])==2)
+            old=z;z=op('ship_pulse',axes=[0,0,0,1,0,0],failed=[],duration=.25);v=z['observed'][-1]['observations']['free_ship'];a=v['last_pulse'];require(a['moment_body_nm'][2]>0 and max(map(abs,a['force_body_n']))<1e-12 and z['free_ship']['state'][14]>old['free_ship']['state'][14])
+            require(server.resource_session({'mode':'study','op':'session_load'},path)['free_ship']==z['free_ship'])
+            print('R75 rotational',z['elapsed'],v['propellant_used_kg'],a['moment_body_nm'],flush=True)
+            # All six axes, both signs and each failed virtual bank.
+            ship=z['free_ship'];catalog=core.ship_dpo_catalog();require(len(catalog)==24)
+            for i in range(6):
+                for sign in (-1,1):
+                    axes=[0]*6;axes[i]=sign;a=core.ship_dpo_allocate(ship,axes,[],.25);require(a['flow_kg_s']>0)
+                    q=a['force_body_n'] if i<3 else a['moment_body_nm'];require(q[([0,1,2,2,1,0][i])]*sign>0 and sum(abs(x)>1e-9 for x in q)==1)
+                    for j in a['jets']:
+                        if j['thrust_n']>0:require(core.ship_dpo_allocate(ship,axes,[j['id']],.25)['flow_kg_s']==0)
+        native=core.atlas_execute(core.EPOCH,'engineering_research',{'ship_propulsion':True,'action_budget':3,'monomial_budget':90});require(native['seal']['status']=='PASS_SIGNED_RELEASE');require(all(a['arbitrary_input_invariants'] for a in native['results']))
+        print('R75 native candidates',[(a['id'],[(p['expression'],p['candidate_digest']) for p in a['arbitrary_input_invariants']]) for a in native['results']],flush=True)
+    check('Common spacecraft DPO, exact epoch, fuel, paired failures and native ledger',contract)
+
+def r76_docking_sequence(*,gas_fixture=False,water_drive=False):
+    """One common trajectory, no prealigned fixture bypass in operational path."""
+    def contract():
+        import tempfile,numpy as np
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/'state.json'
+            request={'mode':'study','op':'session_start','live_equipment':True,'live_arm':True,'thermal_network':True,'priority_load':True,'distributed_network':True,'physical_network':True,'target':[0.,0.,0.],'angle':0.,'torque_limit':.25,'t':core.EPOCH+123.,'faults':{'eq_thermal_priority':1}}
+            if water_drive:request['water_drive']=water_drive
+            extra=14 if water_drive=='distributed' else 7 if water_drive else 0
+            z=server.resource_session(request,path)
+            def op(name,**kw):
+                nonlocal z
+                prev=z;z=server.resource_session({'mode':'study','op':'session_'+name,'revision':z['revision'],**kw},path)
+                if water_drive:
+                    require(z['observed'][0]['water_drive_state']==prev['water_drive'] and z['observed'][-1]['water_drive_state']==z['water_drive'])
+                    require(z['observed'][-1]['observations']['water_drive']['carrier_force_n'] is None)
+                return z
+            def reject(name,**kw):
+                old=path.read_bytes()
+                try:op(name,**kw)
+                except ValueError:pass
+                else:raise AssertionError('Disallowed command: '+name)
+                require(path.read_bytes()==old)
+            def observation():return z['observed'][-1]['observations']['free_ship']
+            op('stage_ship',ship='soyuz',port=[-5.,0.,0.],offset=[3.,0.,0.],relative_velocity=[.008,0.,0.],relative_spin=[0.,0.,0.],gap=.005)
+            reject('soft_capture');reject('lock_ship');reject('ship_coast',duration=0)
+            op('ship_coast',duration=1.);before=observation();require(before['capture_ready'] and not before['latched']);state=z['free_ship']['state'];station=z['observed'][-1]['state'];at=z['elapsed']
+            op('soft_capture');after=observation();require(z['free_ship']['state']==state and z['observed'][-1]['state']==station and z['elapsed']==at and after['latched'] and abs(after['elastic_j']-before['elastic_j'])<1e-14)
+            reject('soft_capture');reject('lock_ship');reject('ship_pulse',axes=[1,0,0,0,0,0],failed=[],duration=.25)
+            require(server.resource_session({'mode':'study','op':'session_load'},path)['free_ship']==z['free_ship'])
+            print('R76 captured',at,before['gap_m'],before['closing_m_s'],after['force_n'],after['elastic_j'],z['free_ship']['latch']['damping_ns_m'],flush=True)
+            op('ship_coast',duration=4.);o=observation();require(o['lock_ready'] and o['latched'] and o['dissipated_j']>after['dissipated_j'])
+            rows=[r['observations']['free_ship'] for r in z['observed']];require(max(abs(a['contact_power_residual_w']) for a in rows)<1e-12);require(max(np.linalg.norm(np.array(a['ship_force_inertial_n'])+a['station_force_inertial_n']) for a in rows)<1e-12)
+            require(any(a['force_n']<0 for a in rows));print('R76 retained samples',[(r['dt'],a['gap_m'],a['lateral_m'],a['relative_speed_m_s'],a['force_n'],a['dissipated_j']) for r,a in zip(z['observed'],rows)],flush=True)
+            op('lock_ship');e=z['last_topology_event'];require(z['dimensions']==64+extra and not z['free_ship'] and len(z['attached'])==1 and e['kind']=='ship_retained_lock');require(abs(e['energy_event_residual_j'])<1e-12 and e['mass_after_kg']==17200. and e['locked_elastic_j']==o['elastic_j']);require(z['ship_fixture']['locked_elastic_j']==o['elastic_j'])
+            print('R76 lock',z['elapsed'],e['mass_after_kg'],e['locked_elastic_j'],e['heat_j'],e['energy_event_residual_j'],flush=True)
+            # Declared previously unmodeled inventories: no material is added.
+            params={'capacity_j':3600000.,'energy_j':1800000.,'thermal_capacity_j_k':100000.,'temperature_k':305.,'conductance_w_k':10.,'charge_limit_w':100.}
+            op('ship_services',enabled=True,parameters=params);require(z['dimensions']==66+extra and z['ship_services']['state']==[1800000.,305.]);reject('ship_services',enabled=True,parameters=params);reject('undock_ship')
+            op('advance');require(z['elapsed']==13. and z['dimensions']==66+extra and z['observed'][-1]['observations']['spatial_arm']['composite_mass_kg']==17200.)
+            rows=z['observed'];ss=z['ship_services']['state'];pr=rows[-1]['observations']['ship_services'];require(ss[0]>params['energy_j'] and ss[1]<params['temperature_k']);exact=params['capacity_j']-(params['capacity_j']-params['energy_j'])*math.exp(-params['charge_limit_w']*4/params['capacity_j']);require(abs(ss[0]-exact)<1e-5)
+            receipt=core.atlas_execute(core.EPOCH,'engineering_research',{'distributed_full':True,'action_budget':1,'monomial_budget':90});er,br=r60_validate_rows(rows,receipt)
+            print('R76 service',ss,pr['power_export_w'],pr['heat_to_station_w'],'analytic charge error',abs(ss[0]-exact),'station native ledger',er,br,flush=True)
+            op('ship_services',enabled=False);require(z['ship_services']['state']==ss and not z['ship_services']['enabled'])
+            if gas_fixture:
+                from scipy.integrate import solve_ivp
+                gp={'volumes_m3':[8.,.2,.1],'pressures_pa':[101000.,96000.,76000.],'temperatures_k':[295.,295.,295.],'fractions':[.21,.7896,.0004],'valve_mol_s_pa':1e-5,'leak_mol_s_pa':1e-9,'limit_mol_s':1e-4,'test_duration_s':4.}
+                def gasobs():return z['observed'][-1]['observations']['ship_services']['gas_fixture']
+                def totals(a):return [*a['total_species_mol'],a['total_internal_energy_j'],a['total_mass_kg']]
+                reject('ship_gas',action='equalize');station=z['observed'][-1]['state']
+                op('ship_gas',action='register',parameters=gp);require(z['dimensions']==78+extra and z['observed'][-1]['state']==station and z['ship_services']['state'][:2]==ss);reject('ship_gas',action='register',parameters=gp);reject('ship_gas',action='equalize')
+                initial=gasobs();initial_totals=totals(initial);require(initial['station_observation']['station_valve']=='BLOCKED_VARIABLE_MASS')
+                op('ship_gas',action='test_start');reject('ship_gas',action='test_finish');reject('undock_ship');op('advance');op('ship_gas',action='test_finish');g=gasobs();require(g['test']['status']=='PASS_SCOPED' and 0<g['test']['mean_leak_mol_s']<gp['limit_mol_s']);print('R77 fixture test',g['test'],'mass',g['total_mass_kg'],flush=True)
+                op('ship_gas',action='equalize');reject('undock_ship');before=gasobs();gas=z['ship_services']['gas'];start=z['ship_services']['state'][2:];sol=solve_ivp(lambda t,x:core.ship_gas_rates(list(x),gas)[0],(0.,4.),start,method='DOP853',rtol=1e-11,atol=1e-10);require(sol.success)
+                op('advance');g=gasobs();diff=np.abs(np.array(z['ship_services']['state'][2:])-sol.y[:,-1]);require(max(diff)<1e-7);require(abs(g['volumes'][0]['pressure_pa']-g['volumes'][1]['pressure_pa'])<abs(before['volumes'][0]['pressure_pa']-before['volumes'][1]['pressure_pa']));require(max(abs(a-b) for a,b in zip(totals(g),initial_totals))<1e-7)
+                print('R77 equalization',[(a['pressure_pa'],a['temperature_k']) for a in before['volumes']],[(a['pressure_pa'],a['temperature_k']) for a in g['volumes']], 'RK4/DOP853',diff.tolist(),'ledger',[a-b for a,b in zip(totals(g),initial_totals)],flush=True)
+                op('ship_gas',action='isolate');state=z['ship_services']['state'];require(server.resource_session({'mode':'study','op':'session_load'},path)['ship_services']['state']==state);reject('ship_gas',action='equalize')
+                # Explicit negative fixture, same RHS and RK4, no synthetic PASS.
+                bad=core.ship_gas_command(core.ship_service_initial(params),'register',{**gp,'leak_mol_s_pa':1e-7},0.,7200.);bad=core.ship_gas_command(bad,'test_start',None,0.,7200.);x=bad['state'][2:]
+                for j in range(320):x=core.rk4_step(lambda v,t:core.ship_gas_rates(v,bad['gas'])[0],x,j*.0125,.0125)
+                bad={**bad,'state':bad['state'][:2]+x};bad=core.ship_gas_command(bad,'test_finish',None,4.,7200.);require(bad['gas']['test']['status']=='FAIL_SCOPED');print('R77 negative leak',bad['gas']['test'],flush=True)
+                try:core.ship_gas_command(bad,'equalize',None,4.,7200.)
+                except ValueError:pass
+                else:raise AssertionError('Failed seal witness admitted equalization')
+                # Different mixtures, reverse internal flow; full species and
+                # enthalpy flux must use upstream composition rather than a fixed air ratio.
+                mix,xx=core.ship_gas_initial({**gp,'pressures_pa':[92000.,100000.,76000.],'temperatures_k':[290.,305.,280.],'fractions':[[.25,.749,.001],[.19,.80,.01],[.21,.7896,.0004]]},7200.);mix['mode']='equalize';d,report=core.ship_gas_rates(xx,mix);flux=report['valve']['species_rate_mol_s'];require(report['valve']['molar_rate_mol_s']<0 and abs(flux[0]/sum(flux)-.19)<1e-14 and abs(flux[2]/sum(flux)-.01)<1e-14);require(max(abs(sum(d[4*i+j] for i in range(3))) for j in range(4))<1e-12)
+                base=totals(report)
+                for j in range(320):xx=core.rk4_step(lambda v,t:core.ship_gas_rates(v,mix)[0],xx,j*.0125,.0125)
+                _,report2=core.ship_gas_rates(xx,mix);require(max(abs(a-b) for a,b in zip(totals(report2),base))<1e-7);require(report2['volumes'][0]['moles'][0]>report['volumes'][0]['moles'][0]);print('R77 mixed reverse-flow',flux,'ledger',[a-b for a,b in zip(totals(report2),base)],flush=True)
+                op('undock_ship');require(z['dimensions']==92+extra and z['ship_services']['state']==state);op('ship_coast',duration=.25);require(z['dimensions']==92+extra and z['ship_services']['state'][:2]==ss and max(abs(a-b) for a,b in zip(totals(gasobs()),initial_totals))<1e-7)
+            else:
+                op('undock_ship');require(z['dimensions']==80+extra and not z['attached'] and not observation()['latched']);require(abs(observation()['elastic_j']-o['elastic_j'])<1e-7 and observation()['dissipated_j']>=o['dissipated_j']);require(z['ship_services']['state']==ss)
+                op('ship_coast',duration=.25);require(z['ship_services']['state']==ss and z['dimensions']==80+extra and z['elapsed']==13.25)
+            print('R76 release',z['elapsed'],observation()['elastic_j'],observation()['dissipated_j'],'ship service isolated',ss,flush=True)
+        service=core.atlas_execute(core.EPOCH,'engineering_research',{'ship_services':True,'action_budget':3,'monomial_budget':90});require(service['seal']['status']=='PASS_SIGNED_RELEASE' and service['results'][0]['arbitrary_input_invariants'])
+        print('R76 service native',[(p['expression'],p['candidate_digest']) for p in service['results'][0]['arbitrary_input_invariants']],flush=True)
+        native=core.atlas_execute(core.EPOCH,'engineering_research',{'continuous_contact':True,'action_budget':3,'monomial_budget':90});require(native['seal']['status']=='PASS_SIGNED_RELEASE');ret=[a for a in native['results'] if a['id']=='retained_contact_work'];require(len(ret)==1 and ret[0]['arbitrary_input_invariants'])
+        print('R76 native candidates',[(a['id'],[(p['expression'],p['candidate_digest']) for p in a['arbitrary_input_invariants']]) for a in native['results']],flush=True)
+        if gas_fixture:
+            native=core.atlas_execute(core.EPOCH,'engineering_research',{'ship_gas':True,'action_budget':3,'monomial_budget':90});require(native['seal']['status']=='PASS_SIGNED_RELEASE' and len(native['results'])==2 and all(a['arbitrary_input_invariants'] for a in native['results']))
+            print('R77 native candidates',[(a['id'],[(p['expression'],p['candidate_digest']) for p in a['arbitrary_input_invariants']]) for a in native['results']],flush=True)
+    check('Common trajectory gas fixture, leak positive/negative, native balances' if gas_fixture else 'Common trajectory soft capture, lock, stored energy, release, native contact',contract)
+
+def material_transport_qualification():
+    """One combined local operator contract; no operational valve admission."""
+    def contract():
+        import numpy as np
+        # Actual existing spatial metric with a retained base-fixed ship and nonzero joints.
+        y=[0.]*64;y[44:51]=np.radians(core.ARM_INITIAL).tolist()
+        ship_mass,ship_inertia=core.R73_SHIPS['soyuz'];attached=[{'frame':'base','ship':'soyuz','mass':ship_mass,'center_base_m':[-8.,0.,0.],'inertia_base':np.diag(ship_inertia).tolist()}]
+        ref=[10.,5.];cur=[8.,7.];rate=[-.2,.2];pos=[[-3.,0.,0.],[-8.,2.,1.]]
+        a=core.material_frozen_metric(y,attached,pos,ref,cur,rate);b=core.arm_spatial_state(y,{'attached':attached},{},impulse_metric=True)
+        A=np.array(a['mass_matrix_si']);D=np.array(a['mass_matrix_rate_si']);d=np.array(cur)-ref;rr=np.array(pos)
+        expected=sum((mass*((r@r)*np.eye(3)-np.outer(r,r)) for r,mass in zip(rr,d)),np.zeros((3,3)))
+        require(np.max(np.abs(A[3:6,3:6]-b['mass'][3:6,3:6]-expected))<1e-8)
+        require(np.max(np.abs(np.array(a['center_of_mass_m'])-b['center_of_mass_m']-d@rr/b['mass_total']))<1e-12)
+        h=.01
+        plus=core.material_frozen_metric(y,attached,pos,ref,(np.array(cur)+h*np.array(rate)).tolist(),rate)
+        minus=core.material_frozen_metric(y,attached,pos,ref,(np.array(cur)-h*np.array(rate)).tolist(),rate)
+        dm=(np.array(plus['mass_matrix_si'])-np.array(minus['mass_matrix_si']))/(2*h)-D
+        ds=(np.array(plus['frozen_reduced_metric_si'])-np.array(minus['frozen_reduced_metric_si']))/(2*h)-a['frozen_reduced_metric_rate_si']
+        require(np.max(np.abs(dm))<1e-7 and np.max(np.abs(ds))<1e-7)
+        # An independently assembled point velocity field gives the metric's change of kinetic energy.
+        vel=np.array([.2,-.4,.1,.01,-.02,.03]+[.001]*7);base=vel[:3];spin=vel[3:6]
+        ke=.5*sum(mass*np.dot(base+np.cross(spin,r),base+np.cross(spin,r)) for r,mass in zip(rr,d))
+        require(abs(.5*vel@(A-b['mass'])@vel-ke)<1e-10)
+        wheel=[.4,-.3,.1];rel=[[.03,.01,0.],[-.04,.02,.03]];pr=np.array(cur)[:,None]*np.array(rel)
+        target=(A[:6]@vel+np.r_[pr.sum(axis=0),np.cross(rr,pr).sum(axis=0)]+np.r_[np.zeros(3),wheel]).tolist()
+        momentum=core.material_frozen_momentum(a,pos,cur,rel,vel[6:].tolist(),wheel,target)
+        verr=max(abs(np.r_[momentum['base_velocity_m_s'],momentum['base_angular_velocity_rad_s']]-vel[:6]));pres=max(map(abs,momentum['momentum_residual']))
+        require(verr<1e-12 and pres<1e-8)
+        # One shared face through an arbitrary finite graph, signed reversal.
+        f=core.material_face_flux([.1,.2],[.032,.028],5.,face_m=[1.,2.,3.],velocity_m_s=[.5,-.4,.2]);rev=core.material_face_flux([-.1,-.2],[.032,.028],-5.,face_m=[1.,2.,3.],velocity_m_s=[.5,-.4,.2]);require(f['mechanical_flux_resolved'])
+        flux=[f['mass_rate_kg_s'],*f['momentum_rate_n'],*f['angular_momentum_rate_nm'],f['total_energy_flux_w']];reverse=[rev['mass_rate_kg_s'],*rev['momentum_rate_n'],*rev['angular_momentum_rate_nm'],rev['total_energy_flux_w']];require(max(abs(x+y) for x,y in zip(flux,reverse))<1e-14)
+        rates=[[0.]*8 for _ in range(3)];core.material_face_incidence(rates,0,1,flux);core.material_face_incidence(rates,1,2,reverse);require(max(abs(x) for x in np.sum(rates,axis=0))<1e-14)
+        # Existing gas field uses the same face ledger. No geometry is guessed.
+        gas,x=core.ship_gas_initial({'volumes_m3':[8.,.2,.1],'pressures_pa':[101000.,96000.,76000.],'temperatures_k':[295.]*3,'fractions':[.21,.7896,.0004],'valve_mol_s_pa':1e-5,'leak_mol_s_pa':1e-9,'limit_mol_s':1e-4,'test_duration_s':4.},ship_mass);gas['mode']='equalize';dgas,o=core.ship_gas_rates(x,gas)
+        require(not o['valve']['mechanical_flux_resolved'] and o['valve']['momentum_rate_n'] is None and abs(sum(o['volume_mass_rates_kg_s']))<1e-14)
+        masses=[v['mass_kg'] for v in o['volumes']];locations=[[-8.,0.,0.],[-5.5,0.,0.],[-5.5,.1,0.]];g=core.material_frozen_metric(y,attached,locations,masses,masses,o['volume_mass_rates_kg_s']);require(g['mass_total_kg']==b['mass_total'])
+        print('Material metric COM rate',a['center_of_mass_rate_body_m_s'],'inertia rate',a['inertia_rate_about_mount_kg_m2_s'],'min eigen',a['minimum_eigenvalue'],'FD',float(np.max(np.abs(dm))),float(np.max(np.abs(ds))),'velocity residual',float(verr),'momentum residual',pres,flush=True)
+        print('Material face',f,'gas volume mass rates',o['volume_mass_rates_kg_s'],'declared fixture COM rate',g['center_of_mass_rate_body_m_s'],flush=True)
+        for bad in ([8.,8.],[-1.,16.]):
+            try:core.material_frozen_metric(y,attached,pos,ref,bad,rate)
+            except ValueError:pass
+            else:raise AssertionError('Invalid redistribution admitted')
+        native=core.atlas_execute(core.EPOCH,'engineering_research',{'material_transport':True,'action_budget':3,'monomial_budget':90});require(native['seal']['status']=='PASS_SIGNED_RELEASE' and len(native['results'])==5 and all(a['arbitrary_input_invariants'] for a in native['results']))
+        # Require a nontrivial moment relation involving both mass/position and moment, not merely constants.
+        import sympy as sp
+        rels=[sp.sympify(v['expression']) for v in native['results'][-1]['arbitrary_input_invariants']]
+        require(any('s' in {str(x) for x in v.free_symbols} and 'm' in {str(x) for x in v.free_symbols} for v in rels) and any('j' in {str(x) for x in v.free_symbols} and 's' in {str(x) for x in v.free_symbols} for v in rels))
+        print('Material native',[(a['id'],[(p['expression'],p['candidate_digest']) for p in a['arbitrary_input_invariants']]) for a in native['results']],flush=True)
+    check('Shared material face, frozen 13-speed metric and momentum, native moment relations',contract)
+
+def material_moving_qualification():
+    """One combined extension of the existing transport contract. Not valve admission."""
+    def contract():
+        import numpy as np
+        from scipy.integrate import solve_ivp
+        y=[0.]*64;y[44:51]=np.radians(core.ARM_INITIAL).tolist()
+        sm,I=core.R73_SHIPS['soyuz'];attached=[{'frame':'base','ship':'soyuz','mass':sm,'center_base_m':[-8.,0.,0.],'inertia_base':np.diag(I).tolist()}]
+        parcels=[{'mass_kg':10.,'origin_m':[-3.,0.,0.],'axis':[1.,0.,0.],'bounds_m':[-2.,2.],'drive_n':.2,'damping_ns_m':1.},{'mass_kg':5.,'origin_m':[-8.,2.,1.],'axis':[0.,1.,0.],'bounds_m':[-2.,2.],'drive_n':-.1,'damping_ns_m':.5}]
+        model=core.material_moving_prepare(y,attached,parcels,mobile_arm=True);x=[0.]*33;x[3]=1.;x[7:13]=[.2,-.4,.1,.01,-.02,.03];x[15:17]=[.01,-.02];x[17:24]=y[44:51];x[24:31]=[.01,-.02,.015,.02,-.01,.003,-.004];initial=x[:]
+        rhs=lambda z,t:core.material_moving_rates(z,model)[0]
+        d,o=core.material_moving_rates(x,model);D=np.asarray(o['mass_matrix_rate_si']);h=.0001
+        plus=core.material_moving_rates(np.asarray(x)+h*np.asarray(d),model)[1]['mass_matrix_si'];minus=core.material_moving_rates(np.asarray(x)-h*np.asarray(d),model)[1]['mass_matrix_si'];fd=float(np.max(abs((np.array(plus)-minus)/(2*h)-D)));require(fd<1e-5,'metric derivative incl joint and material motion')
+        # Reuse R78 momentum reconstruction on the actual moving trajectory.
+        points=model['origins']+np.asarray(x[13:15])[:,None]*model['axes'];rel=model['axes']*np.asarray(x[15:17])[:,None]
+        r=core.material_frozen_momentum({'mass_matrix_si':np.asarray(o['mass_matrix_si'])[:13,:13]},points,model['masses'],rel,x[24:31],[0.]*3,o['total_momentum_body_at_mount']);reconstruction=float(max(abs(np.r_[r['base_velocity_m_s'],r['base_angular_velocity_rad_s']]-x[7:13])));require(reconstruction<1e-12)
+        stats=dict.fromkeys(('linear','angular','energy','com','power','carrier','guide','quaternion'),0.);steps=200;dt=.02
+        for i in range(steps):
+            x=core.rk4_step(rhs,x,i*dt,dt);_,b=core.material_moving_rates(x,model)
+            row={'linear':max(abs(np.asarray(b['linear_momentum_inertial'])-o['linear_momentum_inertial'])),'angular':max(abs(np.asarray(b['angular_momentum_origin_inertial'])-o['angular_momentum_origin_inertial'])),'energy':abs(b['kinetic_j']+b['heat_j']-b['work_j']-o['kinetic_j']),'com':max(abs(np.asarray(b['center_of_mass_inertial_m'])-o['center_of_mass_inertial_m']-(i+1)*dt*np.asarray(o['linear_momentum_inertial'])/model['wet_mass'])),'power':abs(b['power_residual_w']),'carrier':max(map(abs,b['carrier_balance_residual'])),'guide':max(map(abs,b['guide_drive_residual_n'])),'quaternion':abs(np.linalg.norm(x[3:7])-1)}
+            stats={k:max(stats[k],float(row[k])) for k in stats};require(b['min_eigenvalue']>0)
+        require(stats['linear']<1e-6 and stats['angular']<2e-6 and stats['energy']<1e-6 and stats['com']<1e-9 and stats['power']<1e-9 and stats['carrier']<1e-8 and stats['guide']<1e-10 and stats['quaternion']<1e-9,'moving trajectory balance')
+        ref=solve_ivp(lambda t,z:rhs(z,t),(0,4),initial,method='DOP853',rtol=1e-12,atol=1e-13);require(ref.success);diff=np.abs(np.array(x)-ref.y[:,-1]);comparison={'mount_position_m':float(max(diff[:3])),'mount_velocity_m_s':float(max(diff[7:10])),'spin_rad_s':float(max(diff[10:13])),'parcel_position_m':float(max(diff[13:15])),'parcel_velocity_m_s':float(max(diff[15:17])),'joint_angle_rad':float(max(diff[17:24])),'joint_rate_rad_s':float(max(diff[24:31])),'energy_ledger_j':float(max(diff[-2:]))};require(max(comparison.values())<1e-6)
+        # Independent exact scalar reduction: one guide through the wet COM,
+        # no rotation; use reduced mass and constant driving + damping.
+        wet=core.arm_spatial_state(y,{'attached':attached},{},impulse_metric=True);p={'mass_kg':10.,'origin_m':wet['center_of_mass_m'].tolist(),'axis':[1.,0.,0.],'bounds_m':[-2.,2.],'drive_n':.2,'damping_ns_m':1.};lock=core.material_moving_prepare(y,attached,[p]);z=[0.]*17;z[3]=1.;lrhs=lambda z,t:core.material_moving_rates(z,lock)[0]
+        for i in range(100):z=core.rk4_step(lrhs,z,i*.02,.02)
+        mu=p['mass_kg']*lock['dry_mass']/lock['wet_mass'];exact_u=p['drive_n']/p['damping_ns_m']*(1-math.exp(-p['damping_ns_m']*2/mu));exact_s=p['drive_n']/p['damping_ns_m']*(2-mu/p['damping_ns_m']*(1-math.exp(-p['damping_ns_m']*2/mu)));analytic=[abs(z[13]-exact_s),abs(z[14]-exact_u),abs(z[0]+p['mass_kg']/lock['wet_mass']*exact_s),max(map(abs,z[10:13]))];require(max(analytic)<1e-9,'independent reduced-mass analytic trajectory')
+        # Finite family is not hardwired to two: verify a third oblique guide.
+        third={'mass_kg':3.,'origin_m':[1.,1.,1.],'axis':[1/np.sqrt(2),0.,1/np.sqrt(2)],'bounds_m':[-2.,2.],'drive_n':.05,'damping_ns_m':.2};m3=core.material_moving_prepare(y,attached,parcels+[third]);z3=[0.]*21;z3[3]=1.;z3[7:13]=initial[7:13];z3[16:19]=[.01,-.02,.03];_,b3=core.material_moving_rates(z3,m3);require(len(b3['parcel_force_body_n'])==3 and abs(b3['power_residual_w'])<1e-9)
+        for bad in (dict(p,damping_ns_m=-1.),dict(p,mass_kg=1e6)):
+            try:core.material_moving_prepare(y,attached,[bad])
+            except ValueError:pass
+            else:raise AssertionError('Invalid material fixture admitted')
+        bad=z[:];bad[13]=3.
+        try:core.material_moving_rates(bad,lock)
+        except ValueError:pass
+        else:raise AssertionError('Unqualified endpoint impact admitted')
+        print('Moving material balance',json.dumps(stats),'comparison',json.dumps(comparison),'analytic',analytic,'metric derivative FD',fd,'reconstruction',reconstruction,'initial',initial,'final',x,'body COM displacement',(np.array(b['center_of_mass_body_m'])-o['center_of_mass_body_m']).tolist(),'metric change',float(np.max(abs(np.asarray(b['mass_matrix_si'])-o['mass_matrix_si']))),'heat',b['heat_j'],'work',b['work_j'],'initial reaction',o['carrier_reaction_body'],flush=True)
+        native=core.atlas_execute(core.EPOCH,'engineering_research',{'moving_material':True,'action_budget':4,'monomial_budget':180});require(native['seal']['status']=='PASS_SIGNED_RELEASE' and len(native['results'])==6 and all(a['arbitrary_input_invariants'] for a in native['results']))
+        # Require discovered multi-coordinate, nonconstant mixed moments; no target expression is passed to Atlas.
+        import sympy as sp
+        for item,axes in zip(native['results'][:3],[{'m','x','s'},{'m','j','s'},{'m','j','s','t'}]):
+            require(any(axes.issubset({str(k) for k in sp.sympify(v['expression']).free_symbols}) for v in item['arbitrary_input_invariants']),'Missing native moment relation')
+        print('Moving material native',json.dumps({'input':native['input'],'results':[{k:a[k] for k in ('id','arbitrary_input_invariants')} for a in native['results']]},ensure_ascii=False),flush=True)
+    check('Continuous material motion, full passive 7R spatial metric, wall reaction, analytic reference and native moments',contract)
+
+def material_distributed_qualification():
+    """Existing contract extended: exact distributed metric, pressure work, public trial route."""
+    def contract():
+        import numpy as np
+        from scipy.integrate import solve_ivp
+        y=[0.]*64;y[44:51]=np.radians(core.ARM_INITIAL).tolist()
+        sm,I=core.R73_SHIPS['soyuz'];attached=[{'frame':'base','ship':'soyuz','mass':sm,'center_base_m':[-8.,0.,0.],'inertia_base':np.diag(I).tolist()}]
+        # Arbitrary non-axis-aligned extended line, nonzero spin and passive joint rates.
+        e=np.array([1.,2.,3.]);e/=np.linalg.norm(e)
+        hp={'area_m2':.001,'pressure_a_pa':101000.,'pressure_b_pa':96000.,'compliance_a_m3_pa':1e-7,'compliance_b_m3_pa':1e-7}
+        p={'mass_kg':10.,'origin_m':[-3.,0.,0.],'axis':e.tolist(),'bounds_m':[-2.,2.],'drive_n':0.,'damping_ns_m':4.,'half_length_m':.5,'hydraulic':hp}
+        model=core.material_moving_prepare(y,attached,[p],mobile_arm=True)
+        x=[0.]*31;x[3]=1.;x[7:13]=[.2,-.4,.1,.01,-.02,.03];x[13:15]=[.03,.01];x[15:22]=y[44:51];x[22:29]=[.01,-.02,.015,.02,-.01,.003,-.004]
+        d,o=core.material_moving_rates(x,model);D=np.asarray(o['mass_matrix_rate_si']);h=.0001
+        plus=core.material_moving_rates(np.asarray(x)+h*np.asarray(d),model)[1]['mass_matrix_si'];minus=core.material_moving_rates(np.asarray(x)-h*np.asarray(d),model)[1]['mass_matrix_si'];fd=float(np.max(abs((np.array(plus)-minus)/(2*h)-D)));require(fd<1e-5)
+        # Independently integrate the uniform density analytic inertia about its own centre.
+        point=core.material_moving_prepare(y,attached,[dict(p,half_length_m=0.)],mobile_arm=True)
+        inertia=p['mass_kg']*p['half_length_m']**2/3*(np.eye(3)-np.outer(e,e));delta=point['dry_metric'][3:6,3:6]-model['dry_metric'][3:6,3:6]
+        inertia_error=float(np.max(abs(delta-inertia)));require(inertia_error<1e-9 and abs(o['power_residual_w'])<1e-9)
+        # At zero displacement, full reference metric (including distributed inertia) is recovered.
+        x0=x[:];x0[13]=0.;_,oo=core.material_moving_rates(x0,model);wet=core.arm_spatial_state(y,{'attached':attached},{},impulse_metric=True)
+        require(np.max(abs(np.asarray(oo['mass_matrix_si'])[:13,:13]-wet['mass']))<1e-8)
+        E0=o['kinetic_j']+o['pressure_energy_j'];rhs=lambda z,t:core.material_moving_rates(z,model)[0];initial=x[:];err=0.;momentum=0.;angular=0.
+        for i in range(100):
+            x=core.rk4_step(rhs,x,i*.02,.02);_,z=core.material_moving_rates(x,model)
+            err=max(err,abs(z['kinetic_j']+z['heat_j']+z['pressure_energy_j']-z['work_j']-E0));momentum=max(momentum,max(abs(np.array(z['linear_momentum_inertial'])-o['linear_momentum_inertial'])));angular=max(angular,max(abs(np.array(z['angular_momentum_origin_inertial'])-o['angular_momentum_origin_inertial'])))
+            require(abs(z['power_residual_w'])<1e-9 and max(map(abs,z['carrier_balance_residual']))<1e-8 and max(map(abs,z['guide_drive_residual_n']))<1e-9)
+        ref=solve_ivp(lambda t,z:rhs(z,t),(0,2),initial,method='DOP853',rtol=1e-12,atol=1e-13);require(ref.success);diff=float(max(abs(np.array(x)-ref.y[:,-1])));require(err<1e-6 and momentum<1e-6 and angular<2e-6 and diff<1e-6)
+        # Independent damped-oscillator solution: guide through COM, no spin.
+        q=dict(p,origin_m=wet['center_of_mass_m'].tolist(),axis=[1.,0.,0.]);locked=core.material_moving_prepare(y,attached,[q]);v=[0.]*17;v[3]=1.;lrhs=lambda z,t:core.material_moving_rates(z,locked)[0]
+        for i in range(100):v=core.rk4_step(lrhs,v,i*.02,.02)
+        mu=q['mass_kg']*locked['dry_mass']/locked['wet_mass'];k=hp['area_m2']**2*(1/hp['compliance_a_m3_pa']+1/hp['compliance_b_m3_pa']);equil=hp['area_m2']*(hp['pressure_a_pa']-hp['pressure_b_pa'])/k;gamma=q['damping_ns_m']/(2*mu);omega=math.sqrt(k/mu-gamma**2);t=2.
+        exact_s=equil*(1-math.exp(-gamma*t)*(math.cos(omega*t)+gamma/omega*math.sin(omega*t)));exact_u=equil*math.exp(-gamma*t)*(k/mu)/omega*math.sin(omega*t)
+        analytic=[abs(v[13]-exact_s),abs(v[14]-exact_u),abs(v[0]+q['mass_kg']/locked['wet_mass']*exact_s),max(map(abs,v[10:13]))];require(max(analytic)<1e-7)
+        req={'mode':'study','op':'material_pressure','mass_kg':10.,'half_length_m':.5,**hp,'damping_ns_m':4.,'duration_s':2.,'mobile_arm':True}
+        trial=core.workspace_run(req);require(len(trial['samples'])==101 and trial['max_energy_residual_j']<1e-6 and trial['max_linear_momentum_residual']<1e-6 and trial['max_angular_momentum_residual']<1e-6)
+        json.dumps(trial,allow_nan=False)
+        for bad in (dict(req,mode='real'),dict(req,compliance_a_m3_pa=0.),dict(req,area_m2=.01,compliance_a_m3_pa=1e-9,mass_kg=.1),dict(req,unqualified_valve=True)):
+            try:core.workspace_run(bad)
+            except ValueError:pass
+            else:raise AssertionError('Unqualified material operation admitted')
+        native=core.atlas_execute(core.EPOCH,'engineering_research',{'distributed_material':True,'action_budget':4,'monomial_budget':180});require(native['seal']['status']=='PASS_SIGNED_RELEASE' and len(native['results'])==3 and all(a['arbitrary_input_invariants'] for a in native['results']))
+        import sympy as sp
+        for item,axes in zip(native['results'],[{'m','s','j'},{'a','b','p','q'},{'e','h','k'}]):require(any(axes.issubset({str(k) for k in sp.sympify(v['expression']).free_symbols}) for v in item['arbitrary_input_invariants']),'Missing native coupled relation')
+        print('Distributed pressure mechanics',json.dumps({'inertia_error':inertia_error,'metric_derivative_fd':fd,'energy_error':err,'linear_error':momentum,'angular_error':angular,'DOP853_max_mixed_state_difference':diff,'analytic':analytic,'trial_initial':trial['samples'][0],'trial_final':trial['samples'][-1],'trial_energy_residual':trial['max_energy_residual_j'],'trial_linear_residual':trial['max_linear_momentum_residual'],'trial_angular_residual':trial['max_angular_momentum_residual']},ensure_ascii=False),flush=True)
+        print('Distributed material native',json.dumps({'input':native['input'],'results':[{k:a[k] for k in ('id','arbitrary_input_invariants')} for a in native['results']]},ensure_ascii=False),flush=True)
+    check('Distributed uniform line, compliant pressure reaction, work, analytic reference and research operator',contract)
+
+def hydraulic_transient_qualification():
+    def contract():
+        import numpy as np
+        from scipy.integrate import solve_ivp
+        req={'mode':'study','op':'hydraulic_network','volume_a_l':10.,'volume_b_l':8.,'volume_c_l':3.,'pressure_a_kpa':100.,'pressure_b_kpa':95.,'pressure_c_kpa':80.,'temperature_a_k':300.,'temperature_b_k':290.,'temperature_c_k':295.,'compliance_l_kpa':.2,'inertance_pa_s2_m3':2e7,'resistance_pa_s_m3':5e7,'pump_head_kpa':40.,'pump_speed':.8,'valve_opening':.8,'return_opening':1.,'leak_opening':.35,'leak_alarm_kg_s':.03,'duration_s':4.}
+        r=core.workspace_run(req);a,b=r['samples'][0],r['samples'][-1];require(r['max_mass_residual_kg']<1e-10 and r['max_energy_residual_j']<1e-5 and r['max_power_residual_w']<1e-7);require(a['leak_diagnostic']['status']=='BELOW_THRESHOLD' and b['leak_diagnostic']['status']=='ABOVE_THRESHOLD');require(b['nodes'][2]['mass_kg']>a['nodes'][2]['mass_kg'] and b['pump_work_j']>0 and b['friction_heat_w']>0 and all(e['momentum_rate_n'] is None for e in b['edges']))
+        model=r['model'];ref=solve_ivp(lambda t,z:core.hydraulic_network_rates(z.tolist(),model)[0],(0,4),r['initial_state'],method='DOP853',rtol=1e-12,atol=1e-13);require(ref.success);diff=np.abs(np.array(r['final_state'])-ref.y[:,-1]);require(max(diff[:3])<1e-9 and max(diff[3:6])<.002 and max(diff[6:-1])<1e-9 and diff[-1]<1e-5)
+        isolated=core.workspace_run(dict(req,leak_opening=0.));require(len(isolated['model']['edges'])==2 and isolated['samples'][-1]['leak_diagnostic']['status']=='NO_PATH' and isolated['samples'][-1]['nodes'][2]==isolated['samples'][0]['nodes'][2])
+        passive=core.workspace_run(dict(req,pump_speed=0.,leak_opening=0.));energies=[s['pressure_energy_j']+s['flow_energy_j'] for s in passive['samples']];require(max(b-a for a,b in zip(energies,energies[1:]))<1e-8 and energies[-1]<energies[0]);require(passive['samples'][-1]['edges'][1]['flow_l_s']<0) # reverse-oriented return line
+        eq=core.workspace_run(dict(req,pump_speed=0.,pressure_a_kpa=100.,pressure_b_kpa=100.,pressure_c_kpa=100.));require(eq['initial_state']==eq['final_state'])
+        for bad in (dict(req,mode='real'),dict(req,valve_opening=0.),dict(req,leak_opening=.0001),dict(req,volume_a_l=0),dict(req,station_valve=True)):
+            try:core.workspace_run(bad)
+            except ValueError:pass
+            else:raise AssertionError('Invalid hydraulic control admitted')
+        # True HTTP route; no saved resource changes.
+        import tempfile
+        before=server.RESOURCE_STATE.read_bytes() if server.RESOURCE_STATE.exists() else None
+        http=server.ThreadingHTTPServer(('127.0.0.1',0),server.Handler);thread=threading.Thread(target=http.serve_forever,daemon=True);thread.start();origin=f'http://127.0.0.1:{http.server_port}'
+        def post(data):
+            q=urllib.request.Request(origin+'/api/science/workspace',data=json.dumps(data).encode(),headers={'Origin':origin,'Content-Type':'application/json'})
+            try:
+                with urllib.request.urlopen(q,timeout=30) as p:return p.status,json.load(p)
+            except urllib.error.HTTPError as e:return e.code,json.load(e)
+        try:
+            code,receipt=post(req);require(code==200 and receipt['samples'][-1]==b);require(post(dict(req,mode='real'))[0]==422);require(post(dict(req,valve_opening=0.))[0]==422);require(before==(server.RESOURCE_STATE.read_bytes() if server.RESOURCE_STATE.exists() else None))
+        finally:http.shutdown();http.server_close();thread.join()
+        native=core.atlas_execute(core.EPOCH,'engineering_research',{'hydraulic_transient':True,'action_budget':4,'monomial_budget':180});require(native['seal']['status']=='PASS_SIGNED_RELEASE' and len(native['results'])==3)
+        import sympy as sp
+        for item,axes in zip(native['results'],[{'a','b','c'},{'e','k','h','w'},{'a','v','p'}]):require(any(axes.issubset({str(k) for k in sp.sympify(v['expression']).free_symbols}) and v['formal_check']['verified'] for v in item['arbitrary_input_invariants']),'Missing native coupled hydraulic relation')
+        print('Hydraulic transient',json.dumps({'initial':a,'final':b,'mass_residual':r['max_mass_residual_kg'],'energy_residual':r['max_energy_residual_j'],'power_residual':r['max_power_residual_w'],'DOP853_volume_m3':max(diff[:3]),'DOP853_sensible_energy_j':max(diff[3:6]),'DOP853_flow_m3_s':max(diff[6:-1]),'DOP853_work_j':diff[-1],'passive_energy_start':energies[0],'passive_energy_end':energies[-1],'steps':r['steps']},ensure_ascii=False),flush=True)
+        print('Hydraulic native',json.dumps({'input':native['input'],'results':[{k:a[k] for k in ('id','arbitrary_input_invariants')} for a in native['results']]},ensure_ascii=False),flush=True)
+    check('Dynamic hydraulic graph: inventory, pressure, inertance, energy, isolated and reverse flow, HTTP and native relations',contract)
+
+def water_drive_qualification():
+    """One operating resource owner; numerical, power, restart and HTTP tests.
+    Finite qualification only; no spatial coolant momentum claim.
+    """
+    def contract():
+        import numpy as np, tempfile
+        from scipy.integrate import solve_ivp
+        import sympy as sp
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/'state.json'
+            initial={'mode':'study','op':'session_start','live_equipment':True,'live_arm':True,'thermal_network':True,'priority_load':True,'distributed_network':True,'physical_network':True,'target':[0.,0.,0.],'angle':0.,'torque_limit':.25,'t':core.EPOCH+123.,'faults':{'eq_thermal_priority':1,'eq_loop_water':0.,'eq_water_reserve':0.}}
+            z=server.resource_session(initial,path);require(z['dimensions']==64 and z['observed'][-1]['observations']['water_coolant_flow_kg_s']==0.)
+            prev=z;z=server.resource_session({'mode':'study','op':'session_advance','revision':z['revision'],'water_drive':True,'faults':{**z['faults'],'eq_loop_water':1.}},path)
+            require(z['dimensions']==71 and z['observed'][0]['state']==prev['observed'][-1]['state'] and z['observed'][0]['water_drive_state']==[0.,0.,0.,1.,0.,0.,0.]);rows=list(z['observed']);first=z['observed'][-1];snapshot=json.loads(path.read_text());cfg=snapshot['config'];ctrl=core.coupled_control(cfg['control'],4.)
+            require(first['observations']['water_drive']['primary_speed_rad_s']>90 and first['observations']['water_coolant_flow_kg_s']>.25)
+            # Compare entire station + water plant, using actual current checkpoint
+            # and switched branch geometry, with an independent adaptive solver.
+            faults={**z['faults'],'eq_water_valve':.2,'eq_water_bypass':1.}
+            cmd={'target_rad':list(map(math.radians,snapshot['arm_target'])),'normal':[0.,1.,0.],'plane_m':0.,'contact':False,'free_cm':True,'attached':snapshot['attached']}
+            at=snapshot['epoch']+snapshot['elapsed'];env=snapshot['environment']
+            def rhs(t,x):
+                y=x[:64].tolist();wd,obs=core.water_drive_rates(x[64:].tolist(),y,faults)
+                r,_=core.coupled_rates(y,{**env,**core.solar_environment_at(at+t,y[:3])},cfg['angle'],cfg['fan'],control=ctrl,resource_faults=faults,spatial_command=cmd,water_dynamic=obs)
+                return r+wd
+            ref=solve_ivp(rhs,(0.,4.),snapshot['state']+snapshot['water_drive'],method='DOP853',rtol=1e-10,atol=1e-11,max_step=.1);require(ref.success)
+            prev=z;z=server.resource_session({'mode':'study','op':'session_advance','revision':z['revision'],'faults':faults},path);require(z['observed'][0]['state']==prev['observed'][-1]['state'] and z['observed'][0]['water_drive_state']==prev['water_drive']);rows.extend(z['observed']);valve=z['observed'][-1]
+            v=valve['observations']['water_drive'];require(.2<v['valve']<.201 and .999<v['bypass_open']<1 and v['bypass_kg_s']>v['main_kg_s'])
+            diff=np.abs(np.array(valve['state']+z['water_drive'])-ref.y[:,-1]);require(diff[64]<1e-8 and max(diff[65:69])<1e-4 and max(diff[69:])<1e-3 and diff[6]<.1 and max(diff[[7,37,58,59,60,61,62,63]])<1e-4)
+            # At the same state, the actual electric feeder consumes the
+            # dynamic motor power instead of the former algebraic water pump.
+            y=valve['state'];water=core.water_drive_rates(z['water_drive'],y,faults)[1];e={**env,**core.solar_environment_at(at+4,y[:3])}
+            _,dyn=core.coupled_rates(y,e,cfg['angle'],cfg['fan'],control=ctrl,resource_faults=faults,spatial_command=cmd,water_dynamic=water)
+            _,steady=core.coupled_rates(y,e,cfg['angle'],cfg['fan'],control=ctrl,resource_faults=faults,spatial_command=cmd)
+            feeder_error=abs((dyn['bus_destiny_load_w']-steady['bus_destiny_load_w'])-(water['electric_power_w']-steady['water_coolant_pump_w']));require(feeder_error<1e-8 and dyn['water_coolant_pump_w']==water['electric_power_w'] and dyn['hydraulic_conductance_w_k']!=steady['hydraulic_conductance_w_k'])
+            # Existing HTTP route with temp checkpoint, no real data or state.
+            original=server.RESOURCE_STATE;server.RESOURCE_STATE=path
+            http=server.ThreadingHTTPServer(('127.0.0.1',0),server.Handler);thread=threading.Thread(target=http.serve_forever,daemon=True);thread.start();origin=f'http://127.0.0.1:{http.server_port}'
+            def post(data):
+                q=urllib.request.Request(origin+'/api/science/workspace',data=json.dumps(data).encode(),headers={'Origin':origin,'Content-Type':'application/json'})
+                try:
+                    with urllib.request.urlopen(q,timeout=120) as p:return p.status,json.load(p)
+                except urllib.error.HTTPError as er:return er.code,json.load(er)
+            try:
+                before=path.read_bytes();base={'mode':'study','op':'session_advance','revision':z['revision']}
+                for bad in (dict(base,mode='real'),dict(base,revision='stale'),dict(base,water_drive=True),dict(base,faults={**z['faults'],'eq_water_valve':0.,'eq_water_bypass':0.})):
+                    require(post(bad)[0]==422 and path.read_bytes()==before,'rejected command must not mutate checkpoint')
+                prev=z;code,z=post(dict(base,faults={**z['faults'],'eq_loop_water':0.,'eq_water_reserve':1.}));require(code==200 and z['observed'][0]['water_drive_state']==prev['water_drive']);rows.extend(z['observed']);reserve=z['observed'][-1]
+                require(reserve['observations']['water_drive']['selected_pump']=='reserve' and reserve['observations']['water_drive']['reserve_speed_rad_s']>90 and 'water_reserve_active' in z['alarms'] and z['alarms']['water_reserve_active']['active'])
+                # Restore by actual load (no time evolution); then command stop.
+                code,loaded=post({'mode':'study','op':'session_load'});require(code==200 and loaded['water_drive']==z['water_drive'] and loaded['state_epoch']==z['state_epoch']);prev=z
+                code,z=post({'mode':'study','op':'session_advance','revision':z['revision'],'faults':{**z['faults'],'eq_water_reserve':0.}});require(code==200 and z['observed'][0]['water_drive_state']==prev['water_drive']);rows.extend(z['observed']);off=z['observed'][-1]
+                h=off['observations']['water_drive'];require(h['electric_power_w']==0 and h['work_j']==reserve['observations']['water_drive']['work_j'] and h['stored_energy_j']<reserve['observations']['water_drive']['stored_energy_j'] and h['total_kg_s']>0 and z['alarms']['water_drive_off']['active'])
+                # Disconnected reserve rotor has independent analytic decay.
+                rotor_error=abs(h['reserve_speed_rad_s']-reserve['observations']['water_drive']['reserve_speed_rad_s']*math.exp(-core.WATER_DRIVE['bearing_ns_m']/core.WATER_DRIVE['rotor_inertia_kg_m2']*4));require(rotor_error<1e-8)
+                # Verify actual topology snapshot uses same water state and next
+                # shared integrator includes free ship without dropping it.
+                code,staged=post({'mode':'study','op':'session_stage_ship','revision':z['revision'],'ship':'soyuz','port':[-5.,0.,0.],'offset':[3.,0.,0.],'relative_velocity':[.008,0.,0.],'relative_spin':[0.,0.,0.],'gap':.005})
+                require(code==200 and staged['dimensions']==85 and staged['water_drive']==z['water_drive'] and staged['observed'][-1]['observations']['water_drive']['stored_energy_j']==h['stored_energy_j'])
+                code,coast=post({'mode':'study','op':'session_ship_coast','revision':staged['revision'],'duration':.25});require(code==200 and coast['dimensions']==85 and coast['observed'][0]['water_drive_state']==z['water_drive'] and coast['state_epoch']==coast['epoch']+coast['elapsed'])
+            finally:http.shutdown();http.server_close();thread.join();server.RESOURCE_STATE=original
+            # The old distributed station energy ledger includes actual new
+            # rotor/flow energy once, never the pump heat integral a second time.
+            def station_energy(row):
+                v=r60_energy_values(row);return sum(n for k,n in v.items() if k!='w')-v['w']
+            energy=max(abs(station_energy(row)-station_energy(rows[0])) for row in rows);branch=max(abs(row['state'][6]-sum(row['state'][35:37])) for row in rows);power=max(abs(row['observations']['water_drive']['power_residual_w']) for row in rows);mass=max(abs(row['observations']['water_drive']['mass_flow_residual_kg_s']) for row in rows)
+            require(energy<1e-4 and branch<1e-5 and power<1e-9 and mass<1e-12)
+            native=core.atlas_execute(core.EPOCH,'engineering_research',{'water_drive':True,'action_budget':3,'monomial_budget':90});require(native['seal']['status']=='PASS_SIGNED_RELEASE' and len(native['results'])==2)
+            native_error=[]
+            for item,keys in zip(native['results'],[{'b','h','k','r'},{'h','k','r','w'}]):
+                proof=next((x for x in item['arbitrary_input_invariants'] if x['formal_check']['verified'] and {str(k) for k in sp.sympify(x['expression']).free_symbols}==keys),None);require(proof is not None,'Missing native rotor/flow/heat relation');expr=sp.sympify(proof['expression']);sym=sorted(expr.free_symbols,key=str);fn=sp.lambdify(sym,expr,modules='math')
+                def value(row):
+                    q,w1,w2,a,b,work,heat=row['water_drive_state'];d=core.WATER_DRIVE;vals={'b':-work,'w':work,'r':.5*d['rotor_inertia_kg_m2']*(w1*w1+w2*w2),'k':.5*d['inertance_pa_s2_m3']*q*q,'h':heat};return fn(*(vals[str(k)] for k in sym))
+                er=max(abs(value(row)-value(rows[0])) for row in rows);require(er<1e-5);native_error.append(er)
+            print('Water drive native',json.dumps({'input':native['input'],'results':[{k:a[k] for k in ('id','arbitrary_input_invariants')} for a in native['results']]},ensure_ascii=False),flush=True)
+            print('Water drive contract',json.dumps({'phases':[{k:r[k] for k in ('dt','water_drive_state')}|{'water_drive':r['observations']['water_drive'],'bus_destiny_load_w':r['observations']['bus_destiny_load_w'],'water_loop_k':r['observations']['water_loop_k']} for r in (first,valve,reserve,off)],'station_energy_residual_j':energy,'branch_residual_j':branch,'power_residual_w':power,'flow_residual_kg_s':mass,'feeder_error_w':feeder_error,'analytical_rotor_error_rad_s':rotor_error,'DOP853':{'flow_m3_s':diff[64],'rotor_valve_max':max(diff[65:69]),'work_heat_j':max(diff[69:]),'battery_j':diff[6],'thermal_k':max(diff[[7,37,58,59,60,61,62,63]])},'native_residual_j':native_error,'coast_dimensions':coast['dimensions'],'coast_elapsed':coast['elapsed']},ensure_ascii=False),flush=True)
+    check('Shared water drive: rotor/inertance, valve travel, actual bus and heat, native energy, reserve, restart, free ship composition, HTTP',contract)
+
+def hydraulic_mobile_qualification():
+    def contract():
+        import numpy as np
+        from scipy.integrate import solve_ivp
+        from scipy.linalg import expm
+        req={'mode':'study','op':'hydraulic_network','volume_a_l':10.,'volume_b_l':8.,'volume_c_l':3.,'pressure_a_kpa':100.,'pressure_b_kpa':95.,'pressure_c_kpa':80.,'temperature_a_k':300.,'temperature_b_k':290.,'temperature_c_k':295.,'compliance_l_kpa':.2,'inertance_pa_s2_m3':2e7,'resistance_pa_s_m3':5e7,'pump_head_kpa':40.,'pump_speed':.8,'valve_opening':.8,'return_opening':1.,'leak_opening':.35,'leak_alarm_kg_s':.03,'duration_s':2.,'carrier_geometry':{'nodes_m':[[-3,0,0],[1,1,0],[2,-1,.5]],'edge_bends_m':{'supply':[[-1,0,1]],'return':[[0,2,-1]],'leak':[]},'mobile_arm':True}}
+        r=core.workspace_run(req);a,b=r['samples'][0],r['samples'][-1];m=r['model'];c=b['carrier'];require(len(r['final_state'])==38 and b['nodes'][2]['mass_kg']>a['nodes'][2]['mass_kg'] and max(abs(x) for x in c['joint_rates_rad_s'])>1e-8 and max(abs(x) for x in c['reaction_torque_body_nm'])>.001)
+        require(r['max_mass_residual_kg']<1e-9 and r['max_energy_residual_j']<1e-5 and r['max_power_residual_w']<1e-7 and max(r['carrier_residuals'].values())<1e-8)
+        # Independent RK method on same closed rotating-graph equations.
+        # Temperatures do not feed back into this constant-density/constant
+        # property mechanical field. Independently integrate the thermal ODE
+        # along its DOP853 dense solution, split at each observed sign reversal.
+        # Unsplit full-state reference failed 0.01 J thermal tolerance on this
+        # case (0.0193 J); do not loosen it or change the plant coefficients.
+        from scipy.optimize import brentq
+        nn=len(m['nodes']);ne=len(m['edges']);T=2.;y0=np.array(r['initial_state'])
+        def mechanical(t,z):
+            dz=core.hydraulic_network_rates(z.tolist(),m)[0];dz[nn:2*nn]=[0.]*nn;return dz
+        ref=solve_ivp(mechanical,(0,T),y0,method='DOP853',rtol=1e-10,atol=1e-12,max_step=.025,dense_output=True);require(ref.success)
+        roots=[];ts=np.linspace(0,T,501)
+        for i in range(ne):
+            j=2*nn+i
+            for ta,tb in zip(ts,ts[1:]):
+                if ref.sol(ta)[j]*ref.sol(tb)[j]<0:roots.append(brentq(lambda t:ref.sol(t)[j],ta,tb,xtol=1e-13))
+        require(len(roots)==1 and 1.8<roots[0]<2.,'Unexpected sign reversal pattern in frozen fixture')
+        def thermal(t,U):
+            z=ref.sol(t);V=z[:nn];Q=z[2*nn:2*nn+ne];d=np.zeros(nn)
+            for e,q in zip(m['edges'],Q):
+                i,j=e['i'],e['j'];source=i if q>=0 else j;dest=j if q>=0 else i;adv=q*U[source]/V[source];d[i]-=adv;d[j]+=adv;d[dest]+=e['resistance']/e['opening']**2*q*q
+            return d
+        U=y0[nn:2*nn];roots=sorted(set(roots))
+        for ta,tb in zip([0.]+roots,roots+[T]):
+            tr=solve_ivp(thermal,(ta,tb),U,method='DOP853',rtol=1e-13,atol=1e-8,max_step=.005);require(tr.success);U=tr.y[:,-1]
+        refy=ref.y[:,-1].copy();refy[nn:2*nn]=U;diff=np.abs(np.array(r['final_state'])-refy);require(max(diff[:3])<1e-8 and max(diff[3:6])<.01 and max(diff[6:])<1e-5)
+        # Independent exact translating limit: one edge aligned through wet COM,
+        # scalar Schur inertance L-(rho*d)^2/M and a linear pressure storage.
+        st=m['carrier']['reference_state'];attached=m['carrier']['attached'];wet=core.arm_spatial_state(st,{'attached':attached},{},impulse_metric=True);center=wet['center_of_mass_m'];M=wet['mass_total'];rho=1000.;cp=4180.;L=2e7;C=2e-7;R=5e7;H=10000.;p0=100000.;p1=95000.;d=1.;V=.01
+        model={'nodes':[{'id':'A','v0':V,'p0':p0,'compliance':C},{'id':'B','v0':V,'p0':p1,'compliance':C}],'edges':[{'id':'pipe','i':0,'j':1,'opening':1.,'head':H,'inertance':L,'resistance':R}],'rho':rho,'cp':cp}
+        pos=np.array(center);model['carrier']=core.hydraulic_mobile_prepare(model,{'nodes_m':[(pos-[.5,0,0]).tolist(),(pos+[.5,0,0]).tolist()],'edge_bends_m':{'pipe':[]},'mobile_arm':False});y=[V,V,rho*cp*V*300,rho*cp*V*300,0.,0.]+[0.]*14;y[9]=1.;T=1.;h=.0025
+        for i in range(round(T/h)):y=core.rk4_step(lambda z,t:core.hydraulic_network_rates(z,model)[0],y,i*h,h)
+        Le=L-rho*rho*d*d/M;lin=np.array([[0,1,0],[-2/(C*Le),-R/Le,(p0-p1+H)/Le],[0,0,0]]);vol,q,_=expm(T*lin)@np.array([0.,0.,1.]);exact=[abs(y[1]-V-vol),abs(y[4]-q),abs(y[6]+rho*d*vol/M),max(abs(x) for x in y[16:19])];require(max(exact)<1e-8)
+        # Nonzero body/arm velocities, full SE(3) momentum and COM drift.
+        z=r['initial_state'][:];nh=10;z[nh+7:nh+10]=[.1,-.05,.02];z[nh+10:nh+13]=[.01,.02,-.015];z[nh+20:nh+27]=[.001,-.002,.003,-.004,.002,.001,-.003];_,start=core.hydraulic_network_rates(z,m);dt=.001;T2=.05
+        for i in range(round(T2/dt)):z=core.rk4_step(lambda x,t:core.hydraulic_network_rates(x,m)[0],z,i*dt,dt)
+        _,end=core.hydraulic_network_rates(z,m);c0=start['carrier'];c1=end['carrier'];mov={k:float(max(abs(np.array(c1[k])-c0[k]))) for k in ('linear_momentum_inertial','angular_momentum_origin_inertial')};mov['center_of_mass']=float(max(abs(np.array(c1['center_of_mass_inertial_m'])-c0['center_of_mass_inertial_m']-T2*np.array(c0['linear_momentum_inertial'])/c0['total_mass_kg'])));require(max(mov.values())<1e-6)
+        # Existing HTTP route; no saved state, invalid geometry and REAL reject.
+        before=server.RESOURCE_STATE.read_bytes() if server.RESOURCE_STATE.exists() else None;http=server.ThreadingHTTPServer(('127.0.0.1',0),server.Handler);thread=threading.Thread(target=http.serve_forever,daemon=True);thread.start();origin=f'http://127.0.0.1:{http.server_port}'
+        def post(data):
+            q=urllib.request.Request(origin+'/api/science/workspace',data=json.dumps(data).encode(),headers={'Origin':origin,'Content-Type':'application/json'})
+            try:
+                with urllib.request.urlopen(q,timeout=60) as p:return p.status,json.load(p)
+            except urllib.error.HTTPError as e:return e.code,json.load(e)
+        short=dict(req,duration_s=.1,carrier_geometry={**req['carrier_geometry'],'mobile_arm':False})
+        try:
+            code,receipt=post(short);require(code==200 and receipt['samples'][-1]['carrier']['reaction_force_body_n']!=[0.,0.,0.]);require(post(dict(short,mode='real'))[0]==422);require(post(dict(short,carrier_geometry={**short['carrier_geometry'],'nodes_m':[[0,0,0]]*3,'edge_bends_m':{'supply':[],'return':[],'leak':[]}}))[0]==422);require(before==(server.RESOURCE_STATE.read_bytes() if server.RESOURCE_STATE.exists() else None))
+        finally:http.shutdown();http.server_close();thread.join()
+        print('Mobile hydraulic numeric',json.dumps({'initial':a,'final':b,'carrier_residuals':r['carrier_residuals'],'mass_residual_kg':r['max_mass_residual_kg'],'energy_residual_j':r['max_energy_residual_j'],'power_residual_w':r['max_power_residual_w'],'DOP853_max_differences':diff.tolist(),'thermal_reversal_times_s':roots,'analytic_limit_errors':[float(x) for x in exact],'nonzero_twist_residuals':mov,'model':m,'step_s':r['step_s']},ensure_ascii=False),flush=True)
+        native=core.atlas_execute(core.EPOCH,'engineering_research',{'mobile_hydraulics':True,'action_budget':3,'monomial_budget':90});require(native['seal']['status']=='PASS_SIGNED_RELEASE' and len(native['results'])==4)
+        import sympy as sp
+        for item,axes in zip(native['results'],[{'a','s','x','y'},{'r','s'},{'p','q'},{'e','h','k','w'}]):require(any(axes.issubset({str(k) for k in sp.sympify(v['expression']).free_symbols}) and v['formal_check']['verified'] for v in item['arbitrary_input_invariants']),'Missing native mobile relation')
+        print('Mobile hydraulic native',json.dumps({'input':native['input'],'results':[{k:a[k] for k in ('id','arbitrary_input_invariants')} for a in native['results']]},ensure_ascii=False),flush=True)
+    check('Mobile hydraulic graph: spatial momentum, wet metric, variable reservoirs, passive 7R, energy, analytic limit, HTTP and native relations',contract)
+
+def water_pressure_qualification():
+    """Finite pressure ring in the existing session; closed graph, shared bus,
+    pressure energy and exact checkpoint refinement. No carrier closure."""
+    def contract():
+        import numpy as np,tempfile,sympy as sp
+        from scipy.linalg import expm
+        from scipy.integrate import solve_ivp
+        # Independent assembled incidence matrix and exact linear evolution.
+        errors=[]
+        for n in (2,4,8):
+            L=core.WATER_DRIVE['inertance_pa_s2_m3']/n;C=core.WATER_PRESSURE['total_compliance_m3_pa']/n
+            B=np.zeros((n,n))
+            for i in range(n):B[i,i]+=1;B[(i-1)%n,i]-=1
+            A=np.block([[np.zeros((n,n)),-B.T/L],[B/C,np.zeros((n,n))]])
+            p=1000*np.cos(2*np.pi*np.arange(n)/n);x=np.r_[np.zeros(n),p].tolist()
+            def rhs(z,t):
+                a,b,o=core.hydraulic_pressure_ring(z[:n],z[n:],0.,[0.]*n,L,C)
+                require(abs(o['fluid_power_residual_w'])<1e-9 and abs(o['volume_rate_residual_m3_s'])<1e-12)
+                return a+b
+            def run(dt):
+                y=x[:]
+                for j in range(round(1/dt)):y=core.rk4_step(rhs,y,j*dt,dt)
+                return np.array(y)
+            exact=expm(A)@np.array(x);e1=max(abs(run(.0125)[n:]-exact[n:]));e2=max(abs(run(.00625)[n:]-exact[n:]));require(e1<.1 and e2<e1/8,'Ring linear convergence');errors.append((n,float(e1),float(e2)))
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/'state.json'
+            initial={'mode':'study','op':'session_start','live_equipment':True,'live_arm':True,'thermal_network':True,'priority_load':True,'distributed_network':True,'physical_network':True,'target':[0.,0.,0.],'angle':0.,'torque_limit':.25,'t':core.EPOCH+123.,'faults':{'eq_thermal_priority':1},'water_drive':True}
+            prev=server.resource_session(initial,path);require(prev['dimensions']==71)
+            original=server.RESOURCE_STATE;server.RESOURCE_STATE=path
+            http=server.ThreadingHTTPServer(('127.0.0.1',0),server.Handler);thread=threading.Thread(target=http.serve_forever,daemon=True);thread.start();origin=f'http://127.0.0.1:{http.server_port}'
+            def post(data):
+                q=urllib.request.Request(origin+'/api/science/workspace',data=json.dumps(data).encode(),headers={'Origin':origin,'Content-Type':'application/json'})
+                try:
+                    with urllib.request.urlopen(q,timeout=120) as p:return p.status,json.load(p)
+                except urllib.error.HTTPError as er:return er.code,json.load(er)
+            def advance(z,**kw):
+                code,v=post({'mode':'study','op':'session_advance','revision':z['revision'],**kw});require(code==200,str(v.get('error')));return v
+            try:
+                before=path.read_bytes();base={'mode':'study','op':'session_advance','revision':prev['revision'],'water_drive':'distributed'}
+                for bad in (dict(base,mode='real'),dict(base,revision='stale')):require(post(bad)[0]==422 and before==path.read_bytes())
+                z=advance(prev,water_drive='distributed');first=z['observed'][0];require(z['dimensions']==78 and first['state']==prev['observed'][-1]['state'] and first['water_drive_state']==core.water_pressure_refine(prev['water_drive']))
+                require(abs(first['observations']['water_drive']['stored_energy_j']-prev['observed'][-1]['observations']['water_drive']['stored_energy_j'])<1e-12)
+                rows=list(z['observed']);snapshot=json.loads(path.read_text());cfg=snapshot['config'];ctrl=core.coupled_control(cfg['control'],4.)
+                faults={**z['faults'],'eq_water_valve':.2,'eq_water_bypass':1.};cmd={'target_rad':list(map(math.radians,snapshot['arm_target'])),'normal':[0.,1.,0.],'plane_m':0.,'contact':False,'free_cm':True,'attached':snapshot['attached']};at=snapshot['epoch']+snapshot['elapsed'];env=snapshot['environment']
+                def rhs(t,x):
+                    y=x[:64].tolist();wd,obs=core.water_drive_rates(x[64:].tolist(),y,faults)
+                    r,_=core.coupled_rates(y,{**env,**core.solar_environment_at(at+t,y[:3])},cfg['angle'],cfg['fan'],control=ctrl,resource_faults=faults,spatial_command=cmd,water_dynamic=obs)
+                    return r+wd
+                ref=solve_ivp(rhs,(0.,4.),snapshot['state']+snapshot['water_drive'],method='DOP853',rtol=1e-10,atol=1e-11,max_step=.05);require(ref.success)
+                prev=z;z=advance(z,faults=faults);require(z['observed'][0]['water_drive_state']==prev['water_drive']);rows.extend(z['observed']);valve=z['observed'][-1];diff=np.abs(np.array(valve['state']+z['water_drive'])-ref.y[:,-1]);require(max(diff[71:75])<.1 and max(diff[[64,75,76,77]])<1e-8 and max(diff[69:71])<1e-3 and diff[6]<.1 and max(diff[[7,37,58,59,60,61,62,63]])<1e-4)
+                before=path.read_bytes();base={'mode':'study','op':'session_advance','revision':z['revision']}
+                for bad in (dict(base,water_drive='distributed'),dict(base,faults={**z['faults'],'eq_water_valve':0.,'eq_water_bypass':0.})):require(post(bad)[0]==422 and before==path.read_bytes())
+                z=advance(z,faults={**z['faults'],'eq_loop_water':0.,'eq_water_reserve':1.});rows.extend(z['observed']);reserve=z['observed'][-1];require(reserve['observations']['water_drive']['reserve_speed_rad_s']>90)
+                z=advance(z,faults={**z['faults'],'eq_water_reserve':0.});rows.extend(z['observed']);off=z['observed'][-1];require(off['observations']['water_drive']['electric_power_w']==0 and off['observations']['water_drive']['stored_energy_j']<reserve['observations']['water_drive']['stored_energy_j'])
+                code,loaded=post({'mode':'study','op':'session_load'});require(code==200 and loaded['water_drive']==z['water_drive'])
+                code,staged=post({'mode':'study','op':'session_stage_ship','revision':z['revision'],'ship':'soyuz','port':[-5.,0.,0.],'offset':[3.,0.,0.],'relative_velocity':[.008,0.,0.],'relative_spin':[0.,0.,0.],'gap':.005});require(code==200 and staged['dimensions']==92 and staged['water_drive']==z['water_drive'])
+                code,coast=post({'mode':'study','op':'session_ship_coast','revision':staged['revision'],'duration':.25});require(code==200 and coast['dimensions']==92 and coast['observed'][0]['water_drive_state']==z['water_drive'])
+            finally:http.shutdown();http.server_close();thread.join();server.RESOURCE_STATE=original
+            def stat(row):
+                v=r60_energy_values(row);return sum(n for k,n in v.items() if k!='w')-v['w']
+            rr=[r['observations']['water_drive'] for r in rows];rings=[a['pressure_ring'] for a in rr];energy=max(abs(stat(r)-stat(rows[0])) for r in rows);power=max(abs(a['power_residual_w']) for a in rr);fluid=max(abs(a['fluid_power_residual_w']) for a in rings);vol=max(abs(a['total_volume_delta_m3']) for a in rings);balance=max(abs(r['observations']['water_hydraulic_network']['balance']) for r in rows)
+            require(energy<1e-4 and power<1e-9 and fluid<1e-9 and vol<1e-12 and balance<1e-12 and max(a['pressure_span_pa'] for a in rings)>10000 and max(abs(a['inventory_rate_kg_s']) for a in rings)>1e-5)
+            # Diagnostic operates on actual pressure reading, not simulated telemetry.
+            from copy import deepcopy
+            alarm=deepcopy(rows[0]);alarm['observations']['water_drive']['pressure_ring']['node_pressure_pa'][1]=151000.;require('water_pressure_node_2' in server.resource_fdir(alarm,True,True))
+            native=core.atlas_execute(core.EPOCH,'engineering_research',{'water_pressure':True,'action_budget':3,'monomial_budget':90});require(native['seal']['status']=='PASS_SIGNED_RELEASE' and len(native['results'])==2)
+            residuals=[]
+            for item,keys in zip(native['results'],[{'a','b','c','d'},{'e','h','k','w'}]):
+                proof=next((x for x in item['arbitrary_input_invariants'] if x['formal_check']['verified'] and {str(k) for k in sp.sympify(x['expression']).free_symbols}==keys),None);require(proof is not None,'Missing native pressure relation');expr=sp.sympify(proof['expression']);sym=sorted(expr.free_symbols,key=str);fn=sp.lambdify(sym,expr,modules='math')
+                def value(o,g):
+                    vals=dict(zip('abcd',g['node_volume_delta_m3']));vals.update(e=g['pressure_energy_j'],k=o['stored_energy_j']-g['pressure_energy_j'],h=o['heat_j'],w=o['work_j']);return fn(*(vals[str(k)] for k in sym))
+                e=max(abs(value(o,g)-value(rr[0],rings[0])) for o,g in zip(rr,rings));require(e<1e-5);residuals.append(e)
+            print('Water pressure native',json.dumps({'input':native['input'],'results':[{k:a[k] for k in ('id','arbitrary_input_invariants')} for a in native['results']]},ensure_ascii=False),flush=True)
+            print('Water pressure contract',json.dumps({'linear_exact_errors_pa':errors,'station_energy_residual_j':energy,'power_residual_w':power,'fluid_power_residual_w':fluid,'total_volume_delta_m3':vol,'station_flow_residual_kg_s':balance,'DOP853_pressure_pa':max(diff[71:75]),'DOP853_flow_m3_s':max(diff[[64,75,76,77]]),'DOP853_work_heat_j':max(diff[69:71]),'native_residuals':residuals,'samples':[{'t_s':r['dt'],'pressure_pa':g['node_pressure_pa'],'flow_m3_s':g['edge_flow_m3_s'],'pressure_energy_j':g['pressure_energy_j'],'power_w':o['electric_power_w'],'stored_j':o['stored_energy_j']} for r,o,g in zip(rows,rr,rings)],'max_sample_pressure_pa':max(max(g['node_pressure_pa']) for g in rings),'min_sample_pressure_pa':min(min(g['node_pressure_pa']) for g in rings),'coast_dimensions':coast['dimensions']},ensure_ascii=False),flush=True)
+    check('Shared finite pressure ring: analytic graph, energy, refinement, HTTP, DOP853, native balances, ship',contract)
+
+def spatial_water_qualification(receipt=None):
+    """One active 78D trajectory, signed projected balances, HTTP and restart."""
+    def contract():
+        import numpy as np,tempfile
+        from scipy.integrate import solve_ivp
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/'state.json';original=server.RESOURCE_STATE;server.RESOURCE_STATE=path
+            http=server.ThreadingHTTPServer(('127.0.0.1',0),server.Handler);thread=threading.Thread(target=http.serve_forever,daemon=True);thread.start();origin=f'http://127.0.0.1:{http.server_port}'
+            def post(data):
+                q=urllib.request.Request(origin+'/api/science/workspace',data=json.dumps(data).encode(),headers={'Origin':origin,'Content-Type':'application/json'})
+                try:
+                    with urllib.request.urlopen(q,timeout=180) as p:return p.status,json.load(p)
+                except urllib.error.HTTPError as er:return er.code,json.load(er)
+            def ok(data):
+                code,z=post(data);require(code==200,str(z.get('error')));return z
+            try:
+                initial={'mode':'study','op':'session_start','live_equipment':True,'live_arm':True,'thermal_network':True,'priority_load':True,'distributed_network':True,'physical_network':True,'target':[.2,-.3,.4],'arm_target':[a+.1 if i==1 else a for i,a in enumerate(core.ARM_INITIAL)],'angle':0.,'torque_limit':.25,'t':core.EPOCH+123.,'faults':{'eq_thermal_priority':1},'water_drive':'spatial'}
+                z=ok(initial);require(z['dimensions']==78 and z['water_spatial'] and z['water_spatial_model']==core.water_spatial_descriptor());rows=list(z['observed']);first=rows[0];a=rows[-1];snap=json.loads(path.read_text());before=path.read_bytes();base={'mode':'study','op':'session_advance','revision':z['revision']}
+                for bad in (dict(base,mode='real'),dict(base,revision='stale'),dict(base,water_drive='distributed'),dict(base,water_drive='spatial'),dict(base,faults={**z['faults'],'eq_water_valve':0.,'eq_water_bypass':0.}),{'mode':'study','op':'session_stage_ship','revision':z['revision'],'ship':'soyuz','port':[-5.,0.,0.],'offset':[3.,0.,0.],'relative_velocity':[.008,0.,0.],'relative_spin':[0.,0.,0.],'gap':.005}):require(post(bad)[0]==422 and path.read_bytes()==before,'rejected command altered state')
+                faults={**z['faults'],'eq_loop_water':0.,'eq_water_reserve':1.,'eq_water_valve':.2,'eq_water_bypass':1.};prev=z;z=ok(dict(base,faults=faults));rows.extend(z['observed']);b=z['observed'][-1];require(z['observed'][0]['state']==a['state'] and z['observed'][0]['water_drive_state']==prev['water_drive'] and b['observations']['water_drive']['reserve_speed_rad_s']>90)
+                cfg=snap['config'];ctrl=core.coupled_control(cfg['control'],4.);env=snap['environment'];cmd={'target_rad':list(map(math.radians,snap['arm_target'])),'normal':[0.,1.,0.],'plane_m':0.,'contact':False,'free_cm':True,'attached':[]};at=snap['epoch']+snap['elapsed'];model=core.water_spatial_prepare(snap['state'])
+                def rhs(t,x):
+                    y=x[:64].tolist();r,o=core.coupled_rates(y,{**env,**core.solar_environment_at(at+t,y[:3])},cfg['angle'],cfg['fan'],control=ctrl,resource_faults=faults,spatial_command=cmd,water_spatial=model,water_state=x[64:].tolist());return r+o['water_drive']['spatial_state_rates']
+                ref=solve_ivp(rhs,(0.,1.),snap['state']+snap['water_drive'],method='DOP853',rtol=2e-10,atol=2e-11,max_step=.05);require(ref.success);target=z['observed'][1];diff=np.abs(np.array(target['state']+target['water_drive_state'])-ref.y[:,-1]);require(max(diff[71:75])<.1 and max(diff[[64,75,76,77]])<1e-8 and max(diff[14:20])<1e-7 and max(diff[44:58])<1e-7 and max(diff[69:71])<1e-3,'DOP853 mismatch')
+                y=snap['state'];wd,oldreport=core.water_drive_rates(snap['water_drive'],y,faults);old,_=core.coupled_rates(y,{**env,**core.solar_environment_at(at,y[:3])},cfg['angle'],cfg['fan'],control=ctrl,resource_faults=faults,spatial_command=cmd,water_dynamic=oldreport);new=rhs(0,np.array(y+snap['water_drive']));delta=max(abs(x-v) for x,v in zip(old[14:17],new[14:17]));require(delta>1e-10,'spatial carrier did not affect angular acceleration')
+                prev=z;z=ok({'mode':'study','op':'session_advance','revision':z['revision'],'faults':{**z['faults'],'eq_water_reserve':0.}});rows.extend(z['observed']);off=z['observed'][-1];h=off['observations']['water_drive'];require(h['electric_power_w']==0 and h['work_j']==b['observations']['water_drive']['work_j'] and h['stored_energy_j']<b['observations']['water_drive']['stored_energy_j'] and h['reserve_speed_rad_s']>0)
+                loaded=ok({'mode':'study','op':'session_load'});require(loaded['water_drive']==z['water_drive'] and loaded['observed'][-1]['state']==off['state'] and loaded['water_spatial_model']==z['water_spatial_model'] and loaded['revision']==z['revision'])
+            finally:http.shutdown();http.server_close();thread.join();server.RESOURCE_STATE=original
+            def energy(row):
+                d=r60_energy_values(row);return sum(v for k,v in d.items() if k!='w')-d['w']
+            e=max(abs(energy(r)-energy(first)) for r in rows);bs=max(abs(r['state'][6]-sum(r['state'][35:37])) for r in rows);h=[r['observations']['water_drive'] for r in rows];c=[a['carrier'] for a in h];mom=max(np.max(np.abs(np.array(b['angular_momentum_origin_inertial'])-np.array(r['state'][32:35]))) for r,b in zip(rows,c));p=max(max(map(abs,b['linear_momentum_inertial'])) for b in c);bal=max(max(map(abs,b['reaction_balance_residual'])) for b in c);mat=max(abs(b['fluid_mass_kg']-c[0]['fluid_mass_kg']) for b in c);kin=max(abs(r['state'][40]-b['carrier_kinetic_correction_j']) for r,b in zip(rows,c));pow=max(abs(a['spatial_mechanical_power_residual_w']) for a in h);pump=max(abs(a['power_residual_w']) for a in h);vol=max(abs(a['pressure_ring']['total_volume_delta_m3']) for a in h)
+            report={'energy_residual_j':e,'battery_branch_residual_j':bs,'angular_impulse_residual_nms':float(mom),'internal_linear_momentum_residual_kg_m_s':p,'reaction_residual':bal,'fluid_mass_residual_kg':mat,'kinetic_integral_error_j':kin,'mechanical_power_residual_w':pow,'pump_power_residual_w':pump,'volume_residual_m3':vol,'mechanical_rhs_delta_rad_s2':delta,'DOP853':{'pressure_pa':max(diff[71:75]),'flow_m3_s':max(diff[[64,75,76,77]]),'body_wheel':max(diff[14:20]),'arm':max(diff[44:58]),'work_heat_j':max(diff[69:71])}}
+            print('Spatial water residuals',json.dumps(report),flush=True)
+            require(e<1e-4 and bs<1e-5 and mom<1e-7 and p<1e-10 and bal<1e-8 and mat<1e-9 and kin<1e-6 and pow<1e-8 and pump<1e-8 and vol<1e-12,'global mechanics/energy balance')
+            require(max(abs(a['carrier_power_w']) for a in h)>1e-9 and max(abs(r['state'][17]) for r in rows)>1e-5 and max(abs(r['state'][51+i]) for i in range(7) for r in rows)>1e-6 and max(abs(b['reaction_torque_body_nm'][2]) for b in c)>.01)
+            native=receipt if receipt is not None else core.atlas_execute(core.EPOCH,'engineering_research',{'spatial_water':True,'action_budget':3,'monomial_budget':90});require(native['seal']['status']=='PASS_SIGNED_RELEASE' and len(native['results'])==2)
+            inv=[(r['id'],p['expression'],p['candidate_digest'],p['formal_check']['verified']) for r in native['results'] for p in r['arbitrary_input_invariants']];require(len(inv)>=2 and all(x[-1] for x in inv))
+            report.update(native=inv,samples=[{'t_s':r['dt'],'pressure_pa':a['pressure_ring']['node_pressure_pa'],'flow_m3_s':a['pressure_ring']['edge_flow_m3_s'],'mass_kg':a['node_mass_kg'],'force_n':a['carrier_force_n'],'torque_nm':a['carrier_torque_nm'],'power_to_carrier_w':a['carrier_power_w'],'pump_power_w':a['electric_power_w'],'rotor_speeds_rad_s':[a['primary_speed_rad_s'],a['reserve_speed_rad_s']],'wheel_nms':r['state'][17:20],'joint_rad_s':r['state'][51:58],'total_momentum_local_nms':a['carrier']['angular_momentum_origin_inertial'],'carrier_kinetic_correction_j':a['carrier']['carrier_kinetic_correction_j']} for r,a in zip(rows,h)])
+            print('Spatial water contract',json.dumps(report,ensure_ascii=False),flush=True)
+    check('Shared spatial water: active wheels/7R, COM, energy, DOP853, HTTP, restart, native',contract)
+
+
+def scientific_campaign_protocol():
+    """Frozen numerical challenge; no measured or reference outputs supplied."""
+    f={**{k:1. for k in core.EQUIPMENT_FACTORS},'eq_filter':1.,'eq_thermal_priority':1.,'eq_loop_water':.7,'eq_water_reserve':0.,'eq_water_valve':.65,'eq_water_bypass':.35}
+    return {'campaign':'R85-SCI-02','core_sha256':hashlib.sha256(Path(core.__file__).read_bytes()).hexdigest(),'epoch':core.EPOCH+417.,'angle_deg':0.,'fan_w':105.,'duration_s':12.,'step_s':.0125,
+      'control':{'target':[.31,-.23,.17],'torque_limit':.25,'extended':True},'arm_target_deg':[v+(.15 if i==1 else -.12 if i==3 else 0.) for i,v in enumerate(core.ARM_INITIAL)],
+      'fault_plan':[(0.,f),(3.75,{**f,'eq_loop_water':0.,'eq_water_reserve':.8,'eq_water_valve':.35,'eq_water_bypass':.65}),(7.25,{**f,'eq_loop_water':0.,'eq_water_reserve':0.,'eq_water_valve':.8,'eq_water_bypass':.2}),(10.,{**f,'eq_loop_water':.5,'eq_water_valve':.9,'eq_water_bypass':.1})],
+      'sample_times_s':[1.,2.,3.,3.75,4.,5.,6.,7.,7.25,8.,9.,10.,11.,12.],
+      'tolerances':{'pressure_pa':.1,'flow_m3_s':1e-8,'omega_rad_s':1e-7,'arm_rad':1e-7,'energy_j':1e-4},
+      'reference':{'method':'DOP853','rtol':2e-10,'atol':2e-11,'max_step':.05,'same_rhs':True,'split_at_commands':True},'baseline':'R83 distributed water, no carrier reaction; identical other inputs','claim_boundary':'Numerical holdout with ordered freeze, not independently blinded experiment or physical measurements; no actual ISS prediction.'}
+
+
+def scientific_canonical(value):
+    return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8')
+
+
+def scientific_campaign():
+    import numpy as np,tempfile,time
+    from scipy.integrate import solve_ivp
+    protocol=scientific_campaign_protocol();pd=hashlib.sha256(scientific_canonical(protocol)).hexdigest()
+    print('SCIENCE_PROTOCOL',pd,scientific_canonical(protocol).decode(),flush=True)
+    t0=protocol['epoch'];T=protocol['duration_s'];step=protocol['step_s'];angle=protocol['angle_deg'];fan=protocol['fan_w'];ctrl=core.coupled_control(protocol['control'],T)
+    cmd={'target_rad':list(map(math.radians,protocol['arm_target_deg'])),'normal':[0.,1.,0.],'plane_m':0.,'contact':False,'free_cm':True,'attached':[]}
+    plan=protocol['fault_plan'];water=core.water_pressure_refine(core.water_drive_initial(plan[0][1]));settings=dict(step=step,control=ctrl,sample_times=protocol['sample_times_s'],fault_plan=plan,spatial_path=lambda t:cmd,live_environment=True,thermal_network=True,priority_load=True,distributed_network=True,physical_network=True,water_drive=water)
+    start=time.perf_counter();forecast=core.coupled_preview(t0,angle,fan,T,water_spatial=True,**settings);runtime=time.perf_counter()-start
+    def series(out):return [{'t':r['dt'],'x':r['state']+r['water_drive_state']} for r in out['samples']]
+    frozen=series(forecast);fd=hashlib.sha256(scientific_canonical(frozen)).hexdigest()
+    # Persist only within a temporary directory: reference evaluation starts AFTER this write.
+    with tempfile.TemporaryDirectory() as td:
+        f=Path(td)/'frozen_prediction.json';f.write_bytes(scientific_canonical(frozen));require(hashlib.sha256(f.read_bytes()).hexdigest()==fd)
+        print('SCIENCE_PREDICTION',fd,'samples',len(frozen),'seconds',runtime,flush=True)
+        times=np.array([v['t'] for v in frozen]);y=np.array(frozen[0]['x']);env=forecast['environment'];model=core.water_spatial_prepare(y[:64].tolist());reference=[y.copy()];evals=0
+        for i,(lo,faults) in enumerate(plan):
+            hi=plan[i+1][0] if i+1<len(plan) else T;ts=times[(times>lo)&(times<=hi)]
+            def rhs(offset,x):
+                s=x[:64].tolist();r,o=core.coupled_rates(s,{**env,**core.solar_environment_at(t0+offset,s[:3])},angle,fan,control=ctrl,resource_faults=faults,spatial_command=cmd,water_spatial=model,water_state=x[64:].tolist());return r+o['water_drive']['spatial_state_rates']
+            sol=solve_ivp(rhs,(lo,hi),y,t_eval=ts,method='DOP853',rtol=protocol['reference']['rtol'],atol=protocol['reference']['atol'],max_step=protocol['reference']['max_step'])
+            require(sol.success,str(sol.message));reference.extend(sol.y.T);y=sol.y[:,-1];evals+=sol.nfev
+        ref=np.asarray(reference);pred=np.asarray([v['x'] for v in frozen]);require(ref.shape==pred.shape and hashlib.sha256(f.read_bytes()).hexdigest()==fd)
+        baseline=core.coupled_preview(t0,angle,fan,T,water_spatial=False,**settings);base=np.array([v['x'] for v in series(baseline)])
+        def errors(a):
+            d=np.abs(a-ref);return {'pressure_pa':float(np.max(d[:,71:75])),'flow_m3_s':float(np.max(d[:,[64,75,76,77]])),'omega_rad_s':float(np.max(d[:,14:17])),'arm_rad':float(np.max(d[:,44:51]))}
+        err=errors(pred);baseerr=errors(base)
+        energy=[sum(v for k,v in r60_energy_values(r).items() if k!='w')-r['state'][9] for r in forecast['samples']];err['energy_j']=max(abs(v-energy[0]) for v in energy)
+        passed=all(v<=protocol['tolerances'][k] for k,v in err.items());baseline_met=all(v<=protocol['tolerances'][k] for k,v in baseerr.items())
+        result={'protocol_digest':pd,'prediction_digest':fd,'reference_digest':hashlib.sha256(scientific_canonical(ref.tolist())).hexdigest(),'status':'PASS_SCOPED' if passed else 'FAIL_SCOPED','errors':err,'baseline_errors':baseerr,'baseline_meets_numeric_criteria':baseline_met,'reference_rhs_evaluations':evals,'forecast_runtime_s':runtime,'frozen_prediction':frozen,'reference':ref.tolist(),'scope':protocol['claim_boundary']}
+        print('SCIENCE_RESULT',json.dumps(result,ensure_ascii=False),flush=True)
+        require(passed,'predeclared numerical criteria not met')
+
+
+def scientific_rigid_benchmark(*,basilisk=False):
+    """Optional independent BSK runner; never silently substitutes DOP853."""
+    import numpy as np, importlib.metadata as md
+    from scipy.spatial.transform import Rotation
+    from scipy.integrate import solve_ivp
+    I=np.array(core.COUPLED_INERTIA,float);T=20.;h=.0125;cases=[[0.,0.,.03],[.011,-.017,.023]]
+    protocol={'cases':cases,'inertia_kg_m2':I.tolist(),'mass_kg':10000.,'initial_quaternion_wxyz':[1.,0.,0.,0.],'duration_s':T,'step_s':h,'external_torque':0,'gravity':False,'wheel_momentum':[0.,0.,0.],'omega_tolerance_rad_s':1e-8,'orientation_tolerance_rad':1e-7}
+    print('RIGID_PROTOCOL',hashlib.sha256(scientific_canonical(protocol)).hexdigest(),json.dumps(protocol),flush=True)
+    out=[];env={'target_quaternion':[1.,0.,0.,0.],'attitude_basis':np.eye(3).tolist()};params=core.coupled_parameters();ctrl=core.coupled_control({'target':[0.,0.,0.],'torque_limit':.25},T)
+    for w0 in cases:
+        y=[0.]*10+[1.,0.,0.,0.]+w0+[0.]*3
+        def rhs(x,t):return [0.]*10+core.coupled_wheel3(x,env,params,ctrl,powered=False)[3]
+        for k in range(round(T/h)):y=core.rk4_step(rhs,y,k*h,h)
+        out.append({'q':y[10:14],'omega':y[14:17]})
+    print('RIGID_PREDICTION',hashlib.sha256(scientific_canonical(out)).hexdigest(),json.dumps(out),flush=True)
+    def rso_rotation(q):return Rotation.from_quat([*q[1:],q[0]])
+    def compare(pr,rot,w):return {'omega_rad_s':float(np.max(np.abs(np.asarray(pr['omega'])-w))),'orientation_rad':float((rso_rotation(pr['q']).inv()*rot).magnitude())}
+    rows=[]
+    if basilisk:
+        try:
+            from Basilisk.simulation import spacecraft
+            from Basilisk.utilities import SimulationBaseClass,macros,RigidBodyKinematics
+        except ImportError as e:
+            print('BASILISK_BLOCKED',repr(e),flush=True);raise
+        for w0,pr in zip(cases,out):
+            sim=SimulationBaseClass.SimBaseClass();proc=sim.CreateNewProcess('benchmarkProcess');proc.addTask(sim.CreateNewTask('benchmarkTask',macros.sec2nano(h)))
+            sc=spacecraft.Spacecraft();sc.ModelTag='rigidBenchmark';sc.hub.mHub=protocol['mass_kg'];sc.hub.r_BcB_B=[[0.],[0.],[0.]];sc.hub.IHubPntBc_B=np.diag(I).tolist();sc.hub.sigma_BNInit=[[0.],[0.],[0.]];sc.hub.omega_BN_BInit=[[v] for v in w0];sc.hub.r_CN_NInit=[[0.],[0.],[0.]];sc.hub.v_CN_NInit=[[0.],[0.],[0.]];sim.AddModelToTask('benchmarkTask',sc);rec=sc.scStateOutMsg.recorder(macros.sec2nano(h));sim.AddModelToTask('benchmarkTask',rec);sim.InitializeSimulation();sim.ConfigureStopTime(macros.sec2nano(T));sim.ExecuteSimulation();require(int(rec.times()[-1])==macros.sec2nano(T),'BSK endpoint clock');rot=Rotation.from_matrix(np.asarray(RigidBodyKinematics.MRP2C(rec.sigma_BN[-1])).T);rows.append(compare(pr,rot,rec.omega_BN_B[-1]))
+        kind='Basilisk '+md.version('bsk')
+    else:
+        # Independent analytic principal-axis control and DOP853 on Euler's equations,
+        # integrated in rotation-matrix coordinates instead of RSO quaternions.
+        rows.append(compare(out[0],Rotation.from_rotvec(np.array(cases[0])*T),cases[0]))
+        def ref(t,x):
+            R=x[:9].reshape(3,3);w=x[9:];a,b,c=w;S=np.array([[0.,-c,b],[c,0.,-a],[-b,a,0.]]);return np.r_[(R@S).ravel(),-np.cross(w,I*w)/I]
+        s=solve_ivp(ref,(0.,T),np.r_[np.eye(3).ravel(),cases[1]],method='DOP853',rtol=1e-12,atol=1e-13);require(s.success);z=s.y[:,-1];rows.append(compare(out[1],Rotation.from_matrix(z[:9].reshape(3,3)),z[9:]));kind='analytic principal axis + DOP853 independent Euler/DCM equations; NOT Basilisk'
+    print('RIGID_RESULT',json.dumps({'reference':kind,'errors':rows,'status':'PASS_SCOPED' if all(r['omega_rad_s']<=protocol['omega_tolerance_rad_s'] and r['orientation_rad']<=protocol['orientation_tolerance_rad'] for r in rows) else 'FAIL_SCOPED'}),flush=True)
+    require(all(r['omega_rad_s']<=protocol['omega_tolerance_rad_s'] and r['orientation_rad']<=protocol['orientation_tolerance_rad'] for r in rows))
+
+
+
+def scientific_passive_requests():
+    """Frozen exact premises from the R85 ring, not candidate functions."""
+    return {'task': 'engineering_research', 'action_budget': 3, 'monomial_budget': 150, 'fields': [{'id': 'R85_four_node_passive_arbitrary_pressure_losses', 'coordinates': ['p0', 'p1', 'p2', 'p3', 'q0', 'q1', 'q2', 'q3', 'h', 'd0', 'd1', 'd2', 'd3'], 'evolution': {'p0': '(1/5)*(q0-q1)', 'p1': '(1/5)*(q1-q2)', 'p2': '(1/5)*(q2-q3)', 'p3': '(1/5)*(q3-q0)', 'q0': '(20)*(p3-p0-d0)', 'q1': '(20)*(p0-p1-d1)', 'q2': '(20)*(p1-p2-d2)', 'q3': '(20)*(p2-p3-d3)', 'h': '(10)*(q0*d0+q1*d1+q2*d2+q3*d3)', 'd0': '0', 'd1': '0', 'd2': '0', 'd3': '0'}, 'inputs': ['d0', 'd1', 'd2', 'd3']}], 'scope': 'R85 actual ring with head zero and spatial coupling disabled (fixed carrier); pressure and flow SI scales 100000 Pa, 0.0001 m3/s. Dissipation pressure channels arbitrary; no candidate supplied. Study any history with q_i*d_i>=0. Not full 78D or topology.'}, [{'task': 'engineering_research', 'action_budget': 3, 'monomial_budget': 40, 'fields': [{'id': 'R85_passive_alternating_ring_mode', 'coordinates': ['p', 'q', 'h', 'd'], 'evolution': {'p': '2*q/5', 'q': '-20*d - 40*p', 'h': '40*d*q', 'd': '0'}, 'inputs': ['d']}], 'scope': 'Exact invariant alternating subspace of frozen four-node ring; pressure-drop input alternating with q*d>=0. Fixed carrier, head zero. No supplied target. Full graph and hybrid topology remain open.'}, {'task': 'engineering_research', 'action_budget': 3, 'monomial_budget': 90, 'fields': [{'id': 'R85_passive_mean_ring_mode', 'coordinates': ['p', 'q', 'h', 'd'], 'evolution': {'p': '0', 'q': '-20*d', 'h': '40*d*q', 'd': '0'}, 'inputs': ['d']}, {'id': 'R85_passive_pair_ring_mode', 'coordinates': ['pc', 'ps', 'qc', 'qs', 'h', 'dc', 'ds'], 'evolution': {'pc': 'qc/5 - qs/5', 'ps': 'qc/5 + qs/5', 'qc': '-20*dc - 20*pc - 20*ps', 'qs': '-20*ds + 20*pc - 20*ps', 'h': '20*dc*qc + 20*ds*qs', 'dc': '0', 'ds': '0'}, 'inputs': ['dc', 'ds']}], 'scope': 'Exact real cyclic mode restrictions of the frozen equal-C/L ring. Linear decomposition of pressure and flow derivatives, orthogonal decomposition of pressure-drop power. No candidate function supplied; modes may exchange signed modal dissipation; only total dissipativity is assumed.'}, {'task': 'engineering_research', 'action_budget': 3, 'monomial_budget': 40, 'fields': [{'id': 'R85_passive_pair_real_submode_0', 'coordinates': ['p', 'q', 'h', 'd'], 'evolution': {'p': '2*q/5', 'q': '-20*d - 20*p', 'h': '20*d*q', 'd': '0'}, 'inputs': ['d']}], 'scope': 'Both exact isomorphic submodes of pair representation, p=pc+ps or ps-pc, q=qc or qs, h integral of the respective pressure-drop work; verify equality of pulled-back dynamics. No candidate supplied.'}]
+
+
+def scientific_passive_composition(receipts=None):
+    """Compose native modal results; independent exact verification on the source ring.
+    No candidate generator outside Atlas. Scope: fixed carrier, zero head, equal C/L.
+    """
+    import sympy as sp
+    full, requests=scientific_passive_requests()
+    require(core.WATER_PRESSURE['nodes']==4 and core.WATER_PRESSURE['reference_pa']==100000. and core.WATER_PRESSURE['total_compliance_m3_pa']==2e-8 and core.WATER_DRIVE['inertance_pa_s2_m3']==2e8,'source parameters changed')
+    field=full['fields'][0]; sy={x:sp.Symbol(x) for x in field['coordinates']}; F={sy[k]:sp.sympify(v,locals=sy) for k,v in field['evolution'].items()}; P=[sy['p'+str(i)] for i in range(4)]; Q=[sy['q'+str(i)] for i in range(4)]; D=[sy['d'+str(i)] for i in range(4)]; H=sy['h']
+    def lie(e):return sp.expand(sum(sp.diff(e,x)*v for x,v in F.items()))
+    require(all(F[P[i]]==sp.expand((Q[i]-Q[(i+1)%4])/5) and F[Q[i]]==sp.expand(20*(P[i-1]-P[i]-D[i])) for i in range(4)))
+    require(sp.expand(F[H]-10*sum(q*d for q,d in zip(Q,D)))==0)
+    def modes(a):return sum(a)/4,(a[0]-a[1]+a[2]-a[3])/4,(a[0]-a[2])/2,(a[1]-a[3])/2
+    pm,pa,pc,ps=modes(P);qm,qa,qc,qs=modes(Q);dm,da,dc,ds=modes(D)
+    maps=[(requests[0]['fields'][0],{'p':pa,'q':qa,'d':da}),(requests[1]['fields'][0],{'p':pm,'q':qm,'d':dm}),(requests[2]['fields'][0],{'p':pc+ps,'q':qc,'d':dc}),(requests[2]['fields'][0],{'p':ps-pc,'q':qs,'d':ds})]
+    heat=0
+    for f,mp in maps:
+        sub={sp.Symbol(k):v for k,v in mp.items()}
+        for k,v in mp.items():require(sp.expand(lie(v)-sp.sympify(f['evolution'][k]).subs(sub,simultaneous=True))==0,'exact modal pullback')
+        heat+=sp.sympify(f['evolution']['h']).subs(sub,simultaneous=True)
+    require(sp.expand(heat-F[H])==0,'heat channel composition')
+    if receipts is None:receipts=[core.atlas_worker_call(r,180) for r in requests]
+    require(len(receipts)==len(requests)); found={}
+    for r,rec in zip(requests,receipts):
+        require(rec['input']==r and rec['seal']['signature_valid'] and rec['seal']['controlled_contents_valid'] and not rec['memory_commit_requested'],'native receipt binding')
+        for result in rec['results']:found[result['id']]=result
+    V=0; proofs=[]
+    for f,mp in maps:
+        h=sp.Symbol('h'); p,q=sp.symbols('p q'); candidates=[]
+        for row in found[f['id']]['arbitrary_input_invariants']:
+            if not row['formal_check']['verified']:continue
+            e=sp.sympify(row['expression']);a=sp.diff(e,h)
+            if not a.is_Rational or a==0:continue
+            v=sp.expand(e/a-h)
+            if not v.free_symbols<={p,q} or not v or not all(sum(mon)==2 for mon,coef in sp.Poly(v,p,q).terms()):continue
+            require(sp.expand(sum(sp.diff(e,sp.Symbol(k))*sp.sympify(w) for k,w in f['evolution'].items()))==0)
+            candidates.append((v,row))
+        require(bool(candidates),'native storage representative absent')
+        v,row=candidates[0];V+=v.subs({p:mp['p'],q:mp['q']},simultaneous=True);proofs.append({'id':f['id'],'expression':row['expression'],'candidate_digest':row['candidate_digest'],'formal_check':row['formal_check']})
+    V=sp.expand(V);require(lie(V+H)==0 and lie(pm)==0,'full ring independent identity')
+    xs=P[:3]+Q; Vr=V.subs(P[3],-sum(P[:3]));K=sp.hessian(Vr,xs)/2
+    require(K.is_positive_definite is True,'storage not positive on mean-free space')
+    inv=K.inv(); coords=P[:3]+[-sum(P[:3])]+Q
+    constants=[sp.expand((sp.Matrix([sp.diff(c,x) for x in xs]).T*inv*sp.Matrix([sp.diff(c,x) for x in xs]))[0]) for c in coords]
+    pmax=max(constants[:4]);qmax=max(constants[4:]);lo=sp.Rational(str(core.WATER_PRESSURE['warn_low_pa']));hi=sp.Rational(str(core.WATER_PRESSURE['warn_high_pa']));ref=sp.Rational(str(core.WATER_PRESSURE['reference_pa']));threshold=min(ref-lo,hi-ref)/100000
+    pressure_bound=threshold**2/pmax
+    qnom=sp.Rational(str(core.R61_WATER_FLOW)).limit_denominator(10**6)/sp.Rational(str(core.WATER_DRIVE['rho']))
+    require(abs(float(qnom)-core.R61_WATER_FLOW/core.WATER_DRIVE['rho'])<1e-15)
+    flow_bound=(3*qnom*10000)**2/qmax
+    safe=min(pressure_bound,flow_bound)
+    # Hold the law fixed, then check an independent switched passive scenario
+    # on the actual ring RHS. Each discontinuity is an exact segment boundary.
+    storage=sp.lambdify(P+Q,V,'math');x=[20000.,-10000.,5000.,-15000.,2e-5,-3e-5,1e-5,0.,0.]
+    def evaluate(x):return float(storage(*[v/1e5 for v in x[:4]],*[v/1e-4 for v in x[4:8]]))
+    v0=evaluate(x);vmax=v0;maxrise=0.;balance=0.;prev=v0
+    for duration,multipliers in [(0.9,[1,2,1,3]),(0.8,[3,1,4,1]),(1.3,[2,4,1,2])]:
+        def rhs(z,t):
+            flow=z[4:8];loss=[1e8*a*b for a,b in zip(multipliers,flow)];dq,dp,o=core.hydraulic_pressure_ring(flow,z[:4],0.,loss,5e7,5e-9);return dp+dq+[o['friction_heat_w']]
+        for k in range(round(duration/.001)):
+            x=core.rk4_step(rhs,x,k*.001,.001);v=evaluate(x);vmax=max(vmax,v);maxrise=max(maxrise,v-prev);balance=max(balance,abs(v+x[-1]-v0));prev=v
+    require(v0<float(safe) and maxrise<1e-10 and balance<1e-8,'switched passive numeric check')
+    report={'status':'PASS_SCOPED_PASSIVE_FIXED_RING','storage':str(V),'mean_free_storage':str(sp.expand(Vr)),'derivative':str(lie(V)),'coordinate_bounds':list(map(str,constants)),'pressure_warning_storage_j':str(pressure_bound),'flow_domain_storage_j':str(flow_bound),'joint_storage_j':str(safe),'switched_test':{'duration_s':3.,'step_s':.001,'initial_storage_j':v0,'final_storage_j':prev,'max_step_increase_j':maxrise,'max_energy_residual_j':balance},'scope':'Zero head; fixed carrier and equal C/L; continuous states; mean pressure exactly reference; arbitrary total dissipative pressure losses. No active pump, changing topology, or full spacecraft stability.','native_proofs':proofs}
+    print('SCIENTIFIC_PASSIVE_COMPOSITION',json.dumps(report,ensure_ascii=False),flush=True);return report
+
+def scientific_math_control():
+    """One R86 acceptance route. No production memory writes; temporary state only."""
+    import os,tempfile,shutil
+    def run(op,args=None,**extra):return core.math_control({'mode':'study','op':op,'args':args or {},**extra})
+    cat=run('catalog');require(cat['seal']['status']=='PASS_SIGNED_RELEASE');require(cat['result']['method_count']==len(cat['result']['methods']))
+    axes=run('axes')['result'];require(len(axes['entries'])==axes['registry_status']['canonical_axis_count'])
+    frontier=run('formal_frontier',{'limit':1})['result'];require(frontier['summary']['open_proof_obligation_count']>=0)
+    physical=run('physical_research',{'task':'engineering_research','allocation':{'spatial_water':True,'action_budget':1,'monomial_budget':40}});require(physical['status']=='PASS_SCOPED_ENGINEERING_RESEARCH' and len(physical['results'])==2)
+    circ=run('physical_research',{'task':'circular_regression','t':core.EPOCH});require(run('replay_exact',{'receipt':circ['certificate']})['result']['verified'] is True)
+    applied=core.workspace_run({'mode':'study','op':'relative','initial':[10,20,5,0,1,2],'duration':1,'sigma':1});require(applied['provenance']['status']=='PASS_WORKSPACE_REPLAY')
+    for invalid in ({'mode':'catalog','op':'catalog'},{'mode':'study','op':'exact_cycle','persist':True},{'mode':'study','op':'not_a_route'}):
+        try:core.math_control(invalid)
+        except ValueError:pass
+        else:raise AssertionError('Forbidden request accepted')
+    previous=os.environ.get('PHI_STATE_DIR');source=Path(previous).expanduser() if previous else ROOT.parent/'research_state'
+    try:
+        with tempfile.TemporaryDirectory(prefix='r86-control-test-') as d:
+            state=Path(d)/'state';shutil.copytree(source,state);os.environ['PHI_STATE_DIR']=str(state)
+            # Use a unique question so this test always starts on a new cursor in the temporary copy.
+            q='R86 acceptance rotation '+Path(d).name
+            args={'question':q,'coordinates':['x','y'],'evolution':{'x':'y','y':'-x'},'action_budget':1,'monomial_budget':8}
+            one=run('exact_cycle',args,persist=True,confirm='COMMIT_NATIVE_RESEARCH')['result'];two=run('exact_cycle',args,persist=True,confirm='COMMIT_NATIVE_RESEARCH')['result']
+            require(one['status']==two['status']=='EXACT_LAW_CYCLE_COMMITTED' and one['start_step']==0 and one['next_step']==two['start_step']==1 and two['next_step']==2)
+            require(run('exact_progress',{'question':q})['result']['exists'] is True)
+    finally:
+        if previous is None:os.environ.pop('PHI_STATE_DIR',None)
+        else:os.environ['PHI_STATE_DIR']=previous
+    print('R86 signed catalogue, axes, scoped physical replay, denied requests and native resume 0→1→2 PASS')
+
+def scientific_physical_binding():
+    """One end-to-end R87 qualification through the original HTTP state owner."""
+    import tempfile,copy
+    with tempfile.TemporaryDirectory(prefix='r87-binding-') as td:
+        path=Path(td)/'state.json';original=server.RESOURCE_STATE;server.RESOURCE_STATE=path
+        http=server.ThreadingHTTPServer(('127.0.0.1',0),server.Handler);thread=threading.Thread(target=http.serve_forever,daemon=True);thread.start();origin=f'http://127.0.0.1:{http.server_port}'
+        def post(data,route='/api/science/workspace'):
+            q=urllib.request.Request(origin+route,data=json.dumps(data).encode(),headers={'Origin':origin,'Content-Type':'application/json'})
+            try:
+                with urllib.request.urlopen(q,timeout=180) as p:return p.status,json.load(p)
+            except urllib.error.HTTPError as er:return er.code,json.load(er)
+        def ok(data):
+            code,z=post(data);require(code==200,str(z.get('error')));return z
+        preview=core.coupled_preview;captured=[]
+        try:
+            code,b=post({'mode':'study','op':'physical_binding'},'/api/science/math-control');require(code==200 and b['status']=='PASS_SCOPED_NATIVE_BINDING' and len(b['valve_boundary'])==5)
+            require(all(x['replay']['verified'] for x in b['valve_boundary']))
+            from fractions import Fraction as Q
+            v=b['resource_viability'];require(v['status']=='PASS_SCOPED_NOMINAL_RESOURCE_BOUNDS' and v['material_laws'])
+            require(not v['infinite_horizon_nonnegative_oxygen_possible'] and not v['infinite_horizon_nonnegative_water_possible'])
+            require(all(ext['replay']['verified'] for bound in v['bounds'].values() for side,ext in bound.items() if side in ('lower','upper')))
+            print('R88 bounds', {k:[v['bounds'][k][side]['rate_mol_s'] for side in ('lower','upper')] for k in v['bounds']},'laws',[(l['field'],l['expression']) for l in v['material_laws']],flush=True)
+            initial={'mode':'study','op':'session_start','live_equipment':True,'live_arm':True,'thermal_network':True,'priority_load':True,'distributed_network':True,'physical_network':True,'target':[.2,-.3,.4],'arm_target':[a+.1 if i==1 else a for i,a in enumerate(core.ARM_INITIAL)],'angle':0.,'torque_limit':.25,'t':core.EPOCH+123.,'faults':{'eq_thermal_priority':1,'eq_loop_water':.7,'eq_water_valve':.65,'eq_water_bypass':.35},'water_drive':'spatial','math_guard':True}
+            z=ok(initial);require(z['dimensions']==78 and z['math_guard']['status']=='PASS_SCOPED_SAMPLES');reports=[z['math_guard']];require(z['math_guard']['resource_viability']['resource_envelope_status']=='PASS_SCOPED_EXACT_REAL_COMPARISON')
+            for i,reserve in enumerate((.8,0.)):
+                prior=z;before=path.read_bytes();req={'mode':'study','op':'session_advance','revision':z['revision'],'faults':{**z['faults'],'eq_loop_water':0.,'eq_water_reserve':reserve,'eq_water_valve':.35 if i==0 else .8,'eq_water_bypass':.65 if i==0 else .2}}
+                if i==0:
+                    def record(*a,**kw):
+                        v=preview(*a,**kw);captured.append(copy.deepcopy(v));return v
+                    core.coupled_preview=record
+                z=ok(req);core.coupled_preview=preview;reports.append(z['math_guard']);require(z['math_guard']['identity_reset_checked'] and z['math_guard']['baseline_j']==reports[0]['baseline_j'])
+                require(z['observed'][0]['state']==prior['observed'][-1]['state'] and z['observed'][0]['water_drive_state']==prior['water_drive'])
+                if i==0:
+                    # Inject a deliberately corrupted copy of a real computed segment;
+                    # replay the original revision on a temporary checkpoint only.
+                    accepted=path.read_bytes();path.write_bytes(before)
+                    def corrupt(*a,**kw):
+                        v=copy.deepcopy(captured[0]);v['samples'][-1]['state'][6]+=1.;return v
+                    core.coupled_preview=corrupt
+                    code,denied=post(req);core.coupled_preview=preview
+                    require(code==422 and 'R87 sampled native energy residual' in denied['error'] and path.read_bytes()==before,'guard must reject corruption atomically')
+                    def corrupt_material(*a,**kw):
+                        v=copy.deepcopy(captured[0]);v['samples'][-1]['state'][22]+=1.;return v
+                    core.coupled_preview=corrupt_material
+                    code,denied=post(req);core.coupled_preview=preview
+                    require(code==422 and 'R88' in denied['error'] and path.read_bytes()==before,'material guard must reject corruption atomically')
+                    def omit_sample(*a,**kw):
+                        v=copy.deepcopy(captured[0]);v['samples'].pop(1);return v
+                    core.coupled_preview=omit_sample
+                    code,denied=post(req);core.coupled_preview=preview
+                    require(code==422 and 'R88 incomplete' in denied['error'] and path.read_bytes()==before,'missing sample must be rejected')
+                    path.write_bytes(accepted)
+                require(z['math_guard']['resource_viability']['resource_envelope_status']=='PASS_SCOPED_EXACT_REAL_COMPARISON')
+                print('R88 stocks',z['math_guard']['resource_viability'],flush=True)
+                print('R87 segment',i+1,z['math_guard']['max_sample_residual_j'],flush=True)
+            before=path.read_bytes()
+            for req in ({'mode':'study','op':'session_advance','revision':'stale'},{'mode':'study','op':'session_advance','revision':z['revision'],'math_guard':False},{'mode':'study','op':'session_stage_ship','revision':z['revision'],'ship':'soyuz'}):
+                require(post(req)[0]==422 and path.read_bytes()==before)
+            loaded=ok({'mode':'study','op':'session_load'});require(loaded['math_guard']==z['math_guard'])
+            print('R87 qualification',json.dumps({'native_laws':b['laws'],'valve_faces':[{k:x[k] for k in ('face','minimum_per_s','range','inward_coordinate')}|{'receipt_digest':x['receipt']['digest'],'replayed':x['replay']['verified']} for x in b['valve_boundary']],'segment_residuals_j':[x['max_sample_residual_j'] for x in reports],'sample_count':sum(x['sample_count'] for x in reports),'negative_control':'1 J injected, HTTP 422, unchanged checkpoint','identity_switches':2,'reload':'PASS','topology':'BLOCKED_UNQUALIFIED','physical_source_sha256':b['physical_source_sha256']},ensure_ascii=False),flush=True)
+        finally:
+            core.coupled_preview=preview;http.shutdown();http.server_close();thread.join();server.RESOURCE_STATE=original
+
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--live-upstream-probe',type=int,default=0);ap.add_argument('--r69-live-qualification',action='store_true');ap.add_argument('--r67-live-qualification',action='store_true');ap.add_argument('--r66-live-qualification',action='store_true');ap.add_argument('--geometry-qualification',action='store_true');ap.add_argument('--r50-qualification',action='store_true');ap.add_argument('--r59-qualification',action='store_true');ap.add_argument('--r60-qualification',action='store_true');ap.add_argument('--r61-qualification',action='store_true');ap.add_argument('--r65-qualification',action='store_true');ap.add_argument('--r50-hybrid-only',action='store_true');ap.add_argument('--r49-qualification',action='store_true');ap.add_argument('--r49-contact-only',action='store_true');ap.add_argument('--r48-qualification',action='store_true');ap.add_argument('--screen-load',type=int,default=0);ap.add_argument('--screen-horizon',type=float,default=3600.);ap.add_argument('--screen-step',type=float,default=60.);ap.add_argument('--r47-qualification',action='store_true');ap.add_argument('--r46-qualification',action='store_true');ap.add_argument('--r45-qualification',action='store_true');ap.add_argument('--r44-qualification',action='store_true');ap.add_argument('--r43-qualification',action='store_true');ap.add_argument('--catalog-qualification',action='store_true');ap.add_argument('--catalog-epoch',type=float);ap.add_argument('--catalog-load',type=int,default=0);ap.add_argument('--sgp4-cpp-bridge-study',action='store_true',help='Direct C++ source reference bridge; not operational clearance');ap.add_argument('--sgp4-interval-study',action='store_true',help='Source-bound real/reference SGP4 study, not operational clearance');ap.add_argument('--interval-pieces',type=int,default=16);ap.add_argument('--point-diagnostics',action='store_true');ap.add_argument('--machine-composition',action='store_true');ap.add_argument('--composition-commit',action='store_true',help='Persist the verified conditional Z relation through the native knowledge transaction');ap.add_argument('--libm-error-power',type=int,default=-40);ap.add_argument('--interval-iss-only',action='store_true');ap.add_argument('--interval-current',action='store_true');ap.add_argument('--interval-station',type=int,help='Select an existing TLE station for source bridge research');ap.add_argument('--program-graph-study',action='store_true',help='Source-bound Atlas graph qualification; no operational certificate');ap.add_argument('--sgp4-study',action='store_true',help='Finite SGP4/Hermite diagnostic only, never a certified error bound');ap.add_argument('--browser',action='store_true');ap.add_argument('--browser-only',action='store_true',help='Run the existing browser qualification without repeating the numerical groups');ap.add_argument('--headed',action='store_true',help='Use visible browser and default graphics backend for local visual acceptance');ap.add_argument('--horizons',action='store_true');ap.add_argument('--render-geometry',action='store_true');args=ap.parse_args();
+    ap=argparse.ArgumentParser();ap.add_argument('--scientific-physical-binding',action='store_true');ap.add_argument('--scientific-math-control',action='store_true');ap.add_argument('--scientific-atlas',action='store_true');ap.add_argument('--scientific-atlas-full',action='store_true');ap.add_argument('--scientific-campaign',action='store_true');ap.add_argument('--scientific-rigid',action='store_true');ap.add_argument('--scientific-basilisk',action='store_true');ap.add_argument('--spatial-water-qualification',action='store_true');ap.add_argument('--hydraulic-transient-qualification',action='store_true');ap.add_argument('--material-transport-qualification',action='store_true');ap.add_argument('--gas-fixture-qualification',action='store_true');ap.add_argument('--docking-sequence-qualification',action='store_true');ap.add_argument('--ship-propulsion-qualification',action='store_true');ap.add_argument('--continuous-contact-qualification',action='store_true');ap.add_argument('--r73-ship-coupling',action='store_true');ap.add_argument('--r72-coupling',action='store_true');ap.add_argument('--r71-architecture',action='store_true');ap.add_argument('--live-upstream-probe',type=int,default=0);ap.add_argument('--r69-live-qualification',action='store_true');ap.add_argument('--r67-live-qualification',action='store_true');ap.add_argument('--r66-live-qualification',action='store_true');ap.add_argument('--geometry-qualification',action='store_true');ap.add_argument('--r50-qualification',action='store_true');ap.add_argument('--r59-qualification',action='store_true');ap.add_argument('--r60-qualification',action='store_true');ap.add_argument('--r61-qualification',action='store_true');ap.add_argument('--r65-qualification',action='store_true');ap.add_argument('--r50-hybrid-only',action='store_true');ap.add_argument('--r49-qualification',action='store_true');ap.add_argument('--r49-contact-only',action='store_true');ap.add_argument('--r48-qualification',action='store_true');ap.add_argument('--screen-load',type=int,default=0);ap.add_argument('--screen-horizon',type=float,default=3600.);ap.add_argument('--screen-step',type=float,default=60.);ap.add_argument('--r47-qualification',action='store_true');ap.add_argument('--r46-qualification',action='store_true');ap.add_argument('--r45-qualification',action='store_true');ap.add_argument('--r44-qualification',action='store_true');ap.add_argument('--r43-qualification',action='store_true');ap.add_argument('--catalog-qualification',action='store_true');ap.add_argument('--catalog-epoch',type=float);ap.add_argument('--catalog-load',type=int,default=0);ap.add_argument('--sgp4-cpp-bridge-study',action='store_true',help='Direct C++ source reference bridge; not operational clearance');ap.add_argument('--sgp4-interval-study',action='store_true',help='Source-bound real/reference SGP4 study, not operational clearance');ap.add_argument('--interval-pieces',type=int,default=16);ap.add_argument('--point-diagnostics',action='store_true');ap.add_argument('--machine-composition',action='store_true');ap.add_argument('--composition-commit',action='store_true',help='Persist the verified conditional Z relation through the native knowledge transaction');ap.add_argument('--libm-error-power',type=int,default=-40);ap.add_argument('--interval-iss-only',action='store_true');ap.add_argument('--interval-current',action='store_true');ap.add_argument('--interval-station',type=int,help='Select an existing TLE station for source bridge research');ap.add_argument('--program-graph-study',action='store_true',help='Source-bound Atlas graph qualification; no operational certificate');ap.add_argument('--sgp4-study',action='store_true',help='Finite SGP4/Hermite diagnostic only, never a certified error bound');ap.add_argument('--browser',action='store_true');ap.add_argument('--browser-only',action='store_true',help='Run the existing browser qualification without repeating the numerical groups');ap.add_argument('--headed',action='store_true',help='Use visible browser and default graphics backend for local visual acceptance');ap.add_argument('--horizons',action='store_true');ap.add_argument('--render-geometry',action='store_true');args=ap.parse_args();
+    if args.scientific_physical_binding:
+        check('R88 source-bound native energy/material/stock guard',scientific_physical_binding);print(json.dumps(results,ensure_ascii=False));sys.exit(any(r[1]!='PASS' for r in results))
+    if args.scientific_math_control:
+        check("R86 unified math-control qualification",scientific_math_control);print(json.dumps(results,ensure_ascii=False));sys.exit(any(r[1]!='PASS' for r in results))
+    if args.scientific_atlas_full:
+        full,_=scientific_passive_requests();print(json.dumps(core.atlas_worker_call(full,180),ensure_ascii=False));sys.exit(0)
+    if args.scientific_atlas:
+        check("Native modal laws and independent passive ring composition",scientific_passive_composition);print(json.dumps(results,ensure_ascii=False));sys.exit(any(r[1]!='PASS' for r in results))
+    if args.scientific_campaign or args.scientific_rigid or args.scientific_basilisk:
+        if args.scientific_campaign:check("Frozen R85 78D computational forecast",scientific_campaign)
+        if args.scientific_rigid:check("Independent rigid mechanics reference",scientific_rigid_benchmark)
+        if args.scientific_basilisk:
+            import importlib.util
+            if importlib.util.find_spec('Basilisk') is None:results.append(('Basilisk rigid benchmark','BLOCKED','Official Basilisk package not installed; no substitute result.'))
+            else:check("Basilisk rigid benchmark",lambda:scientific_rigid_benchmark(basilisk=True))
+        print(json.dumps(results,ensure_ascii=False));sys.exit(any(r[1]!='PASS' for r in results))
+    if args.spatial_water_qualification:
+        spatial_water_qualification();print(json.dumps(results,ensure_ascii=False));sys.exit(any(r[1]!='PASS' for r in results))
+    if args.hydraulic_transient_qualification:
+        hydraulic_transient_qualification();water_drive_qualification();water_pressure_qualification();hydraulic_mobile_qualification();spatial_water_qualification();print(json.dumps(results,ensure_ascii=False));sys.exit(any(r[1]!='PASS' for r in results))
+    if args.material_transport_qualification:
+        material_transport_qualification();material_moving_qualification();material_distributed_qualification();print(json.dumps(results,ensure_ascii=False));sys.exit(any(r[1]!='PASS' for r in results))
+    if args.gas_fixture_qualification:
+        r76_docking_sequence(gas_fixture=True,water_drive='distributed');print(json.dumps(results,ensure_ascii=False));sys.exit(any(r[1]!='PASS' for r in results))
+    if args.docking_sequence_qualification:
+        r76_docking_sequence();print(json.dumps(results,ensure_ascii=False));sys.exit(any(r[1]!='PASS' for r in results))
+    if args.ship_propulsion_qualification:
+        r75_ship_propulsion();print(json.dumps(results,ensure_ascii=False));sys.exit(any(r[1]!='PASS' for r in results))
+    if args.continuous_contact_qualification:
+        r74_continuous_contact();print(json.dumps(results,ensure_ascii=False));sys.exit(any(r[1]!='PASS' for r in results))
+    if args.r73_ship_coupling:
+        r73_ship_coupling();print(json.dumps(results,ensure_ascii=False));sys.exit(any(r[1]!='PASS' for r in results))
+    if args.r72_coupling:
+        r72_coupling();print(json.dumps(results,ensure_ascii=False));sys.exit(any(r[1]!='PASS' for r in results))
+    if args.r71_architecture:
+        r71_architecture();print(json.dumps(results,ensure_ascii=False));sys.exit(any(r[1]!='PASS' for r in results))
     if args.live_upstream_probe:sys.exit(live_upstream_probe(args.live_upstream_probe))
     if args.browser_only:
         try:browser(args.headed)
