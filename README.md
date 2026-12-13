@@ -595,3 +595,5 @@ R70 продолжает R64–R69 без изменения физическо�
 ---
 
 **RSO MONITOR + Atlas — от наблюдения и физического эксперимента к воспроизводимому математическому исследованию.**<img width="1672" height="941" alt="a2248810-13be-4776-9d6e-25b822019d5e" src="https://github.com/user-attachments/assets/889f27c9-7ca5-4f28-9468-244d59f39305" />
+
+#RSOMonitor #AtlasResearch #ISS #InternationalSpaceStation #NASA #ESA #Roscosmos #SpaceScience #SpaceTechnology #AerospaceEngineering #OrbitalMechanics #Astrodynamics #SatelliteTracking #SpaceSurveillance #MissionControl #DigitalTwin #PhysicsSimulation #ScientificComputing #MathematicalDiscovery #Mathematics #ComputationalPhysics #ScientificResearch #SymbolicComputation #SpaceRobotics #Canadarm2 #Engineering #Science #Python #ThreeJS #IndependentResearch
