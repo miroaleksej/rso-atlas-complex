@@ -614,3 +614,5 @@ bash START_RSO.command --scientific-physical-binding
 ```
 
 Начните с [руководства оператора](RSO_MONITOR/README.md#установка-и-запуск-на-macos). Уравнения, предпосылки ресурсных оценок и открытые вопросы приведены в [математической книге](RSO_MONITOR/docs/MATHEMATICAL_BOOK.md).
+
+Руководство ядра входит в подписанную поставку Atlas. Прежняя редакция документа сохранена в [архиве README R70](atlas/README-R70.md).
